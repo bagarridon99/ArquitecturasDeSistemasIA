@@ -22,9 +22,10 @@ from common.config import (
 )
 from common.events import build_event, encode, routing_key
 from common.logging_setup import setup_logging
+from common.db import make_pool
 from common.mq import Publisher
 from fraude.v1 import fraude_pb2, fraude_pb2_grpc
-from scoring_api import metrics
+from scoring_api import cases, metrics
 from scoring_api.auth import Principal, require
 from scoring_api.breaker import DENIED, CircuitBreaker
 from scoring_api.decision import (
@@ -48,8 +49,11 @@ async def lifespan(app: FastAPI):
     app.state.breaker = CircuitBreaker()
     app.state.publisher = Publisher()
     await app.state.publisher.start()
+    app.state.db = make_pool()
+    await app.state.db.open(wait=False)
     metrics.BREAKER_STATE.set(0)
     yield
+    await app.state.db.close()
     await app.state.publisher.close()
     await app.state.channel.close()
     await app.state.redis.aclose()
@@ -88,6 +92,7 @@ class ScoreMetricsMiddleware:
 
 
 app.add_middleware(ScoreMetricsMiddleware)
+app.include_router(cases.router)
 
 
 @app.exception_handler(RequestValidationError)

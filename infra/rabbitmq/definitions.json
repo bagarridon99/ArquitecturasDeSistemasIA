@@ -1,0 +1,160 @@
+{
+  "rabbit_version": "3.13.7",
+  "vhosts": [
+    {
+      "name": "/"
+    }
+  ],
+  "exchanges": [
+    {
+      "name": "fraud.events",
+      "vhost": "/",
+      "type": "topic",
+      "durable": true,
+      "auto_delete": false,
+      "internal": false,
+      "arguments": {}
+    },
+    {
+      "name": "fraud.dlx",
+      "vhost": "/",
+      "type": "fanout",
+      "durable": true,
+      "auto_delete": false,
+      "internal": false,
+      "arguments": {}
+    }
+  ],
+  "queues": [
+    {
+      "name": "q.audit",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-queue-type": "quorum",
+        "x-delivery-limit": 3,
+        "x-dead-letter-exchange": "fraud.dlx"
+      }
+    },
+    {
+      "name": "q.features",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-queue-type": "quorum",
+        "x-delivery-limit": 3,
+        "x-dead-letter-exchange": "fraud.dlx"
+      }
+    },
+    {
+      "name": "q.cases",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-queue-type": "quorum",
+        "x-delivery-limit": 3,
+        "x-dead-letter-exchange": "fraud.dlx"
+      }
+    },
+    {
+      "name": "q.notify",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-queue-type": "quorum",
+        "x-delivery-limit": 3,
+        "x-dead-letter-exchange": "fraud.dlx"
+      }
+    },
+    {
+      "name": "q.anomaly",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-queue-type": "quorum",
+        "x-delivery-limit": 3,
+        "x-dead-letter-exchange": "fraud.dlx"
+      }
+    },
+    {
+      "name": "q.dlq",
+      "vhost": "/",
+      "durable": true,
+      "auto_delete": false,
+      "arguments": {
+        "x-queue-type": "quorum"
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "source": "fraud.events",
+      "vhost": "/",
+      "destination": "q.audit",
+      "destination_type": "queue",
+      "routing_key": "transaccion.*",
+      "arguments": {}
+    },
+    {
+      "source": "fraud.events",
+      "vhost": "/",
+      "destination": "q.features",
+      "destination_type": "queue",
+      "routing_key": "transaccion.*",
+      "arguments": {}
+    },
+    {
+      "source": "fraud.events",
+      "vhost": "/",
+      "destination": "q.anomaly",
+      "destination_type": "queue",
+      "routing_key": "transaccion.*",
+      "arguments": {}
+    },
+    {
+      "source": "fraud.events",
+      "vhost": "/",
+      "destination": "q.cases",
+      "destination_type": "queue",
+      "routing_key": "transaccion.revision",
+      "arguments": {}
+    },
+    {
+      "source": "fraud.events",
+      "vhost": "/",
+      "destination": "q.cases",
+      "destination_type": "queue",
+      "routing_key": "transaccion.bloqueada",
+      "arguments": {}
+    },
+    {
+      "source": "fraud.events",
+      "vhost": "/",
+      "destination": "q.notify",
+      "destination_type": "queue",
+      "routing_key": "transaccion.revision",
+      "arguments": {}
+    },
+    {
+      "source": "fraud.events",
+      "vhost": "/",
+      "destination": "q.notify",
+      "destination_type": "queue",
+      "routing_key": "transaccion.bloqueada",
+      "arguments": {}
+    },
+    {
+      "source": "fraud.dlx",
+      "vhost": "/",
+      "destination": "q.dlq",
+      "destination_type": "queue",
+      "routing_key": "",
+      "arguments": {}
+    }
+  ]
+}

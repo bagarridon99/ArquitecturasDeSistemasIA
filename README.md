@@ -2,7 +2,7 @@
 
 Sistema de detección de fraude en transacciones en tiempo real para el caso PagoSeguro. Implementa el diseño de las EP1/EP2 y corre en local con Docker Compose; Grafana es la interfaz. El detalle de contratos, constantes y fases está en [CLAUDE.md](CLAUDE.md).
 
-Estado: **Fase 4 (gateway Nginx)**.
+Estado: **Fase 5 (mensajería, workers y persistencia)**.
 
 ## Requisitos
 
@@ -96,4 +96,27 @@ curl -k https://localhost:8443/healthz
 curl -s -H "X-API-Key: core-demo-key" -H "Content-Type: application/json" \
   -d @tests/fixtures/legit.json http://localhost:8080/v1/score
 docker compose up -d --scale scoring-api=4     # Nginx se reinicia solo y toma las nuevas réplicas
+```
+
+## Fase 5: mensajería, workers y persistencia
+
+Cada decisión se publica en el exchange `fraud.events` (topic) con la clave `transaccion.aprobada|revision|bloqueada`. La topología (colas quorum `q.audit`, `q.features`, `q.cases`, `q.notify`, `q.anomaly`, y `q.dlq` vía `fraud.dlx`) está en `infra/rabbitmq/definitions.json` y la importa el contenedor de un solo uso `rabbitmq-init`. Cada consumidor usa ack manual; un mensaje que falla se reintenta y al tercer intento pasa a `q.dlq`.
+
+| Worker | Cola | Qué hace |
+|---|---|---|
+| `audit-worker` | `q.audit` | Inserta en `audit_log` (idempotente por `transaction_id`) |
+| `feature-updater` | `q.features` | Actualiza la ventana de 5 min en Redis |
+| `case-service` | `q.cases` | Crea el caso de `review`/`block` y calcula SHAP |
+| `notifier` | `q.notify` | Webhook simulado (log) |
+| `anomaly-worker` | `q.anomaly` | IsolationForest marca anomalías |
+
+PostgreSQL (`infra/postgres/init.sql`): `audit_log` es append-only (un trigger rechaza UPDATE, DELETE y TRUNCATE para cualquier rol, y el rol de aplicación no tiene esos permisos), más `cases`, `case_verdicts`, `labels` y `model_events`.
+
+Casos en la API (roles `analyst` y `supervisor`): `GET /v1/cases?status=pending` y `POST /v1/cases/{id}/verdict`. El analista cierra un caso legítimo o propone fraude; el bloqueo definitivo lo aprueba un supervisor (usuario distinto).
+
+Verificación:
+
+```bash
+docker compose exec postgres psql -U fraude -d fraude -c "select count(*), count(distinct transaction_id) from audit_log"
+docker compose exec -e PGPASSWORD=fraude_app_demo postgres psql -U fraude_app -d fraude -c "update audit_log set decision='approve'"   # permission denied
 ```

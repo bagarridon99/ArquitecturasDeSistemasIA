@@ -6,7 +6,7 @@ from typing import Awaitable, Callable
 import aio_pika
 from aio_pika.abc import AbstractIncomingMessage
 
-from common.config import EXCHANGE_EVENTS, RABBITMQ_URL
+from common.config import DELIVERY_LIMIT, EXCHANGE_EVENTS, RABBITMQ_URL
 
 log = logging.getLogger("mq")
 
@@ -55,8 +55,10 @@ Handler = Callable[[AbstractIncomingMessage], Awaitable[None]]
 
 
 async def consume(queue_name: str, handler: Handler, prefetch: int = 20) -> None:
-    """Consume `queue_name` forever. The handler acks on success; any exception
-    requeues the message, and the quorum queue dead-letters it after the delivery limit.
+    """Consume `queue_name` forever. The handler acks on success; an exception requeues
+    the message, and on the third failed delivery it is rejected so the dead-letter
+    exchange moves it to q.dlq (the queue's own x-delivery-limit is a safety net: it
+    allows three redeliveries on top of the first delivery).
     """
     connection = await connect()
     channel = await connection.channel()
@@ -70,7 +72,7 @@ async def consume(queue_name: str, handler: Handler, prefetch: int = 20) -> None
             await message.ack()
         except Exception as exc:
             log.warning("queue=%s attempt=%s failed: %s", queue_name, attempt, exc)
-            await message.nack(requeue=True)
+            await message.nack(requeue=attempt < DELIVERY_LIMIT)
 
     await queue.consume(on_message)
     log.info("consuming %s", queue_name)
