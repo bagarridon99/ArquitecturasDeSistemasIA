@@ -41,7 +41,8 @@ RULES_REVIEW_CNT_5M = 10
 
 # --- Input guardrails ---------------------------------------------------------
 MAX_BODY_BYTES = 16 * 1024
-FEATURE_ABS_MAX = 1000.0      # |value| above this is treated as invalid features
+FEATURE_ABS_MAX = 1000.0      # |V1..V28| above this is treated as invalid features
+AMOUNT_MAX = 1_000_000.0      # Amount must be within [0, AMOUNT_MAX]
 MODEL_VERSION_PATTERN = r"^v\d+$"
 
 # --- Circuit breaker ----------------------------------------------------------

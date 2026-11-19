@@ -2,7 +2,7 @@
 
 Sistema de detección de fraude en transacciones en tiempo real para el caso PagoSeguro. Implementa el diseño de las EP1/EP2 y corre en local con Docker Compose; Grafana es la interfaz. El detalle de contratos, constantes y fases está en [CLAUDE.md](CLAUDE.md).
 
-Estado: **Fase 2 (servicio de inferencia gRPC)**.
+Estado: **Fase 3 (Scoring API)**.
 
 ## Requisitos
 
@@ -74,3 +74,13 @@ Resultado de la última ejecución (1.000 llamadas secuenciales; fuente: `result
 | p50 / p95 / p99 de inferencia | 0.132 / 0.158 / 0.196 ms |
 | p99 ida y vuelta gRPC | 0.420 ms |
 | Diferencia máxima de puntaje frente al modelo entrenado | 0.0 |
+
+## Fase 3: Scoring API
+
+`scoring-api` (FastAPI) expone `POST /v1/score` y responde solo `{transaction_id, decision, mode}`; nunca devuelve el puntaje. Flujo por transacción: una lectura a Redis (idempotencia, bandera de pánico y ventana de 5 min) → llamada gRPC al modelo (timeout 60 ms, deadline global 180 ms, circuit breaker) → decisión por umbrales (0,3 / 0,7) o por reglas si hubo fallo → evento a RabbitMQ con confirmación → actualización en línea de la ventana.
+
+Reglas de fallback (`mode: fallback`) cuando: el modelo falla o expira, el breaker está abierto, la respuesta es incoherente (NaN, fuera de [0,1] o versión inesperada), las features son inválidas (NaN o fuera de rango) o el pánico está activo.
+
+Autenticación por cabecera `X-API-Key` (claves por rol en `.env`): `core` puntúa; `supervisor` activa el pánico (`POST /v1/admin/panic`). Se responde 401 sin clave o con clave errónea y 403 si el rol no alcanza. Un string con un número de tarjeta válido (13–19 dígitos que pasan Luhn) en cualquier campo da 422, sin repetir ni guardar el contenido.
+
+Las fixtures `tests/fixtures/{legit,fraud,gray}.json` salen de filas reales del conjunto de prueba (`scripts/make_fixtures.py`).

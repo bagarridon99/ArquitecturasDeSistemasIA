@@ -14,3 +14,9 @@
 - Fase 2: el enrutamiento canary usa `crc32(transaction_id)` en lugar de `hash()` porque el `hash` de Python cambia entre procesos y haría que una misma transacción caiga en versiones distintas.
 - Fase 2: las banderas de operación (`canary_pct`, latencia inyectada, NaN inyectado, retraso del candidato) viven en Redis y el servicio las lee cada 1 s; así las pruebas TC-06, TC-08 y TC-15 no necesitan reiniciar nada.
 - Fase 2: `model_inference_ms` incluye la latencia inyectada, para que el tablero refleje un modelo lento.
+- Fase 3: las features NaN o fuera de rango no se rechazan con 422; se aceptan y la decisión se toma por reglas (`mode=fallback`), como pide el caso de prueba TC-06 del informe. Los demás campos sí se validan de forma estricta.
+- Fase 3: el detector de PAN solo considera 13–19 dígitos seguidos o agrupados como una tarjeta (4-4-4-4 o 4-6-5); una racha de 13–19 dígitos que pase Luhn en cualquier campo, incluido `transaction_id`, se rechaza. Los generadores de ids deben evitar rachas largas de dígitos.
+- Fase 3: las reglas de fallback usan `Amount` (o `amount_clp/1000` si es NaN) y la suma/cuenta de 5 min; umbrales en `common/config.py` (bloqueo ≥ 3.000 o suma ≥ 6.000; revisión ≥ 1.000 o ≥ 10 transacciones).
+- Fase 3: el breaker abre con 5 fallos seguidos o ≥ 50 % de error en las últimas 20 llamadas (mínimo 10), espera 5 s y cierra tras 3 sondas exitosas, de una en una.
+- Fase 3: el servicio se publica en el gateway en la Fase 4; mientras tanto se prueba desde la red de Docker. El caso TC-03 (zona gris → review) se verifica aquí; la creación del caso en PostgreSQL queda para la Fase 5.
+- Fase 3: la API declara el exchange `fraud.events` al arrancar (mismos parámetros que `definitions.json` de la Fase 5) para poder publicar antes de que exista la topología completa.
