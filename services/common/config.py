@@ -29,6 +29,7 @@ FLAG_INJECT_LATENCY_MS = "flags:inject_latency_ms"   # fault injection (TC-08)
 FLAG_INJECT_NAN = "flags:inject_nan"                 # fault injection (TC-06)
 FLAG_CANDIDATE_DELAY_MS = "flags:candidate_delay_ms" # degraded candidate (TC-15)
 FLAG_FORCE_BAD_CANDIDATE = "flags:force_bad_candidate"
+FLAG_RETRAIN_PAUSED = "flags:retrain_paused"      # keeps the monitor from retraining (tests/demo)
 KEY_PROMOTE_DECISION = "promote:decision"
 KEY_DRIFT_STATE = "drift:state"
 IDEMPOTENCY_TTL_S = 3600
@@ -78,6 +79,13 @@ RETRAIN_MIN_HOURS = float(os.environ.get("RETRAIN_MIN_HOURS", 24))
 SHADOW_P99_MAX_MS = 15
 CANARY_PCT = 10
 CANARY_ROLLBACK_P99_S = 0.18
+
+# --- Load scenarios (informe tecnico 7.2): target TPS, 60 s warm-up + 5 min steady --
+LOAD_SCENARIOS = {"nominal": 2.3, "high": 100.0, "peak": 1000.0, "degraded": 100.0}
+LOAD_WARMUP_S = int(os.environ.get("LOAD_WARMUP_S", 60))
+LOAD_STEADY_S = int(os.environ.get("LOAD_STEADY_S", 300))
+SIM_CUSTOMERS = 2000   # synthetic customers: the dataset has no customer id
+DRIFT_FEATURES = ["V4", "V10", "V11", "V12", "V14", "V17"]   # shifted by k sigma with --drift
 
 # --- Environment-driven endpoints --------------------------------------------
 REDIS_URL = os.environ.get("REDIS_URL", "redis://redis:6379/0")

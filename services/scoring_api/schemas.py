@@ -90,3 +90,8 @@ class ScoreResponse(BaseModel):
 class PanicRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     enabled: bool
+
+
+class PromoteRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    approve: bool

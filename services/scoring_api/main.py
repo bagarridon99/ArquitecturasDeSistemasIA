@@ -9,7 +9,7 @@ from contextlib import asynccontextmanager
 import grpc
 import redis
 import redis.asyncio as aioredis
-from fastapi import Depends, FastAPI, Request
+from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, Response
 from grpc_health.v1 import health_pb2, health_pb2_grpc
@@ -17,8 +17,8 @@ from prometheus_client import CONTENT_TYPE_LATEST, generate_latest
 
 from common import feature_store
 from common.config import (
-    FLAG_PANIC, GLOBAL_DEADLINE_S, GRPC_TIMEOUT_S, IDEMPOTENCY_TTL_S, MAX_BODY_BYTES,
-    MODEL_SERVICE_ADDR, REDIS_URL,
+    FLAG_PANIC, GLOBAL_DEADLINE_S, GRPC_TIMEOUT_S, IDEMPOTENCY_TTL_S, KEY_DRIFT_STATE,
+    KEY_PROMOTE_DECISION, MAX_BODY_BYTES, MODEL_SERVICE_ADDR, REDIS_URL,
 )
 from common.events import build_event, encode, routing_key
 from common.logging_setup import setup_logging
@@ -31,7 +31,7 @@ from scoring_api.breaker import DENIED, CircuitBreaker
 from scoring_api.decision import (
     decision_by_rules, decision_from_score, features_valid, model_response_coherent,
 )
-from scoring_api.schemas import PanicRequest, ScoreRequest, ScoreResponse
+from scoring_api.schemas import PanicRequest, PromoteRequest, ScoreRequest, ScoreResponse
 
 log = setup_logging("scoring_api")
 
@@ -191,6 +191,7 @@ async def score(req: ScoreRequest, request: Request,
         await st.publisher.publish(routing_key(decision), encode(event))
         metrics.EVENTS_PUBLISHED.labels(decision).inc()
     except Exception as exc:
+        metrics.EVENTS_FAILED.inc()
         log.error("event publish failed tx=%s: %s", req.transaction_id, type(exc).__name__)
 
     # 4) Online feature update and idempotency record.
@@ -219,6 +220,19 @@ async def panic(body: PanicRequest, request: Request,
     else:
         await redis_client.delete(FLAG_PANIC)
     return {"enabled": body.enabled}
+
+
+@app.post("/v1/admin/promote")
+async def promote(body: PromoteRequest, request: Request,
+                  _: Principal = Depends(require("supervisor"))):
+    """Human approval of the candidate model: the drift monitor waits for this decision."""
+    redis_client = request.app.state.redis
+    raw = await redis_client.get(KEY_DRIFT_STATE)
+    if not raw or json.loads(raw).get("state") != "awaiting_approval":
+        raise HTTPException(409, "no candidate is waiting for approval")
+    decision = "approve" if body.approve else "reject"
+    await redis_client.set(KEY_PROMOTE_DECISION, decision, ex=3600)
+    return {"decision": decision}
 
 
 @app.get("/healthz")

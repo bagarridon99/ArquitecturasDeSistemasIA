@@ -14,3 +14,4 @@ REDIS_LOOKUP = Histogram(
 GRPC_CALL = Histogram(
     "grpc_call_duration_seconds", "Model gRPC call duration", buckets=LATENCY_BUCKETS)
 EVENTS_PUBLISHED = Counter("events_published_total", "Events published to RabbitMQ", ["decision"])
+EVENTS_FAILED = Counter("events_publish_failed_total", "Events that could not be published")

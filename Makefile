@@ -22,7 +22,6 @@ proto:
 		proto/fraude/v1/fraude.proto
 	touch services/common/gen/fraude/__init__.py services/common/gen/fraude/v1/__init__.py
 
-# Phases 1, 9 and 7: these targets run services added in later phases.
 train:
 	docker compose --profile tools run --rm --build trainer
 
@@ -30,7 +29,7 @@ test:
 	docker compose --profile tools run --rm tests
 
 load:
-	docker compose --profile tools run --rm -e SCENARIO=$(SCENARIO) loadtest
+	sh scripts/run_load.sh $(SCENARIO)
 
 logs:
 	docker compose logs -f --tail=100

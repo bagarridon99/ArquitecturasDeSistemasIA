@@ -33,6 +33,17 @@ def alias_version(alias: str) -> int | None:
         return None
 
 
+def set_alias(alias: str, version: int) -> None:
+    _client().set_registered_model_alias(MODEL_NAME, alias, str(version))
+
+
+def delete_alias(alias: str) -> None:
+    try:
+        _client().delete_registered_model_alias(MODEL_NAME, alias)
+    except Exception:
+        pass  # alias already absent
+
+
 def version_run_id(version: int) -> str:
     return _client().get_model_version(MODEL_NAME, str(version)).run_id
 

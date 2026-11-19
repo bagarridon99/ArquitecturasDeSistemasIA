@@ -24,23 +24,54 @@ async def connect(url: str = RABBITMQ_URL, attempts: int = 30) -> aio_pika.abc.A
 
 
 class Publisher:
-    """Publishes persistent messages to the events exchange and waits for the confirm."""
+    """Publishes persistent messages to the events exchange and waits for the confirm.
+
+    If a publish fails (for example a confirm timeout after the broker was overloaded),
+    the channel is reopened and the publish is retried once. Without this, a channel
+    that stopped confirming kept failing every later publish (found under load).
+    """
 
     def __init__(self):
         self.connection = None
+        self.channel = None
         self.exchange = None
+        self._generation = 0
+        self._lock = asyncio.Lock()
 
     async def start(self):
         self.connection = await connect()
-        channel = await self.connection.channel(publisher_confirms=True)
-        self.exchange = await channel.declare_exchange(
+        await self._open_channel()
+
+    async def _open_channel(self):
+        self.channel = await self.connection.channel(publisher_confirms=True)
+        self.exchange = await self.channel.declare_exchange(
             EXCHANGE_EVENTS, aio_pika.ExchangeType.TOPIC, durable=True)
 
-    async def publish(self, routing_key: str, body: bytes, timeout: float = 0.2) -> None:
-        message = aio_pika.Message(
-            body, content_type="application/json",
-            delivery_mode=aio_pika.DeliveryMode.PERSISTENT)
-        await self.exchange.publish(message, routing_key=routing_key, timeout=timeout)
+    async def _reopen(self, failed_generation: int):
+        async with self._lock:
+            if self._generation != failed_generation:
+                return  # another request already replaced the channel
+            try:
+                await self.channel.close()
+            except Exception:
+                pass
+            await self._open_channel()
+            self._generation += 1
+            log.warning("publisher channel reopened")
+
+    async def publish(self, routing_key: str, body: bytes, timeout: float = 0.5) -> None:
+        for attempt in (1, 2):
+            generation = self._generation
+            message = aio_pika.Message(
+                body, content_type="application/json",
+                delivery_mode=aio_pika.DeliveryMode.PERSISTENT)
+            try:
+                await self.exchange.publish(message, routing_key=routing_key, timeout=timeout)
+                return
+            except Exception:
+                if attempt == 2:
+                    raise
+                await self._reopen(generation)
 
     @property
     def is_open(self) -> bool:

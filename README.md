@@ -2,7 +2,7 @@
 
 Sistema de detección de fraude en transacciones en tiempo real para el caso PagoSeguro. Implementa el diseño de las EP1/EP2 y corre en local con Docker Compose; Grafana es la interfaz. El detalle de contratos, constantes y fases está en [CLAUDE.md](CLAUDE.md).
 
-Estado: **Fase 6 (observabilidad)**.
+Estado: **Fase 7 (simulador y carga)**.
 
 ## Requisitos
 
@@ -132,3 +132,29 @@ Todo se aprovisiona por archivos; al hacer `make up` Grafana (http://localhost:3
 Prometheus scrapea cada réplica de `scoring-api` (por DNS), `model-service`, los cinco workers y RabbitMQ (plugin oficial, incluida la profundidad por cola).
 
 Prueba de la alerta de fallback: con tráfico activo, `docker compose stop model-service`; en unos 80 s `FallbackAlto` pasa a *firing* tanto en Prometheus (http://localhost:9090/alerts) como en Grafana; al ejecutar `docker compose start model-service` se resuelve.
+
+## Fase 7: simulador y carga
+
+**Simulador** (`services/simulator`): reproduce `results/test_split.parquet` contra el gateway a una tasa configurable y escribe las etiquetas reales en `labels` (simula contracargos y veredictos). Como el dataset no trae id de cliente, asigna 2.000 clientes sintéticos de forma determinista. `amount_clp = round(Amount × 1000)` es una conversión de simulación (el dataset está en euros de 2013).
+
+```bash
+docker compose --profile tools run --rm simulator --tps 50 --duration 120 --fraud-boost 20 --drift 1.5
+#   --fraud-boost k  sobremuestrea los fraudes k veces (para la demo)
+#   --drift k        desplaza la media de V4, V10, V11, V12, V14 y V17 en k desviaciones estándar
+```
+
+**Carga con Locust** (`make load SCENARIO=nominal|high|peak|degraded`): cada escenario corre 60 s de calentamiento (descartados de las estadísticas) y 5 min de estado estable, con 4 réplicas de `scoring-api`; el degradado detiene `model-service` durante la prueba. Deja `results/locust_<escenario>.html`, los CSV y `results/locust_<escenario>_summary.json`.
+
+Resultados (latencia medida en el cliente, incluyendo Nginx; fuente: `results/locust_*_summary.json`):
+
+| Escenario | TPS obj. | TPS real | p50 (ms) | p95 (ms) | p99 (ms) | Error (%) | Fallback (%) |
+|---|---|---|---|---|---|---|---|
+| Nominal | 2.3 | 2.3 | 11 | 16 | 23 | 0 | 0 |
+| Carga alta | 100 | 100.0 | 12 | 17 | 21 | 0 | 0 |
+| Pico | 1000 | 947.9 | 24 | 140 | 200 | 0 | 21.626 |
+| Degradado (reglas) | 100 | 100.0 | 11 | 15 | 19 | 0 | 100 |
+
+Notas sobre estas mediciones:
+- En el pico, Locust corre con 4 procesos y reporta los percentiles por encima de 100 ms aproximados a múltiplos de 10 ms. El generador de carga, Nginx, 4 réplicas de API, el modelo y los workers comparten las mismas CPU del portátil, así que el pico mide el sistema completo en una sola máquina, no un despliegue real.
+- El 21,6 % de fallback del pico son llamadas al modelo que superan el timeout de 60 ms cuando la CPU se satura; la respuesta sigue siendo válida (decisión por reglas) y el error es 0 %. Con 100 TPS el fallback es 0 %.
+- Locust muestra errores de `use_response_times_cache` al escribir el historial del pico; no afectan al resumen, pero `locust_peak_stats_history.csv` queda incompleto.

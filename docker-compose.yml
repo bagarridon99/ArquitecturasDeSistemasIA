@@ -361,6 +361,44 @@ services:
       model-service:
         condition: service_healthy
 
+  simulator:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.python
+      args:
+        SERVICE: simulator
+    image: escudo-digital-simulator
+    profiles: ["tools"]
+    entrypoint: ["python", "-m", "simulator.simulate"]
+    environment:
+      API_KEY_CORE: ${API_KEY_CORE}
+      DATABASE_URL: postgresql://fraude_app:${APP_DB_PASSWORD}@postgres:5432/${POSTGRES_DB}
+    volumes:
+      - ./results:/app/results
+    depends_on:
+      nginx:
+        condition: service_healthy
+
+  loadtest:
+    image: escudo-digital-simulator
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.python
+      args:
+        SERVICE: simulator
+    profiles: ["tools"]
+    command: python -m simulator.run_load
+    environment:
+      SCENARIO: nominal
+      TARGET_URL: http://nginx:80
+      API_KEY_CORE: ${API_KEY_CORE}
+      HOME: /tmp
+    volumes:
+      - ./results:/app/results
+    depends_on:
+      nginx:
+        condition: service_healthy
+
   # `make proto`
   proto:
     build:
