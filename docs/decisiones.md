@@ -30,3 +30,9 @@
 - Fase 5: el SHAP del caso se calcula en un hilo aparte con la versión del modelo del evento; si falla, el caso queda creado sin SHAP (mejor un caso sin explicación que perder el caso). Los eventos decididos por reglas no llevan SHAP.
 - Fase 5: la marca de anomalía se guarda en Redis (`anomaly:{transaction_id}`, 24 h), en un contador y en el log; el umbral es el cuantil 0,1 % de los puntajes de train.
 - Fase 5: el "tiempo de resolución" de un caso se mide hasta el veredicto del analista (`case_verdicts.created_at`); la aprobación del supervisor actualiza `approver` sin cambiar esa fecha.
+- Fase 6: los tableros y las reglas de Grafana se generaron con un script auxiliar que no se versiona; el repositorio guarda los JSON y el YAML resultantes, que son la fuente de verdad.
+- Fase 6: las alertas existen dos veces a propósito: en Prometheus (`alerts.yml`) y como reglas de Grafana, para que se vean en Grafana → Alerting. Solo la de p99 lleva una espera de 5 min (EP2 §8.2); las demás esperan 1–2 min para que la demo no se alargue.
+- Fase 6: la ventana de tasa es de 1 min (scrape cada 5 s) para que los tableros reaccionen rápido; la alerta de p99 usa esa ventana y exige que se mantenga 5 min.
+- Fase 6: "fraude efectivo" y "falsos positivos" se calculan con las etiquetas reales (`labels`); los falsos positivos se miden sobre bloqueos que tienen etiqueta, y las transacciones sin etiqueta cuentan como no fraude en el fraude efectivo.
+- Fase 6: Grafana lee PostgreSQL con `fraude_ro` (solo SELECT); las fuentes de datos y los tableros no son editables desde la interfaz.
+- Fase 6: la tasa de bloqueo de 7 días y el PSI los publica el monitor de drift de la Fase 8; hasta entonces esos paneles aparecen vacíos.

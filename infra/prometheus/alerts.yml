@@ -1,0 +1,42 @@
+# Alerts of EP2 section 8.2.
+groups:
+  - name: escudo-digital
+    rules:
+      - alert: LatenciaP99Alta
+        expr: histogram_quantile(0.99, sum by (le) (rate(scoring_request_duration_seconds_bucket[1m]))) > 0.18
+        for: 5m
+        labels: {severity: critical}
+        annotations:
+          summary: "p99 de la Scoring API sobre 0,18 s durante 5 minutos"
+
+      - alert: FallbackAlto
+        expr: >
+          sum(rate(scoring_fallback_total[1m]))
+          / sum(rate(scoring_requests_total{status="200"}[1m])) > 0.01
+        for: 1m
+        labels: {severity: warning}
+        annotations:
+          summary: "Más del 1 % de las decisiones se toman por reglas (fallback)"
+
+      - alert: Errores5xxAltos
+        expr: >
+          sum(rate(scoring_requests_total{status=~"5.."}[1m]))
+          / sum(rate(scoring_requests_total[1m])) > 0.005
+        for: 1m
+        labels: {severity: critical}
+        annotations:
+          summary: "Más del 0,5 % de las solicitudes terminan en error 5xx"
+
+      - alert: DriftPSIAlto
+        expr: drift_psi_max > 0.2
+        for: 1m
+        labels: {severity: warning}
+        annotations:
+          summary: "PSI máximo sobre 0,2: la distribución de entrada cambió"
+
+      - alert: DesviacionTasaBloqueo
+        expr: abs(block_rate_ratio_7d - 1) > 0.5
+        for: 2m
+        labels: {severity: warning}
+        annotations:
+          summary: "La tasa de bloqueo se desvía más de 50 % de la línea base de 7 días"

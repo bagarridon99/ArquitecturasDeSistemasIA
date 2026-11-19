@@ -1,0 +1,102 @@
+apiVersion: 1
+groups:
+  - orgId: 1
+    name: escudo-digital
+    folder: Escudo Digital
+    interval: 10s
+    rules:
+      - uid: alert-p99
+        title: "Latencia p99 alta"
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: {from: 300, to: 0}
+            datasourceUid: prometheus
+            model: {refId: A, expr: "histogram_quantile(0.99, sum by (le) (rate(scoring_request_duration_seconds_bucket[1m])))", instant: true, intervalMs: 1000, maxDataPoints: 43200}
+          - refId: B
+            datasourceUid: __expr__
+            model: {refId: B, type: reduce, expression: A, reducer: last, datasource: {type: __expr__, uid: __expr__}}
+          - refId: C
+            datasourceUid: __expr__
+            model: {refId: C, type: threshold, expression: B, datasource: {type: __expr__, uid: __expr__}, conditions: [{evaluator: {type: gt, params: [0.18]}}]}
+        noDataState: OK
+        execErrState: OK
+        for: 5m
+        annotations: {summary: "p99 de la Scoring API sobre 0,18 s durante 5 minutos"}
+        labels: {severity: critical}
+      - uid: alert-fallback
+        title: "Fallback alto"
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: {from: 300, to: 0}
+            datasourceUid: prometheus
+            model: {refId: A, expr: "sum(rate(scoring_fallback_total[1m])) / sum(rate(scoring_requests_total{status=\"200\"}[1m]))", instant: true, intervalMs: 1000, maxDataPoints: 43200}
+          - refId: B
+            datasourceUid: __expr__
+            model: {refId: B, type: reduce, expression: A, reducer: last, datasource: {type: __expr__, uid: __expr__}}
+          - refId: C
+            datasourceUid: __expr__
+            model: {refId: C, type: threshold, expression: B, datasource: {type: __expr__, uid: __expr__}, conditions: [{evaluator: {type: gt, params: [0.01]}}]}
+        noDataState: OK
+        execErrState: OK
+        for: 1m
+        annotations: {summary: "Más del 1 % de las decisiones se toman por reglas (fallback)"}
+        labels: {severity: warning}
+      - uid: alert-5xx
+        title: "Errores 5xx altos"
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: {from: 300, to: 0}
+            datasourceUid: prometheus
+            model: {refId: A, expr: "sum(rate(scoring_requests_total{status=~\"5..\"}[1m])) / sum(rate(scoring_requests_total[1m]))", instant: true, intervalMs: 1000, maxDataPoints: 43200}
+          - refId: B
+            datasourceUid: __expr__
+            model: {refId: B, type: reduce, expression: A, reducer: last, datasource: {type: __expr__, uid: __expr__}}
+          - refId: C
+            datasourceUid: __expr__
+            model: {refId: C, type: threshold, expression: B, datasource: {type: __expr__, uid: __expr__}, conditions: [{evaluator: {type: gt, params: [0.005]}}]}
+        noDataState: OK
+        execErrState: OK
+        for: 1m
+        annotations: {summary: "Más del 0,5 % de las solicitudes terminan en error 5xx"}
+        labels: {severity: critical}
+      - uid: alert-psi
+        title: "Drift: PSI alto"
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: {from: 300, to: 0}
+            datasourceUid: prometheus
+            model: {refId: A, expr: "drift_psi_max", instant: true, intervalMs: 1000, maxDataPoints: 43200}
+          - refId: B
+            datasourceUid: __expr__
+            model: {refId: B, type: reduce, expression: A, reducer: last, datasource: {type: __expr__, uid: __expr__}}
+          - refId: C
+            datasourceUid: __expr__
+            model: {refId: C, type: threshold, expression: B, datasource: {type: __expr__, uid: __expr__}, conditions: [{evaluator: {type: gt, params: [0.2]}}]}
+        noDataState: OK
+        execErrState: OK
+        for: 1m
+        annotations: {summary: "PSI máximo sobre 0,2: la distribución de entrada cambió"}
+        labels: {severity: warning}
+      - uid: alert-block-rate
+        title: "Desviación de la tasa de bloqueo"
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: {from: 300, to: 0}
+            datasourceUid: prometheus
+            model: {refId: A, expr: "abs(block_rate_ratio_7d - 1)", instant: true, intervalMs: 1000, maxDataPoints: 43200}
+          - refId: B
+            datasourceUid: __expr__
+            model: {refId: B, type: reduce, expression: A, reducer: last, datasource: {type: __expr__, uid: __expr__}}
+          - refId: C
+            datasourceUid: __expr__
+            model: {refId: C, type: threshold, expression: B, datasource: {type: __expr__, uid: __expr__}, conditions: [{evaluator: {type: gt, params: [0.5]}}]}
+        noDataState: OK
+        execErrState: OK
+        for: 2m
+        annotations: {summary: "La tasa de bloqueo se desvía más de 50 % de la línea base de 7 días"}
+        labels: {severity: warning}

@@ -2,7 +2,7 @@
 
 Sistema de detección de fraude en transacciones en tiempo real para el caso PagoSeguro. Implementa el diseño de las EP1/EP2 y corre en local con Docker Compose; Grafana es la interfaz. El detalle de contratos, constantes y fases está en [CLAUDE.md](CLAUDE.md).
 
-Estado: **Fase 5 (mensajería, workers y persistencia)**.
+Estado: **Fase 6 (observabilidad)**.
 
 ## Requisitos
 
@@ -120,3 +120,15 @@ Verificación:
 docker compose exec postgres psql -U fraude -d fraude -c "select count(*), count(distinct transaction_id) from audit_log"
 docker compose exec -e PGPASSWORD=fraude_app_demo postgres psql -U fraude_app -d fraude -c "update audit_log set decision='approve'"   # permission denied
 ```
+
+## Fase 6: observabilidad
+
+Todo se aprovisiona por archivos; al hacer `make up` Grafana (http://localhost:3000, admin/admin) queda con:
+
+- **Fuentes de datos**: Prometheus y PostgreSQL (este con un rol de solo lectura).
+- **Tableros** (carpeta *Escudo Digital*): **Técnico** (TPS, latencia p50/p95/p99 de API, modelo, gRPC y Redis, 5xx, fallback, breaker, colas y DLQ), **Modelo** (versión activa, PSI por variable, canary, distribución de puntajes, anomalías y ciclo del modelo) y **Negocio** (aprobación/revisión/bloqueo, fraude efectivo, falsos positivos, casos pendientes y tiempo de resolución).
+- **Alertas** (Grafana → Alerting, y las mismas reglas en `infra/prometheus/alerts.yml`): p99 > 0,18 s por 5 min, fallback > 1 %, 5xx > 0,5 %, PSI > 0,2 y desviación de la tasa de bloqueo > 50 % frente a la línea base de 7 días.
+
+Prometheus scrapea cada réplica de `scoring-api` (por DNS), `model-service`, los cinco workers y RabbitMQ (plugin oficial, incluida la profundidad por cola).
+
+Prueba de la alerta de fallback: con tráfico activo, `docker compose stop model-service`; en unos 80 s `FallbackAlto` pasa a *firing* tanto en Prometheus (http://localhost:9090/alerts) como en Grafana; al ejecutar `docker compose start model-service` se resuelve.

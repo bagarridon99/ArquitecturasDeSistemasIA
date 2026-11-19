@@ -1,7 +1,44 @@
 global:
-  scrape_interval: 15s
+  scrape_interval: 5s
+  evaluation_interval: 15s
+
+rule_files:
+  - /etc/prometheus/alerts.yml
 
 scrape_configs:
   - job_name: prometheus
     static_configs:
       - targets: ["localhost:9090"]
+
+  # Every replica of the scoring API (Docker DNS returns one A record per container).
+  - job_name: scoring-api
+    dns_sd_configs:
+      - names: ["scoring-api"]
+        type: A
+        port: 8000
+        refresh_interval: 5s
+
+  - job_name: model-service
+    static_configs:
+      - targets: ["model-service:9100"]
+
+  - job_name: workers
+    static_configs:
+      - targets:
+          - audit-worker:9100
+          - feature-updater:9100
+          - case-service:9100
+          - notifier:9100
+          - anomaly-worker:9100
+
+  - job_name: rabbitmq
+    static_configs:
+      - targets: ["rabbitmq:15692"]
+
+  # Per-queue depth (official RabbitMQ Prometheus plugin, detailed endpoint).
+  - job_name: rabbitmq-queues
+    metrics_path: /metrics/detailed
+    params:
+      family: ["queue_coarse_metrics"]
+    static_configs:
+      - targets: ["rabbitmq:15692"]
