@@ -16,5 +16,8 @@ if [ "$SCENARIO" = "degraded" ]; then
   docker compose stop model-service >/dev/null
   sleep 3
 fi
+START=$(date +%s)
 docker compose --profile tools run --rm --build --no-deps \
   -e SCENARIO="$SCENARIO" -e API_REPLICAS="$REPLICAS" loadtest
+# Time window of the run (epoch seconds), used to query Prometheus for the same period.
+echo "{\"start\": $START, \"end\": $(date +%s)}" > "results/locust_${SCENARIO}_window.json"
