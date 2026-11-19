@@ -32,7 +32,8 @@ services:
     entrypoint: ["sh", "-c"]
     command:
       - >
-        curl -sf -u "$$RABBITMQ_DEFAULT_USER:$$RABBITMQ_DEFAULT_PASS"
+        curl -sf --retry 30 --retry-delay 2 --retry-connrefused
+        -u "$$RABBITMQ_DEFAULT_USER:$$RABBITMQ_DEFAULT_PASS"
         -H "Content-Type: application/json" -X POST
         --data-binary @/definitions.json http://rabbitmq:15672/api/definitions
     environment:
