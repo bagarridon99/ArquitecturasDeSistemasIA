@@ -26,7 +26,7 @@ train:
 	docker compose --profile tools run --rm --build trainer
 
 test:
-	docker compose --profile tools run --rm tests
+	docker compose --profile tools run --rm --build --no-deps tests
 
 load:
 	sh scripts/run_load.sh $(SCENARIO)

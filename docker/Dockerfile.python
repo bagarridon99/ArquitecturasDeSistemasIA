@@ -1,8 +1,10 @@
 # Imagen base Python compartida. Cada servicio aporta su requirements.txt:
 #   docker build -f docker/Dockerfile.python --build-arg SERVICE=trainer .
+# REQ_FILE overrides the requirements path (the tests image uses tests/requirements.txt).
 FROM python:3.11-slim
 
 ARG SERVICE=common
+ARG REQ_FILE=services/${SERVICE}/requirements.txt
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
@@ -12,7 +14,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /app
 
 COPY services/common/requirements.txt /tmp/requirements-common.txt
-COPY services/${SERVICE}/requirements.txt /tmp/requirements-service.txt
+COPY ${REQ_FILE} /tmp/requirements-service.txt
 RUN --mount=type=cache,target=/root/.cache/pip \
     pip install -r /tmp/requirements-common.txt -r /tmp/requirements-service.txt
 

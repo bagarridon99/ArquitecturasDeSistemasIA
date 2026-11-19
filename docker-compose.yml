@@ -440,6 +440,37 @@ services:
       nginx:
         condition: service_healthy
 
+  tests:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.python
+      args:
+        SERVICE: common
+        REQ_FILE: tests/requirements.txt
+    image: escudo-digital-tests
+    profiles: ["tools"]
+    user: "0:0"            # needs the Docker socket to stop/start services (TC-07)
+    working_dir: /app
+    command: pytest tests -v -ra --junitxml=results/pytest_report.xml
+    environment:
+      GATEWAY_URL: http://nginx:80
+      API_KEY_CORE: ${API_KEY_CORE}
+      API_KEY_ANALYST: ${API_KEY_ANALYST}
+      API_KEY_SUPERVISOR: ${API_KEY_SUPERVISOR}
+      REDIS_URL: redis://redis:6379/0
+      DATABASE_URL: postgresql://fraude_app:${APP_DB_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      ADMIN_DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      RABBITMQ_API: http://rabbitmq:15672
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS}
+      PROMETHEUS_URL: http://prometheus:9090
+      MLFLOW_URL: http://mlflow:5000
+      PYTHONDONTWRITEBYTECODE: "1"
+    volumes:
+      - ./tests:/app/tests:ro
+      - ./results:/app/results
+      - /var/run/docker.sock:/var/run/docker.sock
+
   # `make proto`
   proto:
     build:
