@@ -11,3 +11,6 @@
 - Fase 1: el ONNX se exporta con onnxmltools y se conserva solo si la paridad con el modelo nativo es ≤ 1e-4 (medido: 1,8e-07); el servicio de inferencia usa el modelo nativo.
 - Fase 1: el detector de anomalías (IsolationForest, entrenado sobre train) se guarda en `models/champion/iforest.joblib`; se marca anomalía bajo el cuantil 0,1 % de los puntajes de train.
 - Fase 1: `onnxconverter-common` 1.15.0 porque la 1.14 fija protobuf 3.20.2 y choca con grpcio-tools y mlflow.
+- Fase 2: el enrutamiento canary usa `crc32(transaction_id)` en lugar de `hash()` porque el `hash` de Python cambia entre procesos y haría que una misma transacción caiga en versiones distintas.
+- Fase 2: las banderas de operación (`canary_pct`, latencia inyectada, NaN inyectado, retraso del candidato) viven en Redis y el servicio las lee cada 1 s; así las pruebas TC-06, TC-08 y TC-15 no necesitan reiniciar nada.
+- Fase 2: `model_inference_ms` incluye la latencia inyectada, para que el tablero refleje un modelo lento.

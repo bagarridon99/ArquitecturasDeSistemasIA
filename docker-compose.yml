@@ -85,6 +85,31 @@ services:
       retries: 10
       start_period: 15s
 
+  model-service:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.python
+      args:
+        SERVICE: model_service
+    command: python -m model_service.server
+    restart: unless-stopped
+    environment:
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      REDIS_URL: redis://redis:6379/0
+    volumes:
+      - ./models:/app/models:ro
+    depends_on:
+      redis:
+        condition: service_healthy
+      mlflow:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-m", "model_service.healthcheck"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 15s
+
   # Tool containers (profile "tools"): not started by `up`
   trainer:
     build:
@@ -105,6 +130,24 @@ services:
       - ./results:/app/results
     depends_on:
       mlflow:
+        condition: service_healthy
+
+  bench:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.python
+      args:
+        SERVICE: trainer
+    profiles: ["tools"]
+    command: python scripts/bench_grpc.py
+    environment:
+      MODEL_SERVICE_ADDR: model-service:50051
+    volumes:
+      - ./scripts:/app/scripts:ro
+      - ./models:/app/models:ro
+      - ./results:/app/results
+    depends_on:
+      model-service:
         condition: service_healthy
 
   # `make proto`

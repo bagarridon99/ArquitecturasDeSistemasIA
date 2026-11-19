@@ -1,0 +1,23 @@
+{
+  "calls": 1000,
+  "model_versions_seen": [
+    "v1"
+  ],
+  "local_champion_version": "v1",
+  "inference_ms": {
+    "p50": 0.13210400193929672,
+    "p95": 0.1581732042133808,
+    "p99": 0.19585966750979422,
+    "max": 18.564374923706055
+  },
+  "roundtrip_ms": {
+    "p50": 0.2986244999192422,
+    "p95": 0.3498749993468664,
+    "p99": 0.4203175003840442,
+    "max": 18.822041000021272
+  },
+  "score_parity_max_abs_diff": 0.0,
+  "goal_inference_p99_ms": 15,
+  "inference_p99_ok": true,
+  "parity_ok": true
+}

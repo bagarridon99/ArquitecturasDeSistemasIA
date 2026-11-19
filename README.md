@@ -2,7 +2,7 @@
 
 Sistema de detección de fraude en transacciones en tiempo real para el caso PagoSeguro. Implementa el diseño de las EP1/EP2 y corre en local con Docker Compose; Grafana es la interfaz. El detalle de contratos, constantes y fases está en [CLAUDE.md](CLAUDE.md).
 
-Estado: **Fase 1 (entrenamiento)**.
+Estado: **Fase 2 (servicio de inferencia gRPC)**.
 
 ## Requisitos
 
@@ -57,3 +57,20 @@ Resultados de la última ejecución (conjunto de prueba, 42,722 filas y 74 fraud
 | Precisión / recall a umbral 0,3 | 0.8551 / 0.7973 |
 | Fraude efectivo (fraude aprobado / total) | 0.00035 |
 | Falsos positivos (legítimas bloqueadas / bloqueos) | 0.0923 |
+
+## Fase 2: servicio de inferencia gRPC
+
+`model-service` implementa `ModelInference.Predict` (contrato `fraude.v1`). Carga el modelo del alias `champion` de MLflow (si MLflow no responde, usa `models/champion/`) y revisa cada 5 s si el alias cambió para recargarlo sin reiniciar. También carga el alias `candidate` y enruta a él `crc32(transaction_id) % 100 < canary_pct`, con `canary_pct` leído de Redis (`flags:canary_pct`). Expone `model_inference_ms` y `model_active_version` en el puerto 9100 y health check gRPC.
+
+```bash
+make up
+docker compose --profile tools run --rm bench   # escribe results/grpc_bench.json
+```
+
+Resultado de la última ejecución (1.000 llamadas secuenciales; fuente: `results/grpc_bench.json`):
+
+| Medida | Valor |
+|---|---|
+| p50 / p95 / p99 de inferencia | 0.132 / 0.158 / 0.196 ms |
+| p99 ida y vuelta gRPC | 0.420 ms |
+| Diferencia máxima de puntaje frente al modelo entrenado | 0.0 |
