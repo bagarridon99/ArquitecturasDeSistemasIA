@@ -89,12 +89,19 @@ class Router:
         log.info("champion is now %s", slot.version)
 
     def load_initial(self):
-        """Prefer MLflow; if it is unreachable fall back to models/champion/."""
-        self.refresh_models()
-        if self.champion is None:
-            booster, version = model_store.load_local_champion()
-            self._set_champion(Slot(booster, version))
-            log.warning("MLflow unavailable: serving local champion %s", version)
+        """Prefer MLflow; if it is unreachable use models/champion/. With no model at all
+        (fresh clone before `make train`) wait for the first one instead of crashing."""
+        while self.champion is None:
+            self.refresh_models()
+            if self.champion is not None:
+                break
+            try:
+                booster, version = model_store.load_local_champion()
+                self._set_champion(Slot(booster, version))
+                log.warning("MLflow unavailable: serving local champion %s", version)
+            except FileNotFoundError:
+                log.info("no trained model yet (run `make train`); retrying in 5 s")
+                time.sleep(5)
 
     def watch(self):
         n = 0

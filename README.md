@@ -24,14 +24,15 @@ Prometheus ◄── métricas de todos los servicios ──► Grafana (tablero
 ## Cómo levantar y verificar
 
 ```bash
-make up        # crea .env, genera el certificado TLS y levanta todo hasta quedar healthy
+make up        # crea .env, genera el certificado TLS y levanta todo (en un clon nuevo, model-service y
+               # anomaly-worker esperan al primer modelo y quedan healthy cuando termina make train)
 make train     # entrena el modelo, lo registra en MLflow (alias champion) y escribe results/
 make test      # 46 pruebas: unitarias + los 15 casos TC-01…TC-15 (results/pytest_report.xml)
 make load SCENARIO=peak   # nominal | high | peak | degraded (results/locust_*)
 make down
 ```
 
-`make test` necesita el sistema levantado y el modelo entrenado, y **supone que el alias `champion` es la versión 1** (las fixtures de `tests/fixtures/` se calibraron con ella; un clon limpio con `make up train` ya lo cumple). `scripts/collect_evidence.sh` ejecuta pruebas y carga y deja `results/evidence_tables.json` y `results/evidence_load.csv` con los valores para las tablas del informe.
+`make test` espera a que el sistema esté listo (hasta 5 min) y necesita el modelo entrenado, y **supone que el alias `champion` es la versión 1** (las fixtures de `tests/fixtures/` se calibraron con ella; un clon limpio con `make up train` ya lo cumple). `scripts/collect_evidence.sh` ejecuta pruebas y carga y deja `results/evidence_tables.json` y `results/evidence_load.csv` con los valores para las tablas del informe.
 
 | Servicio | URL local |
 |---|---|

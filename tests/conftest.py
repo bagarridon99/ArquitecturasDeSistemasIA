@@ -94,6 +94,26 @@ def wait_model_mode(consecutive: int = 20, timeout: float = 90) -> bool:
     return False
 
 
+@pytest.fixture(autouse=True)
+def stack_ready(request):
+    """Integration tests need the whole stack: wait (once) until /readyz answers 200."""
+    if request.node.get_closest_marker("integration") is None or _READY["ok"]:
+        return
+    deadline = time.time() + 300
+    while time.time() < deadline:
+        try:
+            if requests.get(f"{GATEWAY}/readyz", timeout=3).status_code == 200:
+                _READY["ok"] = True
+                return
+        except requests.RequestException:
+            pass
+        time.sleep(3)
+    pytest.fail("the stack is not ready: run `make up` and `make train` first")
+
+
+_READY = {"ok": False}
+
+
 @pytest.fixture(scope="session")
 def redis_client():
     client = redis.Redis.from_url(REDIS_URL)

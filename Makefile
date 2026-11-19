@@ -9,7 +9,8 @@ certs:
 	sh scripts/gen_certs.sh
 
 up: .env certs
-	docker compose up -d --build --wait
+	docker compose up -d --build
+	@echo "Stack started. model-service and anomaly-worker wait for a trained model: run 'make train' on a fresh clone, then 'docker compose ps' until everything is healthy."
 
 down:
 	docker compose down

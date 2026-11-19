@@ -1,5 +1,6 @@
 """Anomaly worker: q.anomaly -> IsolationForest (trained on the train split) flags outliers."""
 import math
+import time
 
 import joblib
 import numpy as np
@@ -13,6 +14,9 @@ from workers.base import parse_event, run
 log = setup_logging("anomaly")
 PROCESSED = Counter("anomaly_events_processed_total", "Events scored by the anomaly detector")
 FLAGGED = Counter("anomalies_flagged_total", "Events flagged as anomalies")
+while not (CHAMPION_DIR / "iforest.joblib").exists():   # fresh clone: wait for `make train`
+    log.info("no trained anomaly detector yet (run `make train`); retrying in 5 s")
+    time.sleep(5)
 bundle = joblib.load(CHAMPION_DIR / "iforest.joblib")
 detector, threshold = bundle["model"], bundle["threshold"]
 client = aioredis.Redis.from_url(REDIS_URL)
