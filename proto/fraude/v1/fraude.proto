@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package fraude.v1;
+
+service ModelInference {
+  rpc Predict(ScoringRequest) returns (ScoringResponse);
+}
+
+enum Channel {
+  CHANNEL_UNSPECIFIED = 0;
+  CHANNEL_POS = 1;
+  CHANNEL_ECOMMERCE = 2;
+  CHANNEL_ATM = 3;
+  CHANNEL_APP = 4;
+}
+
+message ScoringRequest {
+  string transaction_id = 1;
+  string card_token = 2;
+  string customer_ref = 3;
+  int64 amount_clp = 4;
+  Channel channel = 5;
+  string merchant_mcc = 6;
+  int64 event_ts_ms = 7;
+  map<string, float> features = 8;
+}
+
+message ScoringResponse {
+  string transaction_id = 1;
+  float score = 2;
+  string model_version = 3;
+  float inference_ms = 4;
+}

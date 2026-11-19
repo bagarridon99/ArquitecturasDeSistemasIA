@@ -1,0 +1,21 @@
+# Imagen base Python compartida. Cada servicio aporta su requirements.txt:
+#   docker build -f docker/Dockerfile.python --build-arg SERVICE=trainer .
+FROM python:3.11-slim
+
+ARG SERVICE=common
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1 \
+    PYTHONPATH=/app/services:/app/services/common/gen
+
+WORKDIR /app
+
+COPY services/common/requirements.txt /tmp/requirements-common.txt
+COPY services/${SERVICE}/requirements.txt /tmp/requirements-service.txt
+RUN --mount=type=cache,target=/root/.cache/pip \
+    pip install -r /tmp/requirements-common.txt -r /tmp/requirements-service.txt
+
+RUN useradd --create-home --uid 1000 app
+COPY --chown=app:app services /app/services
+USER app

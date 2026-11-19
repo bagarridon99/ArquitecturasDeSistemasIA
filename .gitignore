@@ -1,0 +1,21 @@
+# Datos y modelos (pesados, no se versionan)
+data/*
+!data/.gitkeep
+models/*
+!models/.gitkeep
+
+# Resultados pesados
+results/*.parquet
+
+# Secretos y certificados
+.env
+infra/nginx/certs/
+*.pem
+*.key
+*.crt
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
