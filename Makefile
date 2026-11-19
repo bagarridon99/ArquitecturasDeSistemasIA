@@ -1,12 +1,15 @@
 SCENARIO ?= nominal
 
-.PHONY: up down proto train test load logs
+.PHONY: up down proto certs train test load logs
 
 .env:
 	cp .env.example .env
 
-up: .env
-	docker compose up -d --wait
+certs:
+	sh scripts/gen_certs.sh
+
+up: .env certs
+	docker compose up -d --build --wait
 
 down:
 	docker compose down

@@ -2,7 +2,7 @@
 
 Sistema de detección de fraude en transacciones en tiempo real para el caso PagoSeguro. Implementa el diseño de las EP1/EP2 y corre en local con Docker Compose; Grafana es la interfaz. El detalle de contratos, constantes y fases está en [CLAUDE.md](CLAUDE.md).
 
-Estado: **Fase 3 (Scoring API)**.
+Estado: **Fase 4 (gateway Nginx)**.
 
 ## Requisitos
 
@@ -21,6 +21,8 @@ make down
 
 | Servicio | URL |
 |---|---|
+| Gateway HTTP / HTTPS (autofirmado) | http://localhost:8080 · https://localhost:8443 |
+| Swagger | http://localhost:8080/docs |
 | Grafana (admin/admin, demo) | http://localhost:3000 |
 | Prometheus | http://localhost:9090 |
 | MLflow | http://localhost:5001 |
@@ -84,3 +86,14 @@ Reglas de fallback (`mode: fallback`) cuando: el modelo falla o expira, el break
 Autenticación por cabecera `X-API-Key` (claves por rol en `.env`): `core` puntúa; `supervisor` activa el pánico (`POST /v1/admin/panic`). Se responde 401 sin clave o con clave errónea y 403 si el rol no alcanza. Un string con un número de tarjeta válido (13–19 dígitos que pasan Luhn) en cualquier campo da 422, sin repetir ni guardar el contenido.
 
 Las fixtures `tests/fixtures/{legit,fraud,gray}.json` salen de filas reales del conjunto de prueba (`scripts/make_fixtures.py`).
+
+## Fase 4: gateway Nginx
+
+Todo el tráfico entra por Nginx: HTTP en 8080 y HTTPS con certificado autofirmado en 8443 (`make up` lo genera con `scripts/gen_certs.sh`; no se versiona). Aplica un límite de tasa por clave (`NGINX_RATE_LIMIT_RPS`, por defecto 1.500 req/s con ráfaga de 200; 429 al excederlo), tamaño máximo de cuerpo de 16 KB, cabeceras de seguridad y balanceo entre las réplicas de `scoring-api`. `/metrics` no se expone por el gateway.
+
+```bash
+curl -k https://localhost:8443/healthz
+curl -s -H "X-API-Key: core-demo-key" -H "Content-Type: application/json" \
+  -d @tests/fixtures/legit.json http://localhost:8080/v1/score
+docker compose up -d --scale scoring-api=4     # Nginx se reinicia solo y toma las nuevas réplicas
+```

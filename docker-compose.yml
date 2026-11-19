@@ -118,6 +118,8 @@ services:
         SERVICE: scoring_api
     command: uvicorn scoring_api.main:app --host 0.0.0.0 --port 8000 --no-access-log
     restart: unless-stopped
+    deploy:
+      replicas: 2
     environment:
       REDIS_URL: redis://redis:6379/0
       RABBITMQ_URL: amqp://${RABBITMQ_DEFAULT_USER}:${RABBITMQ_DEFAULT_PASS}@rabbitmq:5672/
@@ -136,6 +138,28 @@ services:
       timeout: 5s
       retries: 12
       start_period: 10s
+
+  nginx:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    environment:
+      NGINX_RATE_LIMIT_RPS: ${NGINX_RATE_LIMIT_RPS:-1500}
+      NGINX_RATE_BURST: ${NGINX_RATE_BURST:-200}
+    ports:
+      - "${GATEWAY_HTTP_PORT:-8080}:80"
+      - "${GATEWAY_HTTPS_PORT:-8443}:443"
+    volumes:
+      - ./infra/nginx/default.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ./infra/nginx/certs:/etc/nginx/certs:ro
+    depends_on:
+      scoring-api:
+        condition: service_healthy
+        restart: true
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/healthz"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
 
   # Tool containers (profile "tools"): not started by `up`
   trainer:

@@ -20,3 +20,6 @@
 - Fase 3: el breaker abre con 5 fallos seguidos o ≥ 50 % de error en las últimas 20 llamadas (mínimo 10), espera 5 s y cierra tras 3 sondas exitosas, de una en una.
 - Fase 3: el servicio se publica en el gateway en la Fase 4; mientras tanto se prueba desde la red de Docker. El caso TC-03 (zona gris → review) se verifica aquí; la creación del caso en PostgreSQL queda para la Fase 5.
 - Fase 3: la API declara el exchange `fraud.events` al arrancar (mismos parámetros que `definitions.json` de la Fase 5) para poder publicar antes de que exista la topología completa.
+- Fase 4: Nginx usa un `upstream` con keepalive hacia `scoring-api`; como resuelve los nombres al arrancar, el servicio depende de `scoring-api` con `restart: true` y Compose lo reinicia al cambiar el número de réplicas (verificado con `--scale scoring-api=4`).
+- Fase 4: por defecto `scoring-api` corre con 2 réplicas; el límite por clave es 1.500 req/s con ráfaga de 200 (variables `NGINX_RATE_LIMIT_RPS` y `NGINX_RATE_BURST`), por encima del pico de 1.000 TPS del caso.
+- Fase 4: el Swagger de FastAPI carga sus archivos desde un CDN, así que `/docs` necesita internet en el navegador; la API en sí no depende de internet.
