@@ -2,7 +2,7 @@
 
 Sistema de detección de fraude en transacciones en tiempo real para el caso PagoSeguro. Implementa el diseño de las EP1/EP2 y corre en local con Docker Compose; Grafana es la interfaz. El detalle de contratos, constantes y fases está en [CLAUDE.md](CLAUDE.md).
 
-Estado: **Fase 7 (simulador y carga)**.
+Estado: **Fase 8 (drift, reentrenamiento, canary y rollback)**.
 
 ## Requisitos
 
@@ -158,3 +158,24 @@ Notas sobre estas mediciones:
 - En el pico, Locust corre con 4 procesos y reporta los percentiles por encima de 100 ms aproximados a múltiplos de 10 ms. El generador de carga, Nginx, 4 réplicas de API, el modelo y los workers comparten las mismas CPU del portátil, así que el pico mide el sistema completo en una sola máquina, no un despliegue real.
 - El 21,6 % de fallback del pico son llamadas al modelo que superan el timeout de 60 ms cuando la CPU se satura; la respuesta sigue siendo válida (decisión por reglas) y el error es 0 %. Con 100 TPS el fallback es 0 %.
 - Locust muestra errores de `use_response_times_cache` al escribir el historial del pico; no afectan al resumen, pero `locust_peak_stats_history.csv` queda incompleto.
+
+## Fase 8: drift, reentrenamiento, canary y rollback
+
+`drift-monitor` calcula cada 15 s el PSI de las 29 variables (ventana reciente de `audit_log.features` frente a la distribución de referencia del campeón, deciles de entrenamiento) y publica `feature_psi{feature}`, `drift_psi_max`, `block_rate_ratio_7d` y `canary_traffic_ratio`. El ciclo, con cada transición en la tabla `model_events`:
+
+1. **Reentrenamiento** cuando se cumplen a la vez PSI > 0,2, etiquetas nuevas suficientes y horas desde el último. Entrena con el conjunto de entrenamiento original más las muestras recientes con etiqueta real, y registra el candidato en MLflow (alias `candidate`).
+2. **Compuerta**: AUC-PR mejor que el campeón, recall a 1 % de falsos positivos sin empeorar y p99 en sombra ≤ 15 ms, medidos sobre una parte de los datos recientes que no se usó para entrenar.
+3. **Aprobación humana**: `POST /v1/admin/promote` con `{"approve": true|false}` (rol supervisor); con `AUTO_APPROVE=true` se aprueba sola (solo para demo).
+4. **Canary** del 10 % del tráfico durante `CANARY_MINUTES`. Se revierte si el p99 supera 180 ms o si aumentan los errores (fallback + 5xx) más de 1 punto sobre la línea base.
+5. **Promoción** del alias `champion` al candidato (el servicio de modelo lo recarga solo), o **rollback** que borra el alias candidato y devuelve el 100 % al campeón.
+
+Valores de producción: 5.000 etiquetas, 24 h y aprobación manual. El `.env.example` trae los de demo (`RETRAIN_MIN_LABELS=500`, `RETRAIN_MIN_HOURS=0`, `AUTO_APPROVE=true`, canary de 2 min). Para probar el rollback: `FORCE_BAD_CANDIDATE=true` (o la bandera de Redis `flags:force_bad_candidate`) hace que el candidato degrade bajo tráfico real.
+
+Demostración reproducible:
+
+```bash
+docker compose --profile tools run --rm simulator --tps 50 --duration 420 --fraud-boost 20 --drift 2
+docker compose logs -f drift-monitor      # y el panel «Modelo» de Grafana
+```
+
+Resultado de una ejecución real (fuente: `results/drift_cycle_events.json`): con 2σ de drift el PSI máximo pasó de 0,013 (tráfico normal) a más de 5; el monitor reentrenó con 4,499 filas etiquetadas recientes, el candidato v2 pasó la compuerta (AUC-PR 0.987 frente a 0.956 del campeón en datos recientes), corrió en canary 2 min y fue promovido; como la demo no tiene enfriamiento, repitió el ciclo hasta v4 mientras el PSI frente a la referencia seguía alto.

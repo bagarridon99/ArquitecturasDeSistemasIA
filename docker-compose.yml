@@ -320,6 +320,47 @@ services:
       retries: 6
       start_period: 20s
 
+  drift-monitor:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.python
+      args:
+        SERVICE: drift_monitor
+    command: python -m drift_monitor.monitor
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://fraude_app:${APP_DB_PASSWORD}@postgres:5432/${POSTGRES_DB}
+      REDIS_URL: redis://redis:6379/0
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      PROMETHEUS_URL: http://prometheus:9090
+      RETRAIN_MIN_LABELS: ${RETRAIN_MIN_LABELS:-5000}
+      RETRAIN_MIN_HOURS: ${RETRAIN_MIN_HOURS:-24}
+      AUTO_APPROVE: ${AUTO_APPROVE:-false}
+      FORCE_BAD_CANDIDATE: ${FORCE_BAD_CANDIDATE:-false}
+      DRIFT_INTERVAL_SECONDS: ${DRIFT_INTERVAL_SECONDS:-15}
+      DRIFT_WINDOW_MINUTES: ${DRIFT_WINDOW_MINUTES:-5}
+      CANARY_MINUTES: ${CANARY_MINUTES:-3}
+      HOME: /tmp
+      GIT_PYTHON_REFRESH: quiet
+    volumes:
+      - ./data:/app/data:ro
+      - ./models:/app/models:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      mlflow:
+        condition: service_healthy
+      prometheus:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:9100/metrics', timeout=2)"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 20s
+
   # Tool containers (profile "tools"): not started by `up`
   trainer:
     build:
