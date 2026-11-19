@@ -85,7 +85,29 @@ services:
       retries: 10
       start_period: 15s
 
-  # Tool container: `make proto` (not started by `up`)
+  # Tool containers (profile "tools"): not started by `up`
+  trainer:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.python
+      args:
+        SERVICE: trainer
+    profiles: ["tools"]
+    command: python -m trainer.train
+    environment:
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      MPLCONFIGDIR: /tmp/mpl
+      HOME: /tmp
+      GIT_PYTHON_REFRESH: quiet
+    volumes:
+      - ./data:/app/data:ro
+      - ./models:/app/models
+      - ./results:/app/results
+    depends_on:
+      mlflow:
+        condition: service_healthy
+
+  # `make proto`
   proto:
     build:
       context: .

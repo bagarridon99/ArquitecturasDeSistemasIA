@@ -2,7 +2,7 @@
 
 Sistema de detección de fraude en transacciones en tiempo real para el caso PagoSeguro. Implementa el diseño de las EP1/EP2 y corre en local con Docker Compose; Grafana es la interfaz. El detalle de contratos, constantes y fases está en [CLAUDE.md](CLAUDE.md).
 
-Estado: **Fase 0 (esqueleto)**.
+Estado: **Fase 1 (entrenamiento)**.
 
 ## Requisitos
 
@@ -37,3 +37,23 @@ docker run --rm -v "$PWD/data:/data:ro" python:3.11-slim sh -c \
   "pip install -q pandas && python -c \"import pandas as pd; df=pd.read_csv('/data/creditcard.csv'); print(df.shape, df.Class.mean())\""
 # esperado: (284807, 31) y ≈ 0.00172
 ```
+
+## Fase 1: entrenamiento y evaluación
+
+```bash
+make train    # corre en contenedor; deja models/champion/, results/ y registra fraude-xgb en MLflow
+```
+
+Genera `results/metrics.json`, `results/pr_curve.png`, `results/confusion_matrix.png`, `results/shap_summary.png` y `results/test_split.parquet` (este último no se versiona; lo usa el simulador). El modelo queda registrado en MLflow como `fraude-xgb` con el alias `champion`.
+
+Resultados de la última ejecución (conjunto de prueba, 42,722 filas y 74 fraudes; fuente: `results/metrics.json`):
+
+| Métrica | Valor |
+|---|---|
+| AUC-PR | 0.8516 |
+| AUC-ROC | 0.9776 |
+| Recall a 1 % de falsos positivos | 0.8784 |
+| Precisión / recall a umbral 0,7 | 0.9077 / 0.7973 |
+| Precisión / recall a umbral 0,3 | 0.8551 / 0.7973 |
+| Fraude efectivo (fraude aprobado / total) | 0.00035 |
+| Falsos positivos (legítimas bloqueadas / bloqueos) | 0.0923 |

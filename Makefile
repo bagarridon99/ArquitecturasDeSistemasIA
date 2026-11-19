@@ -21,7 +21,7 @@ proto:
 
 # Phases 1, 9 and 7: these targets run services added in later phases.
 train:
-	docker compose --profile tools run --rm trainer
+	docker compose --profile tools run --rm --build trainer
 
 test:
 	docker compose --profile tools run --rm tests

@@ -1,0 +1,10 @@
+import logging
+import os
+
+
+def setup_logging(name: str) -> logging.Logger:
+    logging.basicConfig(
+        level=os.environ.get("LOG_LEVEL", "INFO"),
+        format="%(asctime)s %(levelname)s %(name)s %(message)s",
+    )
+    return logging.getLogger(name)
