@@ -1,0 +1,110 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Escudo Digital - Presentación EP3</title><style>
+@page { size: 1920px 1080px; margin: 0 }
+* { box-sizing: border-box; margin: 0; padding: 0 }
+body { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; color: #14213d; background: #fff }
+.slide { width: 1920px; height: 1080px; position: relative; overflow: hidden; page-break-after: always; background: #fff; padding: 74px 96px 70px }
+.slide.dark { background: linear-gradient(135deg, #0b2545 0%, #13315c 60%, #1b4d7a 100%); color: #fff }
+.tag { font-size: 24px; letter-spacing: .12em; text-transform: uppercase; color: #13a89e; font-weight: 700 }
+.who { position: absolute; top: 62px; right: 96px; background: #e7f5f3; color: #0b6b63; border-radius: 40px; padding: 10px 26px; font-size: 24px; font-weight: 600 }
+h1 { font-size: 66px; line-height: 1.08; margin: 18px 0 34px; color: #0b2545; font-weight: 750; letter-spacing: -.01em }
+.dark h1 { color: #fff }
+p, li { font-size: 31px; line-height: 1.42 }
+ul { padding-left: 38px } li { margin-bottom: 14px }
+.foot { position: absolute; left: 96px; right: 96px; bottom: 30px; display: flex; justify-content: space-between; font-size: 20px; color: #8a94a6 }
+.cols { display: flex; gap: 56px } .col { flex: 1 }
+.card { background: #f4f7fb; border-radius: 22px; padding: 30px 36px } .card h3 { font-size: 30px; margin-bottom: 12px; color: #0b2545 }
+.card.bad { background: #fdeeee } .card.good { background: #e9f7ef } .card.warn { background: #fff6e0 }
+.shot { border-radius: 14px; box-shadow: 0 10px 34px rgba(11,37,69,.22); display: block }
+.cap { font-size: 21px; color: #6b7691; margin-top: 12px }
+table { border-collapse: collapse; width: 100%; font-size: 29px } th { text-align: left; background: #0b2545; color: #fff; padding: 14px 18px }
+td { padding: 13px 18px; border-bottom: 1px solid #dde3ee } tr:nth-child(even) td { background: #f6f8fc }
+td.r, th.r { text-align: right }
+.big { font-size: 100px; font-weight: 800; color: #13a89e; line-height: 1 } .lab { font-size: 25px; color: #6b7691 }
+.kpis { display: flex; gap: 28px; margin: 12px 0 30px } .kpi { flex: 1; background: #f4f7fb; border-radius: 22px; padding: 26px 30px }
+.ok { color: #1a8f4c; font-weight: 700 } .no { color: #c0392b; font-weight: 700 }
+.box { fill: #f4f7fb; stroke: #0b2545; stroke-width: 2.5; rx: 16 } .box.h { fill: #e7f5f3; stroke: #13a89e } .box.d { fill: #0b2545 }
+.t { font: 600 26px -apple-system, Arial; fill: #0b2545 } .t.s { font-size: 21px; font-weight: 400; fill: #4a5670 } .t.w { fill: #fff }
+.ar { stroke: #6b7691; stroke-width: 3; fill: none; marker-end: url(#a) }
+</style><body><section class="slide dark" style="padding:150px 120px"><div class="tag" style="color:#7fe3d8">ITY1102 · Evaluación parcial 3 · Caso PagoSeguro</div>
+<h1 style="font-size:118px;margin:34px 0 20px">Escudo Digital</h1><p style="font-size:46px;opacity:.92">Detección de fraude en transacciones en tiempo real</p>
+<p style="font-size:32px;opacity:.75;margin-top:30px">XGBoost · gRPC · RabbitMQ · Redis · PostgreSQL · Prometheus · Grafana, todo en Docker Compose</p>
+<div style="position:absolute;left:120px;bottom:130px;font-size:40px;line-height:1.7"><b>Bastián Garrido</b> · <b>Benjamín Stagnaro</b> · <b>José Concha</b></div>
+<div style="position:absolute;left:120px;bottom:70px;font-size:26px;opacity:.7">Repositorio: github.com/bagarridon99/ArquitecturasDeSistemasIA</div></section><section class="slide"><div class="tag">Contexto y arquitectura</div><div class="who">Bastián Garrido</div><h1>El problema y la solución</h1>
+<div class="cols"><div class="col"><div class="card bad"><h3>Hoy, con reglas</h3><p>0,5 % de fraude efectivo (≈ USD 500.000 al año) y un 40 % de transacciones legítimas bloqueadas por error, sobre unas 200.000 transacciones diarias.</p></div>
+<div class="card good" style="margin-top:26px"><h3>Metas del caso</h3><p>Fraude efectivo &lt; 0,1 % · falsos positivos &lt; 5 % · p99 &lt; 90 ms (EP2: &lt; 200 ms) · picos de 1.000 TPS.</p></div></div>
+<div class="col"><div class="card" style="height:100%"><h3>Nuestra solución</h3><ul><li>Un modelo supervisado (XGBoost) decide <b>approve · review · block</b> en tiempo real.</li><li>Si el modelo falla, decide un conjunto de <b>reglas</b> y el sistema sigue respondiendo.</li><li>Los eventos asíncronos alimentan la auditoría, los casos de revisión y el reentrenamiento.</li><li>Todo corre <b>en local con Docker Compose</b> y Grafana es la interfaz (acordado con la docente en lugar de AWS).</li></ul></div></div></div><div class="foot"><span>Escudo Digital · ITY1102 · EP3</span><span>2</span></div></section><section class="slide"><div class="tag">Contexto y arquitectura</div><div class="who">Bastián Garrido</div><h1>Arquitectura del sistema</h1><svg viewBox="0 0 1728 700" width="1728" height="700"><defs><marker id="a" markerWidth="12" markerHeight="12" refX="9" refY="6" orient="auto"><path d="M0,0 L12,6 L0,12 z" fill="#6b7691"/></marker></defs>
+<rect class="box" x="0" y="40" width="190" height="96"/><text class="t" x="95" y="96" text-anchor="middle">Cliente</text>
+<rect class="box h" x="260" y="40" width="250" height="96"/><text class="t" x="385" y="82" text-anchor="middle">Nginx</text><text class="t s" x="385" y="114" text-anchor="middle">TLS · límite · balanceo</text>
+<rect class="box h" x="590" y="40" width="300" height="96"/><text class="t" x="740" y="82" text-anchor="middle">scoring-api ×N</text><text class="t s" x="740" y="114" text-anchor="middle">FastAPI · breaker · reglas</text>
+<line class="ar" x1="190" y1="88" x2="258" y2="88"/><line class="ar" x1="510" y1="88" x2="588" y2="88"/>
+<rect class="box" x="590" y="240" width="300" height="96"/><text class="t" x="740" y="282" text-anchor="middle">Redis</text><text class="t s" x="740" y="314" text-anchor="middle">ventana 5 min · banderas</text>
+<rect class="box h" x="980" y="40" width="330" height="96"/><text class="t" x="1145" y="82" text-anchor="middle">model-service</text><text class="t s" x="1145" y="114" text-anchor="middle">gRPC · XGBoost · 60 ms</text>
+<rect class="box" x="1400" y="40" width="300" height="96"/><text class="t" x="1550" y="82" text-anchor="middle">MLflow</text><text class="t s" x="1550" y="114" text-anchor="middle">champion · candidate</text>
+<line class="ar" x1="890" y1="88" x2="978" y2="88"/><line class="ar" x1="1400" y1="88" x2="1312" y2="88"/><line class="ar" x1="740" y1="136" x2="740" y2="238"/>
+<rect class="box h" x="590" y="430" width="300" height="96"/><text class="t" x="740" y="472" text-anchor="middle">RabbitMQ</text><text class="t s" x="740" y="504" text-anchor="middle">fraud.events · DLQ</text>
+<line class="ar" x1="590" y1="110" x2="520" y2="110" style="display:none"/><path class="ar" d="M690,136 L690,200 L560,200 L560,478 L588,478"/>
+<rect class="box" x="980" y="400" width="720" height="160"/><text class="t" x="1340" y="446" text-anchor="middle">Workers</text><text class="t s" x="1340" y="486" text-anchor="middle">audit · feature-updater · case-service (SHAP)</text><text class="t s" x="1340" y="522" text-anchor="middle">notifier · anomaly (IsolationForest)</text>
+<line class="ar" x1="890" y1="478" x2="978" y2="478"/>
+<rect class="box" x="980" y="610" width="330" height="80"/><text class="t" x="1145" y="660" text-anchor="middle">PostgreSQL</text>
+<line class="ar" x1="1145" y1="560" x2="1145" y2="608"/>
+<rect class="box d" x="0" y="430" width="470" height="96"/><text class="t w" x="235" y="472" text-anchor="middle">Prometheus → Grafana</text><text class="t s" style="fill:#c9d4ea" x="235" y="504" text-anchor="middle">3 tableros · 5 alertas</text>
+<rect class="box d" x="1400" y="610" width="300" height="80"/><text class="t w" x="1550" y="660" text-anchor="middle">drift-monitor</text>
+<path class="ar" d="M1400,650 L1312,650" /></svg><p class="cap" style="font-size:24px">16 contenedores en Docker Compose. La decisión (flujo síncrono) no espera a los workers: los eventos viajan por RabbitMQ.</p><div class="foot"><span>Escudo Digital · ITY1102 · EP3</span><span>3</span></div></section><section class="slide"><div class="tag">Contexto y arquitectura</div><div class="who">Bastián Garrido</div><h1>Cómo se decide una transacción</h1>
+<div class="cols"><div class="col" style="flex:1.05"><ul>
+<li><b>Autenticación y guardrails:</b> clave por rol (401/403); un número de tarjeta válido (Luhn) en cualquier campo da 422.</li>
+<li><b>Redis:</b> ventana de 5 min por cliente, bandera de pánico e idempotencia, en un solo viaje.</li>
+<li><b>Modelo por gRPC:</b> timeout de 60 ms y deadline global de 180 ms.</li>
+<li><b>Umbrales:</b> &lt; 0,3 approve · 0,3 a 0,7 review · &gt; 0,7 block.</li>
+<li><b>Evento a RabbitMQ</b> con confirmación. La respuesta trae solo decisión y modo: <b>nunca el score</b>.</li></ul></div>
+<div class="col"><img class="shot" src="../capturas/07_post_score.png" width="780"><div class="cap">Respuestas reales: legítima approve, fraude block, zona gris review, clave inválida 401.</div></div></div><div class="foot"><span>Escudo Digital · ITY1102 · EP3</span><span>4</span></div></section><section class="slide"><div class="tag">Contexto y arquitectura</div><div class="who">Bastián Garrido</div><h1>Resiliencia: el modelo cae y el sistema sigue</h1>
+<div class="cols"><div class="col"><ul><li><b>Fallback por reglas</b> (monto y agregados de 5 min) si el modelo falla o expira, el breaker está abierto, la respuesta es incoherente (NaN) o el pánico está activo.</li>
+<li><b>Circuit breaker:</b> abre tras 5 fallos seguidos, prueba con una solicitud a la vez y cierra tras 3 aciertos.</li>
+<li><b>Medido con el modelo detenido</b> (100 TPS): 100 TPS, p99 de 19 ms y 0 % de error.</li>
+<li>La alerta <b>Fallback alto</b> pasó a Firing a los 40 s.</li></ul></div>
+<div class="col"><img class="shot" src="../capturas/12b_grafana_tecnico_modelo_caido.png" width="860"><div class="cap">Tablero Técnico con el modelo apagado: fallback 100 %, breaker ABIERTO, 40 TPS atendidos.</div></div></div><div class="foot"><span>Escudo Digital · ITY1102 · EP3</span><span>5</span></div></section><section class="slide"><div class="tag">Modelo y datos</div><div class="who">Benjamín Stagnaro</div><h1>Datos y modelo</h1>
+<div class="kpis"><div class="kpi"><div class="big">284.807</div><div class="lab">transacciones (Kaggle, mlg-ulb)</div></div><div class="kpi"><div class="big">0,17 %</div><div class="lab">son fraude (492 casos)</div></div><div class="kpi"><div class="big">29</div><div class="lab">variables: V1 a V28 y Amount</div></div></div>
+<div class="cols"><div class="col"><ul><li>Partición <b>70 / 15 / 15</b> estratificada con semilla fija; la prueba tiene 42.722 filas y 74 fraudes.</li>
+<li><b>XGBoost</b> con <code>scale_pos_weight</code> para el desbalance y early stopping en validación.</li></ul></div>
+<div class="col"><ul><li>Se descarta <b>Time</b>: es el segundo desde la primera transacción del dataset y no existe en producción.</li>
+<li>El modelo se registra en <b>MLflow</b> (alias <i>champion</i>) y se exporta a ONNX con prueba de paridad.</li></ul></div></div><div class="foot"><span>Escudo Digital · ITY1102 · EP3</span><span>6</span></div></section><section class="slide"><div class="tag">Modelo y datos</div><div class="who">Benjamín Stagnaro</div><h1>Resultados del modelo</h1>
+<div class="cols"><div class="col" style="flex:.95"><table><tr><th>Métrica (conjunto de prueba)</th><th class="r">Valor</th></tr>
+<tr><td>AUC-PR (meta &gt; 0,7)</td><td class="r ok">0,8516</td></tr><tr><td>AUC-ROC</td><td class="r">0,9776</td></tr>
+<tr><td>Recall a 1 % de falsos positivos</td><td class="r">0,878</td></tr>
+<tr><td>Precisión / recall con umbral 0,7</td><td class="r">0,908 / 0,797</td></tr>
+<tr><td>Fraude efectivo (meta &lt; 0,1 %)</td><td class="r ok">0,035 %</td></tr>
+<tr><td>Falsos positivos (meta &lt; 5 %)</td><td class="r no">9,2 %</td></tr></table>
+<p class="cap" style="font-size:24px;margin-top:16px">Los falsos positivos son 6 de 65 bloqueos: la cifra es poco estable y no alcanza la meta del caso. Lo decimos tal cual.</p></div>
+<div class="col"><img class="shot" src="../capturas/01a_curva_precision_recall.png" width="500" style="display:inline-block"> <img class="shot" src="../capturas/01b_matriz_de_confusion.png" width="610" style="display:inline-block;margin-top:12px"></div></div><div class="foot"><span>Escudo Digital · ITY1102 · EP3</span><span>7</span></div></section><section class="slide"><div class="tag">Modelo y datos</div><div class="who">Benjamín Stagnaro</div><h1>Explicabilidad e inferencia</h1>
+<div class="cols"><div class="col"><img class="shot" src="../capturas/03_shap_summary.png" width="760"><div class="cap">SHAP: las variables V14, V4, V12 y V10 son las que más pesan.</div></div>
+<div class="col"><ul><li><b>SHAP por caso:</b> cada transacción en revisión o bloqueada crea un caso con su explicación para el analista.</li>
+<li><b>Doble aprobación:</b> el analista propone un bloqueo definitivo y un supervisor lo aprueba.</li>
+<li><b>Inferencia gRPC:</b> p99 de <b>0,20 ms</b> en 1.000 llamadas (presupuesto: 15 ms), con puntajes idénticos al modelo entrenado.</li>
+<li><b>ONNX:</b> diferencia máxima de 1,8 × 10⁻⁷ frente al modelo nativo.</li></ul></div></div><div class="foot"><span>Escudo Digital · ITY1102 · EP3</span><span>8</span></div></section><section class="slide"><div class="tag">Modelo y datos</div><div class="who">Benjamín Stagnaro</div><h1>Drift, reentrenamiento, canary y rollback</h1>
+<div class="cols"><div class="col" style="flex:.9"><ul><li><b>PSI</b> por variable frente a la referencia de entrenamiento: con tráfico normal el máximo es 0,013.</li>
+<li>Con un desplazamiento de <b>2σ</b> en 6 variables, el PSI máximo pasó de 5 y la alerta saltó.</li>
+<li><b>Reentrena</b> con datos recientes etiquetados y aplica la compuerta: AUC-PR 0,987 frente a 0,956 del campeón.</li>
+<li><b>Canary del 10 %</b> y promoción; si se degrada, <b>rollback automático</b> (prueba TC-15: error de 10,2 % y el campeón no cambia).</li></ul></div>
+<div class="col"><img class="shot" src="../capturas/10_grafana_modelo_drift.png" width="780"><div class="cap">Tablero Modelo durante la demo de drift (PSI hasta 5,4 y canary del 10 %).</div></div></div><div class="foot"><span>Escudo Digital · ITY1102 · EP3</span><span>9</span></div></section><section class="slide"><div class="tag">Operación, pruebas y conclusiones</div><div class="who">José Concha</div><h1>Observabilidad: tres tableros y cinco alertas</h1>
+<div style="display:flex;gap:26px"><div><img class="shot" src="../capturas/09_grafana_tecnico_carga_100tps.png" width="560"><div class="cap">Técnico: latencias, TPS, fallback, breaker, colas</div></div>
+<div><img class="shot" src="../capturas/10_grafana_modelo_drift.png" width="560"><div class="cap">Modelo: PSI, canary, puntajes, anomalías</div></div>
+<div><img class="shot" src="../capturas/11_grafana_negocio.png" width="560"><div class="cap">Negocio: decisiones, fraude efectivo, casos</div></div></div>
+<p style="margin-top:22px;font-size:28px">Todo se aprovisiona por archivos. Alertas: <b>p99 &gt; 0,18 s</b> · <b>fallback &gt; 1 %</b> · <b>5xx &gt; 0,5 %</b> · <b>PSI &gt; 0,2</b> · <b>desviación de la tasa de bloqueo &gt; 50 %</b>.</p><div class="foot"><span>Escudo Digital · ITY1102 · EP3</span><span>10</span></div></section><section class="slide"><div class="tag">Operación, pruebas y conclusiones</div><div class="who">José Concha</div><h1>Pruebas: 46 de 46 pasan</h1>
+<div class="cols"><div class="col" style="flex:.9"><ul><li><b>28 unitarias:</b> Luhn y detección de tarjetas, guardrails, circuit breaker, umbrales, reglas y PSI.</li>
+<li><b>15 casos de integración</b> (TC-01 a TC-15) contra el sistema levantado.</li>
+<li>Incluyen modelo detenido, latencia inyectada, ráfaga con 429, mensaje venenoso a la DLQ, auditoría inmutable, pánico, drift con alerta y canary degradado con rollback.</li>
+<li>También pasan <b>desde un clon limpio</b>: <code>make up train test</code>.</li></ul></div>
+<div class="col"><img class="shot" src="../capturas/14_pytest.png" height="800"></div></div><div class="foot"><span>Escudo Digital · ITY1102 · EP3</span><span>11</span></div></section><section class="slide"><div class="tag">Operación, pruebas y conclusiones</div><div class="who">José Concha</div><h1>Carga y latencia: qué cumple y qué no</h1>
+<table><tr><th>Escenario</th><th class="r">TPS obj.</th><th class="r">TPS real</th><th class="r">p50</th><th class="r">p95</th><th class="r">p99 (ms)</th><th class="r">Error</th><th class="r">Fallback</th></tr>
+<tr><td>Nominal</td><td class="r">2,3</td><td class="r">2,3</td><td class="r">11</td><td class="r">16</td><td class="r">23</td><td class="r">0 %</td><td class="r">0 %</td></tr>
+<tr><td>Carga alta</td><td class="r">100</td><td class="r">100,0</td><td class="r">12</td><td class="r">17</td><td class="r ok">21</td><td class="r">0 %</td><td class="r">0 %</td></tr>
+<tr><td>Pico</td><td class="r">1.000</td><td class="r">948</td><td class="r">24</td><td class="r">140</td><td class="r no">≈ 200</td><td class="r">0 %</td><td class="r">21,6 %</td></tr>
+<tr><td>Degradado (reglas)</td><td class="r">100</td><td class="r">100</td><td class="r">11</td><td class="r">15</td><td class="r ok">19</td><td class="r">0 %</td><td class="r">100 %</td></tr></table>
+<div class="cols" style="margin-top:30px"><div class="col"><div class="card good"><h3>Cumple</h3><p>A 100 TPS el p99 es de 21 ms: cumple la meta del caso (&lt; 90 ms) y la de EP2 (&lt; 200 ms). Sin errores 5xx en ningún escenario.</p></div></div>
+<div class="col"><div class="card bad"><h3>No cumple</h3><p>A ~948 TPS el p99 llega a ≈ 200 ms: en una sola máquina la CPU se satura (Redis, gRPC e inferencia superan su presupuesto a la vez). Los 1.000 TPS piden más CPU.</p></div></div></div>
+<p class="cap" style="font-size:25px;margin-top:22px">p99 por paso en el pico: lectura Redis 18,7 ms (presupuesto EP2: 3 ms) · llamada gRPC 48 ms · inferencia 38,8 ms (presupuesto 15 ms; aislada, 0,2 ms) · hasta 15.571 mensajes en cola.</p><div class="foot"><span>Escudo Digital · ITY1102 · EP3</span><span>12</span></div></section><section class="slide"><div class="tag">Operación, pruebas y conclusiones</div><div class="who">José Concha</div><h1>Conclusiones, límites y mejoras</h1>
+<div class="cols"><div class="col"><div class="card good"><h3>Logramos</h3><ul style="margin-top:8px"><li>Modelo con AUC-PR 0,85 y fraude efectivo de 0,035 %.</li><li>Decisión en tiempo real que sobrevive a la caída del modelo.</li><li>Auditoría inmutable, casos con SHAP y ciclo de drift con canary y rollback.</li><li>46 de 46 pruebas, también desde un clon limpio.</li></ul></div></div>
+<div class="col"><div class="card warn"><h3>Lo que encontró la verificación</h3><ul style="margin-top:8px"><li>Bajo sobrecarga, el canal de RabbitMQ de dos réplicas quedó roto y perdió eventos: ahora se reabre y reintenta.</li><li>En el pico no se cumple p99 &lt; 90 ms; falsos positivos de 9,2 % (meta 5 %).</li></ul></div>
+<div class="card" style="margin-top:22px"><h3>Mejoras</h3><ul style="margin-top:8px"><li>Publicar eventos fuera del camino crítico; ONNX con batching.</li><li>Más CPU y réplicas por servicio; mTLS entre servicios.</li></ul></div></div></div><div class="foot"><span>Escudo Digital · ITY1102 · EP3</span><span>13</span></div></section><section class="slide dark" style="padding:90px 120px"><div class="tag" style="color:#7fe3d8">Demo</div><h1>El sistema funcionando (1 min 30 s)</h1>
+<div style="display:flex;gap:50px;align-items:center"><img class="shot" src="poster.png" width="1060"><div style="flex:1"><p style="font-size:32px;margin-bottom:18px">Video: <b>demo.mp4</b></p>
+<ul><li>Los 16 servicios en Docker Compose</li><li>Decisiones reales: approve, block, review y 401</li><li>Grafana con tráfico en vivo</li><li>Apagamos el modelo: fallback, breaker y alerta</li><li>Vuelve el modelo y el sistema se recupera</li></ul></div></div>
+<div class="foot" style="color:#9fb3d6"><span>Escudo Digital · ITY1102 · EP3</span><span>14</span></div></section></body></html>
