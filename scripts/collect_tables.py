@@ -64,7 +64,7 @@ def latency_budget() -> dict:
         "redis_p99_ms": ms(p99("redis_lookup_duration_seconds")),
         "grpc_call_p99_ms": ms(p99("grpc_call_duration_seconds")),
         "inferencia_modelo_p99_ms": round(p99("model_inference_ms") or 0, 2) or None,
-        "presupuesto_ep2_ms": {"api": 10, "redis": 3, "inferencia": 15, "decision_evento": 7, "interno_total": 25},
+        "presupuesto_ep2_ms": {"api": 10, "redis": 3, "inferencia": 15, "decision_evento": 7, "interno_total": 35},
         "cola_max_mensajes_listos": prom(f"max(max_over_time(sum by (queue) (rabbitmq_detailed_queue_messages_ready)[{rng}:5s]))", end),
         "mensajes_dlq_ahora": prom('sum(rabbitmq_detailed_queue_messages_ready{queue="q.dlq"})'),
     }

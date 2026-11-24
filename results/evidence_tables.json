@@ -25,7 +25,7 @@
       "redis": 3,
       "inferencia": 15,
       "decision_evento": 7,
-      "interno_total": 25
+      "interno_total": 35
     },
     "cola_max_mensajes_listos": 15571.0,
     "mensajes_dlq_ahora": 5.0

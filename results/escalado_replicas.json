@@ -1,0 +1,53 @@
+{
+  "escalado": [
+    {
+      "replicas": 1,
+      "tps_real": 612.12,
+      "p50_ms": 140.0,
+      "p95_ms": 270.0,
+      "p99_ms": 460.0,
+      "error_pct": 20.632,
+      "fallback_pct": 56.011,
+      "cpu_media_por_replica_pct": 90.7,
+      "requests": 74100,
+      "failures": 15288
+    },
+    {
+      "replicas": 2,
+      "tps_real": 561.96,
+      "p50_ms": 160.0,
+      "p95_ms": 310.0,
+      "p99_ms": 420.0,
+      "error_pct": 2.417,
+      "fallback_pct": 42.075,
+      "cpu_media_por_replica_pct": 68.1,
+      "requests": 68050,
+      "failures": 1645
+    },
+    {
+      "replicas": 4,
+      "tps_real": 734.97,
+      "p50_ms": 100.0,
+      "p95_ms": 250.0,
+      "p99_ms": 340.0,
+      "error_pct": 0.0,
+      "fallback_pct": 51.916,
+      "cpu_media_por_replica_pct": 45.7,
+      "requests": 89130,
+      "failures": 0
+    }
+  ],
+  "supuestos": "30 s de calentamiento y 120 s de estado estable por corrida; escenario de pico (objetivo 1.000 TPS)",
+  "pila_completa_4_replicas": {
+    "muestras": 21,
+    "vcpu_medias": 6.38,
+    "memoria_gb_media": 3.73,
+    "tps": 734.97,
+    "cpu_h_por_millon": 2.412,
+    "costo_usd_por_millon": 0.083,
+    "tarifas_usd": {
+      "vcpu_hora": 0.03238,
+      "gb_hora": 0.00356
+    }
+  }
+}
