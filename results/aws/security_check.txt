@@ -1,4 +1,4 @@
-Comprobación de seguridad desde Internet — 2026-12-02T21:12:36Z — objetivo 3.140.174.87
+Comprobación de seguridad desde Internet — 2026-12-02T23:53:40Z — objetivo 3.140.174.87
 
 ## Puertos TCP (esperado: solo 80 y 443 abiertos)
 22 cerrado
@@ -43,4 +43,6 @@ tls1_3 -> aceptado (New, TLSv1/SSLv3, Cipher is AEAD-CHACHA20-POLY1305-SHA256)
 
 ## Exposición de servicios internos por Nginx
 GET /metrics   -> 404 (esperado 404)
-GET /          -> 404 (esperado 404)
+GET /          -> 200 (esperado 200: panel web)
+GET /evidencia/escudo-deploy.log -> 404 (esperado 404: solo json, xml, png, txt)
+GET /otra-ruta -> 404 (esperado 404)
