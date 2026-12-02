@@ -187,6 +187,8 @@ services:
     volumes:
       - ./infra/nginx/default.conf.template:/etc/nginx/templates/default.conf.template:ro
       - ./infra/nginx/certs:/etc/nginx/certs:ro
+      - ./frontend:/usr/share/nginx/html:ro
+      - ./results/aws:/usr/share/nginx/evidencia:ro
     depends_on:
       scoring-api:
         condition: service_healthy

@@ -49,6 +49,8 @@ echo "(esperado: TLS 1.2 y 1.3 aceptados; TLS 1.1 rechazado)"
 echo
 echo "## Exposición de servicios internos por Nginx"
 echo "GET /metrics   -> $(c https://$HOST/metrics) (esperado 404)"
-echo "GET /          -> $(c https://$HOST/) (esperado 404)"
+echo "GET /          -> $(c https://$HOST/) (esperado 200: panel web)"
+echo "GET /evidencia/escudo-deploy.log -> $(c https://$HOST/evidencia/escudo-deploy.log) (esperado 404: solo json, xml, png, txt)"
+echo "GET /otra-ruta -> $(c https://$HOST/otra-ruta) (esperado 404)"
 } > "$OUT" 2>&1
 cat "$OUT"

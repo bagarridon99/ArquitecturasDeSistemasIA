@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escudo Digital · Panel</title>
+<style>
+  :root { --bg:#f4f6f9; --card:#fff; --ink:#14213d; --muted:#5b6475; --line:#dfe4ec; --navy:#0b2545;
+          --ok:#1b7f4b; --okbg:#e3f4ea; --warn:#9a6700; --warnbg:#fdf1d4; --bad:#b42318; --badbg:#fde4e1; --acc:#1d6fd8; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  header { background:var(--navy); color:#fff; padding:18px 28px; display:flex; align-items:center; gap:24px; flex-wrap:wrap; }
+  header h1 { margin:0; font-size:20px; letter-spacing:.2px; }
+  header small { color:#b9c6dc; display:block; font-size:13px; }
+  nav { margin-left:auto; display:flex; gap:6px; flex-wrap:wrap; }
+  nav a { color:#dbe6f7; text-decoration:none; padding:6px 12px; border-radius:6px; font-size:14px; }
+  nav a:hover { background:#1b3a66; }
+  main { max-width:1100px; margin:0 auto; padding:24px 20px 60px; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:22px 24px; margin-bottom:20px; }
+  h2 { margin:0 0 4px; font-size:18px; }
+  p.sub { margin:0 0 16px; color:var(--muted); font-size:14px; }
+  .grid { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); }
+  .kpi { border:1px solid var(--line); border-radius:10px; padding:12px 14px; background:#fbfcfe; }
+  .kpi b { display:block; font-size:24px; font-variant-numeric:tabular-nums; }
+  .kpi span { color:var(--muted); font-size:13px; }
+  .pill { display:inline-block; padding:2px 10px; border-radius:999px; font-size:13px; font-weight:600; }
+  .ok { background:var(--okbg); color:var(--ok); } .warn { background:var(--warnbg); color:var(--warn); } .bad { background:var(--badbg); color:var(--bad); }
+  button, .btn { font:inherit; border:1px solid var(--line); background:#fff; color:var(--ink); padding:8px 14px; border-radius:8px; cursor:pointer; text-decoration:none; display:inline-block; }
+  button:hover, .btn:hover { border-color:var(--acc); color:var(--acc); }
+  button.primary { background:var(--acc); border-color:var(--acc); color:#fff; } button.primary:hover { background:#155bb5; color:#fff; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:10px 0; }
+  input[type=password], input[type=text] { font:inherit; padding:8px 10px; border:1px solid var(--line); border-radius:8px; min-width:260px; }
+  textarea { width:100%; min-height:190px; font:12.5px/1.45 ui-monospace,Menlo,Consolas,monospace; border:1px solid var(--line); border-radius:8px; padding:10px; }
+  table { border-collapse:collapse; width:100%; font-size:14px; }
+  th, td { text-align:left; padding:7px 10px; border-bottom:1px solid var(--line); font-variant-numeric:tabular-nums; }
+  th { color:var(--muted); font-weight:600; font-size:13px; }
+  pre { background:#0f1b2e; color:#d6e2f5; padding:14px; border-radius:8px; overflow:auto; font-size:12.5px; line-height:1.5; max-height:420px; }
+  .result { display:none; border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-top:12px; }
+  .decision { font-size:26px; font-weight:700; text-transform:uppercase; }
+  .two { display:grid; gap:20px; grid-template-columns:1fr 1fr; } @media (max-width:800px){ .two { grid-template-columns:1fr; } }
+  .links { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); }
+  .links a { border:1px solid var(--line); border-radius:10px; padding:14px; text-decoration:none; color:var(--ink); background:#fbfcfe; }
+  .links a:hover { border-color:var(--acc); } .links a b { display:block; color:var(--acc); } .links a span { color:var(--muted); font-size:13px; }
+  .note { color:var(--muted); font-size:13px; margin-top:8px; }
+  .bar { height:8px; border-radius:4px; background:#c9d6ea; position:relative; } .bar i { position:absolute; left:0; top:0; bottom:0; border-radius:4px; background:var(--acc); }
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Escudo Digital · detección de fraude en tiempo real</h1><small>Caso PagoSeguro · AWS us-east-2 · acceso solo por HTTPS</small></div>
+  <nav><a href="#estado">Estado</a><a href="#probar">Probar</a><a href="#casos">Casos</a><a href="#monitoreo">Monitoreo</a><a href="#modelo">Modelo</a><a href="#cargas">Carga y pruebas</a><a href="#aws">AWS y seguridad</a></nav>
+</header>
+<main>
+
+<section id="estado">
+  <h2>1. Estado del sistema</h2>
+  <p class="sub">Consulta <code>/readyz</code> cada 10 segundos. Comprueba Redis, RabbitMQ y el servicio de inferencia gRPC.</p>
+  <div class="grid" id="estado-grid"><div class="kpi"><span>Cargando…</span></div></div>
+  <p class="note" id="estado-nota"></p>
+</section>
+
+<section id="probar">
+  <h2>2. Probar una transacción</h2>
+  <p class="sub">Envía la transacción a <code>POST /v1/score</code>. La clave se pide aquí y queda solo en esta pestaña (no se guarda en el servidor ni en el código). La API devuelve únicamente la decisión y el modo, nunca el puntaje.</p>
+  <div class="row">
+    <input type="password" id="key" placeholder="Clave API (X-API-Key)" autocomplete="off">
+    <button id="key-guardar">Usar clave</button><span id="key-estado" class="note"></span>
+  </div>
+  <div class="row">
+    <b>Muestras:</b>
+    <button data-m="legit">Legítima</button><button data-m="gray">Zona gris</button><button data-m="fraud">Fraude evidente</button>
+    <b style="margin-left:14px">Controles de seguridad:</b>
+    <button id="t-sinclave">Sin clave (401)</button><button id="t-pan">Con número de tarjeta (422)</button>
+  </div>
+  <textarea id="payload" spellcheck="false"></textarea>
+  <div class="row"><button class="primary" id="enviar">Enviar transacción</button><span class="note">Cada envío genera un <code>transaction_id</code> nuevo (la API es idempotente por ese campo).</span></div>
+  <div class="result" id="resultado"></div>
+  <h3 style="font-size:15px;margin:18px 0 6px">Historial de esta sesión</h3>
+  <table><thead><tr><th>Hora</th><th>Muestra</th><th>HTTP</th><th>Decisión</th><th>Modo</th><th>Latencia (ms)</th></tr></thead><tbody id="historial"><tr><td colspan="6" class="note">Aún no hay envíos.</td></tr></tbody></table>
+</section>
+
+<section id="casos">
+  <h2>3. Casos de revisión</h2>
+  <p class="sub">Las transacciones en <code>review</code> o <code>block</code> crean un caso con su explicación SHAP. Requiere una clave con rol <em>analyst</em> o <em>supervisor</em>.</p>
+  <div class="row"><button id="casos-cargar" class="primary">Cargar casos pendientes</button><span id="casos-msg" class="note"></span></div>
+  <table><thead><tr><th>Caso</th><th>Transacción</th><th>Decisión</th><th>Modo</th><th>Modelo</th><th>Variables que más pesan (SHAP)</th></tr></thead><tbody id="casos-tabla"><tr><td colspan="6" class="note">Sin datos cargados.</td></tr></tbody></table>
+</section>
+
+<section id="monitoreo">
+  <h2>4. Monitoreo y documentación de la API</h2>
+  <p class="sub">Grafana pide usuario <code>admin</code> y la contraseña guardada en SSM (<code>/escudo/grafana_admin_password</code>, ver README).</p>
+  <div class="links">
+    <a href="/grafana/d/escudo-tecnico" target="_blank" rel="noopener"><b>Grafana · Técnico</b><span>Latencia p50/p95/p99, errores, fallback, circuit breaker, colas.</span></a>
+    <a href="/grafana/d/escudo-modelo" target="_blank" rel="noopener"><b>Grafana · Modelo</b><span>Versión activa, deriva (PSI), canary, tasa de bloqueo.</span></a>
+    <a href="/grafana/d/escudo-negocio" target="_blank" rel="noopener"><b>Grafana · Negocio</b><span>Decisiones, fraude efectivo, falsos positivos, casos.</span></a>
+    <a href="/grafana/alerting/list" target="_blank" rel="noopener"><b>Grafana · Alertas</b><span>Reglas de alerta del diseño EP2 §8.2.</span></a>
+    <a href="/docs" target="_blank" rel="noopener"><b>Swagger (OpenAPI)</b><span>Documentación interactiva de la API REST.</span></a>
+    <a href="/openapi.json" target="_blank" rel="noopener"><b>openapi.json</b><span>Contrato de la API en formato máquina.</span></a>
+  </div>
+</section>
+
+<section id="modelo">
+  <h2>5. Modelo y datos</h2>
+  <p class="sub">Medido sobre el conjunto de prueba (42.722 transacciones, 74 fraudes) del dataset Kaggle <em>creditcard</em> (284.807 filas). Fuente: <code>/evidencia/metrics.json</code>.</p>
+  <div class="grid" id="modelo-kpis"></div>
+  <div class="two" style="margin-top:16px">
+    <div><h3 style="font-size:15px;margin:0 0 6px">Matriz de confusión (umbral 0,7 → block)</h3><table id="matriz"></table></div>
+    <div><h3 style="font-size:15px;margin:0 0 6px">Decisiones sobre el conjunto de prueba</h3><table id="decisiones"></table></div>
+  </div>
+  <h3 style="font-size:15px;margin:18px 0 6px">SageMaker (servicio de IA gestionado)</h3>
+  <div class="grid" id="sm-kpis"></div>
+  <p class="note" id="sm-nota"></p>
+</section>
+
+<section id="cargas">
+  <h2>6. Pruebas de carga y de software</h2>
+  <p class="sub">Resultados reales medidos en esta misma instancia (Locust corriendo en el mismo servidor). Fuente: <code>/evidencia/evidence_tables.json</code>.</p>
+  <table><thead><tr><th>Escenario</th><th>TPS objetivo</th><th>TPS real</th><th>p50 ms</th><th>p95 ms</th><th>p99 ms</th><th>Error %</th><th>Fallback %</th></tr></thead><tbody id="cargas-tabla"></tbody></table>
+  <p class="note">En el pico (1.000 TPS) la instancia de 2 vCPU no sostiene la carga: Nginx responde 502 al saturarse. Está documentado como límite de capacidad.</p>
+  <div class="grid" style="margin-top:16px" id="pruebas-kpis"></div>
+  <div class="two" style="margin-top:16px">
+    <div><h3 style="font-size:15px;margin:0 0 6px">Inferencia gRPC (1.000 llamadas)</h3><table id="grpc"></table></div>
+    <div><h3 style="font-size:15px;margin:0 0 6px">Presupuesto de latencia (p99, ms)</h3><table id="presupuesto"></table></div>
+  </div>
+</section>
+
+<section id="aws">
+  <h2>7. AWS y seguridad</h2>
+  <p class="sub">Resultado de la comprobación de seguridad hecha desde Internet (<code>scripts/eft_security_check.sh</code>). Fuente: <code>/evidencia/security_check.txt</code>.</p>
+  <pre id="seguridad">Cargando…</pre>
+  <div class="grid" style="margin-top:12px">
+    <div class="kpi"><b>EC2</b><span>m7i-flex.large · Docker Compose · Elastic IP</span></div>
+    <div class="kpi"><b>S3 + SSM</b><span>dataset y artefactos en S3 · secretos en Parameter Store</span></div>
+    <div class="kpi"><b>GitHub Actions</b><span>test → build → deploy (OIDC + SSM, sin claves)</span></div>
+    <div class="kpi"><b>SageMaker</b><span>entrenamiento y endpoint Serverless de prueba</span></div>
+  </div>
+</section>
+
+</main>
+<script>
+const MUESTRAS = {
+ "legit": {
+  "transaction_id": "fixture-legit-0001",
+  "card_token": "tok_fixture0001",
+  "customer_ref": "cust_fixture",
+  "amount_clp": 22000,
+  "channel": "ECOMMERCE",
+  "merchant_mcc": "5411",
+  "event_ts_ms": 1700000000000,
+  "features": {
+   "V1": 1.41062107723745,
+   "V2": -0.948723590383804,
+   "V3": -0.609912810611922,
+   "V4": -1.80016542840287,
+   "V5": 1.01292681660672,
+   "V6": 3.53476169031976,
+   "V7": -1.58650723467318,
+   "V8": 0.927407101383924,
+   "V9": -0.544495438488073,
+   "V10": 0.661376511806376,
+   "V11": -0.0767644287658754,
+   "V12": -0.760606156710323,
+   "V13": 0.35749314099762,
+   "V14": -0.323051888586926,
+   "V15": 1.29352934300501,
+   "V16": 1.80234751147492,
+   "V17": -0.448464053745779,
+   "V18": -0.417763426997162,
+   "V19": 0.591506897159277,
+   "V20": 0.240771708795712,
+   "V21": 0.335303903375662,
+   "V22": 0.754291862021382,
+   "V23": -0.147861713144148,
+   "V24": 1.04974172052176,
+   "V25": 0.585941063622663,
+   "V26": -0.0354228694534909,
+   "V27": 0.0385692380116102,
+   "V28": 0.0210330307744493,
+   "Amount": 22.0
+  }
+ },
+ "gray": {
+  "transaction_id": "fixture-gray-0001",
+  "card_token": "tok_fixture0001",
+  "customer_ref": "cust_fixture",
+  "amount_clp": 1000,
+  "channel": "ECOMMERCE",
+  "merchant_mcc": "5411",
+  "event_ts_ms": 1700000000000,
+  "features": {
+   "V1": 1.10039025334198,
+   "V2": 0.913562437979493,
+   "V3": -0.131077348848477,
+   "V4": 3.05131280003778,
+   "V5": 0.394822262589236,
+   "V6": -0.0921668440914042,
+   "V7": 0.0239665241193133,
+   "V8": 0.0984495998390939,
+   "V9": -0.343247104021084,
+   "V10": -0.600671433429794,
+   "V11": 0.0330380700748851,
+   "V12": -0.102407371980374,
+   "V13": -0.0239018855771527,
+   "V14": -2.84569818231441,
+   "V15": -0.406291157961268,
+   "V16": 0.633638356214294,
+   "V17": 2.14418840632284,
+   "V18": 0.147553075114001,
+   "V19": -1.36716501982116,
+   "V20": -0.121134446564802,
+   "V21": -0.195011435834689,
+   "V22": -0.289543909529234,
+   "V23": -0.0913706524147635,
+   "V24": -0.117882966676379,
+   "V25": 0.564196880934162,
+   "V26": 0.10769198938989,
+   "V27": 0.0590259613025682,
+   "V28": 0.0747071855268534,
+   "Amount": 1.0
+  }
+ },
+ "fraud": {
+  "transaction_id": "fixture-fraud-0001",
+  "card_token": "tok_fixture0001",
+  "customer_ref": "cust_fixture",
+  "amount_clp": 316060,
+  "channel": "ECOMMERCE",
+  "merchant_mcc": "5411",
+  "event_ts_ms": 1700000000000,
+  "features": {
+   "V1": -5.83919161928092,
+   "V2": 7.1515323543223,
+   "V3": -12.8167600806187,
+   "V4": 7.03111476501099,
+   "V5": -9.6512721679897,
+   "V6": -2.93842725771624,
+   "V7": -11.5432071690832,
+   "V8": 4.84362653179436,
+   "V9": -3.49427572506535,
+   "V10": -13.3207888671784,
+   "V11": 8.46024444901677,
+   "V12": -17.003289445516,
+   "V13": 0.101556614891384,
+   "V14": -14.094451660329,
+   "V15": 0.747030766392512,
+   "V16": -12.6616957230679,
+   "V17": -18.9124938172188,
+   "V18": -6.62697484523061,
+   "V19": 4.00892074227194,
+   "V20": 0.0556838813863639,
+   "V21": 2.46205591127559,
+   "V22": 1.05486518382957,
+   "V23": 0.530480596078193,
+   "V24": 0.472669814042592,
+   "V25": -0.275997967880675,
+   "V26": 0.282435024801752,
+   "V27": 0.104886020210564,
+   "V28": 0.254417096767513,
+   "Amount": 316.06
+  }
+ }
+};
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pct = (x, d=2) => (x*100).toLocaleString('es-CL',{maximumFractionDigits:d}) + ' %';
+const num = (x, d=2) => Number(x).toLocaleString('es-CL',{maximumFractionDigits:d});
+const kpi = (v, l) => `<div class="kpi"><b>${v}</b><span>${l}</span></div>`;
+const getJSON = async p => { const r = await fetch(p, {cache:'no-store'}); if (!r.ok) throw new Error(p + ' → ' + r.status); return r.json(); };
+
+/* 1. Estado */
+async function estado() {
+  const g = $('#estado-grid');
+  try {
+    const r = await fetch('/readyz', {cache:'no-store'}); const d = await r.json();
+    const pill = ok => `<span class="pill ${ok?'ok':'bad'}">${ok?'operativo':'caído'}</span>`;
+    g.innerHTML = kpi(pill(d.ready), 'Sistema (readyz)') +
+      kpi(pill(d.checks.redis), 'Redis · feature store') + kpi(pill(d.checks.rabbitmq), 'RabbitMQ · eventos') + kpi(pill(d.checks.grpc), 'Modelo · gRPC');
+    $('#estado-nota').textContent = 'Última lectura: ' + new Date().toLocaleTimeString('es-CL') + ' · ' + location.origin;
+  } catch (e) { g.innerHTML = kpi('<span class="pill bad">sin respuesta</span>', 'No se pudo consultar /readyz'); }
+}
+estado(); setInterval(estado, 10000);
+
+/* 2. Probar */
+const keyIn = $('#key');
+keyIn.value = sessionStorage.getItem('escudo_key') || '';
+const keyEstado = () => $('#key-estado').textContent = keyIn.value ? 'Clave cargada en esta pestaña.' : 'Sin clave.';
+keyEstado();
+$('#key-guardar').onclick = () => { sessionStorage.setItem('escudo_key', keyIn.value.trim()); keyEstado(); };
+let muestraActual = 'legit';
+function cargarMuestra(m) { muestraActual = m; $('#payload').value = JSON.stringify(MUESTRAS[m], null, 2); }
+document.querySelectorAll('button[data-m]').forEach(b => b.onclick = () => cargarMuestra(b.dataset.m));
+cargarMuestra('legit');
+
+const hist = [];
+function pintarHistorial() {
+  $('#historial').innerHTML = hist.map(h => `<tr><td>${h.hora}</td><td>${esc(h.m)}</td><td>${h.http}</td><td>${esc(h.decision||'—')}</td><td>${esc(h.mode||'—')}</td><td>${h.ms}</td></tr>`).join('');
+}
+async function enviar(etiqueta, payloadObj, conClave = true) {
+  const box = $('#resultado'); box.style.display = 'block';
+  payloadObj.transaction_id = 'ui-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  $('#payload').value = JSON.stringify(payloadObj, null, 2);
+  const headers = {'Content-Type':'application/json'};
+  const k = (sessionStorage.getItem('escudo_key') || keyIn.value).trim();
+  if (conClave && k) headers['X-API-Key'] = k;
+  const t0 = performance.now(); let http = 0, body = {};
+  try { const r = await fetch('/v1/score', {method:'POST', headers, body:JSON.stringify(payloadObj)}); http = r.status; body = await r.json().catch(() => ({})); }
+  catch (e) { body = {error: String(e)}; }
+  const ms = Math.round(performance.now() - t0);
+  const cls = http === 200 ? ({approve:'ok', review:'warn', block:'bad'}[body.decision] || 'ok') : 'bad';
+  box.innerHTML = `<div class="decision pill ${cls}" style="font-size:22px">${esc(body.decision || 'HTTP ' + http)}</div>
+    <div class="row"><span>HTTP <b>${http}</b></span><span>Modo <b>${esc(body.mode || '—')}</b></span><span>Latencia medida en el navegador <b>${ms} ms</b></span></div>
+    <pre>${esc(JSON.stringify(body, null, 2))}</pre>`;
+  hist.unshift({hora:new Date().toLocaleTimeString('es-CL'), m:etiqueta, http, decision:body.decision, mode:body.mode, ms}); hist.splice(12); pintarHistorial();
+}
+$('#enviar').onclick = () => { let o; try { o = JSON.parse($('#payload').value); } catch (e) { alert('El JSON no es válido: ' + e.message); return; } enviar(muestraActual, o); };
+$('#t-sinclave').onclick = () => enviar('sin clave', structuredClone(MUESTRAS.legit), false);
+$('#t-pan').onclick = () => { const o = structuredClone(MUESTRAS.legit); o.card_token = '4111 1111 1111 1111'; enviar('con PAN', o); };
+
+/* 3. Casos */
+$('#casos-cargar').onclick = async () => {
+  const k = (sessionStorage.getItem('escudo_key') || keyIn.value).trim(), msg = $('#casos-msg'), tb = $('#casos-tabla');
+  msg.textContent = 'Consultando…';
+  const r = await fetch('/v1/cases?status=pending', {headers: k ? {'X-API-Key':k} : {}});
+  if (r.status === 401 || r.status === 403) { msg.textContent = 'HTTP ' + r.status + ': hace falta una clave con rol analyst o supervisor.'; tb.innerHTML = '<tr><td colspan="6" class="note">Sin acceso.</td></tr>'; return; }
+  const d = await r.json(); msg.textContent = d.length + ' caso(s) pendiente(s).';
+  tb.innerHTML = d.length ? d.map(c => {
+    const v = (c.shap && c.shap.values) ? Object.entries(c.shap.values).sort((a,b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0,3).map(([n,x]) => `${n} (${x>0?'+':''}${num(x,2)})`).join(', ') : '—';
+    return `<tr><td>${c.id}</td><td>${esc(c.transaction_id)}</td><td>${esc(c.decision||'—')}</td><td>${esc(c.mode||'—')}</td><td>${esc(c.model_version||'—')}</td><td>${esc(v)}</td></tr>`; }).join('')
+    : '<tr><td colspan="6" class="note">No hay casos pendientes. Envía una muestra «Zona gris» o «Fraude evidente» y vuelve a cargar.</td></tr>';
+};
+
+/* 5-7. Evidencia */
+const tabla = (id, filas) => $(id).innerHTML = filas.map(([a,b]) => `<tr><th>${a}</th><td>${b}</td></tr>`).join('');
+(async () => {
+  try {
+    const m = await getJSON('/evidencia/metrics.json'); const c = m['at_0.7'].confusion_matrix;
+    $('#modelo-kpis').innerHTML = kpi(num(m.auc_pr,4),'AUC-PR') + kpi(num(m.auc_roc,4),'AUC-ROC') + kpi(pct(m.recall_at_1pct_fpr,1),'Recall con 1 % de falsos positivos') +
+      kpi(pct(m.decisions.fraude_efectivo,3),'Fraude efectivo') + kpi(pct(m.decisions.falsos_positivos,1),'Falsos positivos (de los bloqueos)') + kpi(esc(m.model_version),'Versión del modelo (champion)');
+    tabla('#matriz', [['Legítimas aprobadas (TN)', c.tn],['Legítimas bloqueadas (FP)', c.fp],['Fraudes no detectados (FN)', c.fn],['Fraudes bloqueados (TP)', c.tp],['Precisión', pct(m['at_0.7'].precision,1)],['Recall', pct(m['at_0.7'].recall,1)],['F1', num(m['at_0.7'].f1,3)]]);
+    tabla('#decisiones', [['approve', m.decisions.approve],['review', m.decisions.review],['block', m.decisions.block],['Partición train / val / test', `${m.split.train.rows} / ${m.split.val.rows} / ${m.split.test.rows}`]]);
+  } catch (e) { $('#modelo-kpis').innerHTML = kpi('—', 'metrics.json no disponible'); }
+  try {
+    const j = await getJSON('/evidencia/sagemaker_job.json'), e = await getJSON('/evidencia/sagemaker_endpoint.json');
+    $('#sm-kpis').innerHTML = kpi(j.status,'Training Job · ' + esc(j.instance_type)) + kpi(j.training_time_seconds + ' s','Tiempo de entrenamiento') + kpi('USD ' + num(j.estimated_cost_usd,3),'Costo estimado del entrenamiento') +
+      kpi(num(j.metrics.auc_pr,4),'AUC-PR en SageMaker') + kpi(num(e.time_to_in_service_seconds,0) + ' s','Endpoint Serverless: tiempo hasta InService') + kpi(num(e.cold_start_ms,0) + ' ms','Primera invocación (arranque en frío)') +
+      kpi(num(e.warm_latency_ms.p50,0) + ' ms','Latencia p50 con endpoint caliente') + kpi('USD ' + num(e.estimated_cost_usd,4),'Costo estimado de la prueba del endpoint');
+    $('#sm-nota').textContent = 'Los costos son estimaciones con tarifa de lista. El endpoint de prueba se eliminó al terminar (' + (e.deleted_after_test ? 'confirmado' : 'revisar') + ').';
+  } catch (e) { $('#sm-kpis').innerHTML = kpi('—', 'datos de SageMaker no disponibles'); }
+  try {
+    const t = await getJSON('/evidencia/evidence_tables.json');
+    $('#cargas-tabla').innerHTML = t.pruebas_de_carga.map(r => `<tr><th>${esc(r.escenario)}</th><td>${num(r.tps_objetivo)}</td><td>${num(r.tps_real)}</td><td>${r.p50_ms}</td><td>${r.p95_ms}</td><td>${r.p99_ms}</td><td>${num(r.error_pct,2)}</td><td>${num(r.fallback_pct,2)}</td></tr>`).join('');
+    const p = t.presupuesto_de_latencia;
+    tabla('#presupuesto', [['API total', num(p.api_total_p99_ms)],['Redis', num(p.redis_p99_ms)],['Llamada gRPC', num(p.grpc_call_p99_ms)],['Inferencia del modelo', num(p.inferencia_modelo_p99_ms)],['Presupuesto interno EP2', p.presupuesto_ep2_ms.interno_total]]);
+  } catch (e) { $('#cargas-tabla').innerHTML = '<tr><td colspan="8" class="note">evidence_tables.json no disponible</td></tr>'; }
+  try {
+    const g = await getJSON('/evidencia/grpc_bench.json');
+    tabla('#grpc', [['Inferencia p50 / p95 / p99 (ms)', [g.inference_ms.p50,g.inference_ms.p95,g.inference_ms.p99].map(x => num(x,2)).join(' / ')],['Ida y vuelta p99 (ms)', num(g.roundtrip_ms.p99,2)],['Meta de inferencia p99', g.goal_inference_p99_ms + ' ms · ' + (g.inference_p99_ok ? 'cumple' : 'no cumple')],['Paridad con el modelo entrenado', g.parity_ok ? 'exacta (diferencia ' + g.score_parity_max_abs_diff + ')' : 'no cumple']]);
+  } catch (e) {}
+  try {
+    const x = new DOMParser().parseFromString(await (await fetch('/evidencia/pytest_report.xml')).text(), 'text/xml').querySelector('testsuite');
+    const n = +x.getAttribute('tests'), f = +x.getAttribute('failures'), er = +x.getAttribute('errors'), s = +x.getAttribute('skipped');
+    $('#pruebas-kpis').innerHTML = kpi(`<span class="pill ${f+er===0?'ok':'bad'}">${n - f - er - s} de ${n}</span>`,'Pruebas pytest aprobadas') + kpi(num(x.getAttribute('time'),0) + ' s','Duración de la corrida en AWS');
+  } catch (e) { $('#pruebas-kpis').innerHTML = kpi('—','pytest_report.xml no disponible'); }
+  try { $('#seguridad').textContent = await (await fetch('/evidencia/security_check.txt')).text(); } catch (e) { $('#seguridad').textContent = 'security_check.txt no disponible'; }
+})();
+</script>
+</body>
+</html>

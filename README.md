@@ -22,6 +22,7 @@ El mismo sistema corre en una EC2 en `us-east-2` (cuenta del EFT). Solo se imple
 
 | Qué | Dónde |
 |---|---|
+| Panel web | `https://<IP>/` (estado, probador de transacciones, casos, enlaces a Grafana y evidencia medida; la clave API se escribe en la página y no se guarda) |
 | API y Swagger | `https://<IP>/docs` (certificado autofirmado: aceptar la excepción) · `POST https://<IP>/v1/score` con `X-API-Key` |
 | Grafana | `https://<IP>/grafana/` (usuario `admin`; la clave está en SSM) |
 | Puertos abiertos | solo 80 y 443; sin SSH (acceso por Session Manager); Prometheus, RabbitMQ y MLflow no se exponen |
