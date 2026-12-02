@@ -54,6 +54,14 @@ server {
         proxy_pass http://scoring_api;
     }
 
+    # Grafana dashboards (AWS: only 80/443 are public, so Grafana is served behind the gateway).
+    # Resolved at request time so nginx starts even if Grafana is not up yet.
+    location /grafana/ {
+        resolver 127.0.0.11 valid=10s;
+        set $grafana_upstream http://grafana:3000;
+        proxy_pass $grafana_upstream;
+    }
+
     # Internal metrics are scraped inside the Docker network, never through the gateway.
     location / {
         return 404;

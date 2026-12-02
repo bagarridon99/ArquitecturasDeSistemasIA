@@ -4,6 +4,8 @@ Sistema de detección de fraude en transacciones en tiempo real para el caso Pag
 
 Idioma: código y comentarios en inglés; README, mensajes de commit y documentación en español.
 
+> **EFT (evaluación final): este mismo sistema se despliega en AWS** (EC2 + Docker Compose, S3, SSM, GitHub Actions por OIDC, SageMaker). Esto reemplaza la regla de EP3 «no usar AWS». Región `us-east-2` (la política de la organización bloquea las demás) y EC2 `m7i-flex.large` (Free Plan). Infra en `infra/terraform`, despliegue en `infra/ec2/deploy.sh`, override `docker-compose.aws.yml`, pipeline `.github/workflows/ci-cd.yml`. Solo se implementa lo que pide la rúbrica del EFT.
+
 ## Reglas de trabajo (leer primero)
 
 1. Trabaja **por fases** (sección "Fases"). No pases a la siguiente hasta que los criterios de aceptación de la actual pasen **ejecutándolos de verdad** (`docker compose ...`, `pytest`, `curl`). Si algo falla, corrige antes de seguir; no marques una fase como lista sin haber corrido su verificación.

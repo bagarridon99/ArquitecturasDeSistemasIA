@@ -22,3 +22,9 @@ __pycache__/
 
 # temporary scaling runs
 results/scaling_*/
+
+# Terraform (el estado contiene secretos)
+infra/terraform/.terraform/
+infra/terraform/*.tfstate*
+infra/terraform/.terraform.lock.hcl.bak
+infra/terraform/tfplan

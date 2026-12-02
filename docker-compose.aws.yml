@@ -1,0 +1,16 @@
+# Override para la EC2 (EFT): usar junto a docker-compose.yml
+#   docker compose -f docker-compose.yml -f docker-compose.aws.yml up -d
+# Solo Nginx publica puertos (80/443). RabbitMQ, MLflow, Prometheus y Grafana quedan en la red interna;
+# Grafana se sirve detrás de Nginx en /grafana/.
+services:
+  rabbitmq:
+    ports: !override []
+  mlflow:
+    ports: !override []
+  prometheus:
+    ports: !override []
+  grafana:
+    ports: !override []
+    environment:
+      GF_SERVER_ROOT_URL: https://${PUBLIC_HOST:-localhost}/grafana/
+      GF_SERVER_SERVE_FROM_SUB_PATH: "true"

@@ -1,0 +1,95 @@
+name: CI/CD
+
+# build -> test -> deploy. El deploy entra a AWS por OIDC (sin llaves guardadas) y ejecuta infra/ec2/deploy.sh
+# en la EC2 por Systems Manager; si la prueba de humo falla, el script vuelve a la versión anterior.
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  AWS_REGION: us-east-2
+
+jobs:
+  test:
+    name: Pruebas unitarias
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: |
+            services/common/requirements.txt
+            services/scoring_api/requirements.txt
+            services/trainer/requirements.txt
+            tests/requirements.txt
+      - name: Instalar dependencias
+        run: >
+          pip install
+          -r services/common/requirements.txt
+          -r services/scoring_api/requirements.txt
+          -r services/trainer/requirements.txt
+          -r tests/requirements.txt
+      - name: pytest (unitarias, sin la pila levantada)
+        env:
+          PYTHONPATH: services:services/common/gen
+        run: pytest tests/test_unit.py -v
+
+  build:
+    name: Construir imágenes
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: docker compose build
+        run: |
+          cp .env.example .env
+          docker compose build
+
+  deploy:
+    name: Desplegar en AWS
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+      - name: Ejecutar deploy.sh en la EC2 (SSM Run Command)
+        run: |
+          set -euo pipefail
+          CMD_ID=$(aws ssm send-command \
+            --instance-ids "${{ vars.EC2_INSTANCE_ID }}" \
+            --document-name AWS-RunShellScript \
+            --timeout-seconds 1800 \
+            --parameters 'commands=["cd /opt/escudo-digital && git fetch --quiet origin main && git reset --hard origin/main && bash infra/ec2/deploy.sh"]' \
+            --query Command.CommandId --output text)
+          echo "command id: $CMD_ID"
+          for i in $(seq 1 180); do
+            STATUS=$(aws ssm get-command-invocation --command-id "$CMD_ID" --instance-id "${{ vars.EC2_INSTANCE_ID }}" --query Status --output text 2>/dev/null || echo Pending)
+            case "$STATUS" in
+              Success) break ;;
+              Failed|Cancelled|TimedOut) break ;;
+            esac
+            sleep 10
+          done
+          aws ssm get-command-invocation --command-id "$CMD_ID" --instance-id "${{ vars.EC2_INSTANCE_ID }}" \
+            --query '{Estado:Status,Salida:StandardOutputContent,Errores:StandardErrorContent}' --output yaml | tail -n 40
+          [ "$STATUS" = "Success" ]
+      - name: Prueba de humo externa (HTTPS desde Internet)
+        run: |
+          set -euo pipefail
+          HOST="${{ vars.EC2_HOST }}"
+          curl -ksf "https://$HOST/readyz" > /dev/null
+          code=$(curl -ks -o /dev/null -w '%{http_code}' -X POST "https://$HOST/v1/score" -H 'Content-Type: application/json' -d '{}')
+          echo "POST /v1/score sin API key -> $code"
+          [ "$code" = "401" ]
+          echo "smoke test OK en https://$HOST"
