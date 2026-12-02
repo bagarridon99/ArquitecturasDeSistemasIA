@@ -16,6 +16,11 @@ variable "github_repo" {
   default = "bagarridon99/ArquitecturasDeSistemasIA"
 }
 
+variable "github_repo_immutable" {
+  # Prefijo del claim sub: gh api repos/<repo>/actions/oidc/customization/sub
+  default = "bagarridon99@169115281/ArquitecturasDeSistemasIA@1470268537"
+}
+
 variable "instance_type" {
   # Free Plan: solo se pueden lanzar tipos elegibles para el free tier (2 vCPU, 8 GB, x86).
   # Con una cuenta de pago basta cambiarlo a c5.xlarge.
@@ -230,7 +235,14 @@ resource "aws_iam_role" "github" {
       Condition = {
         StringEquals = {
           "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
-          "token.actions.githubusercontent.com:sub" = "repo:${var.github_repo}:ref:refs/heads/main"
+        }
+        # Solo este repositorio y la rama main. GitHub emite el sub con el id inmutable del repo
+        # (use_immutable_subject); se acepta también el formato clásico por nombre.
+        StringLike = {
+          "token.actions.githubusercontent.com:sub" = [
+            "repo:${var.github_repo}:ref:refs/heads/main",
+            "repo:${var.github_repo_immutable}:ref:refs/heads/main",
+          ]
         }
       }
     }]

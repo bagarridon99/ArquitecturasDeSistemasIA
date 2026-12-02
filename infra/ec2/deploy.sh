@@ -4,6 +4,7 @@
 #   4) levanta Docker Compose  5) entrena el primer modelo (solo la primera vez)
 #   6) prueba de humo; si falla, vuelve a la versión anterior (rollback).
 set -euo pipefail
+exec > >(tee -a /var/log/escudo-deploy.log) 2>&1   # log persistente para diagnosticar (SSM trunca la salida)
 
 REGION=us-east-2
 APP_DIR=/opt/escudo-digital
@@ -43,6 +44,8 @@ CERT_EXTRA_SAN="IP:$PUBLIC_IP" sh scripts/gen_certs.sh
 ACCOUNT=$(aws sts get-caller-identity --query Account --output text)
 BUCKET="escudo-digital-$ACCOUNT"
 mkdir -p data models results
+# Los contenedores corren como uid 1000 (usuario app): models/ y results/ deben ser escribibles por él.
+chown -R 1000:1000 models results
 [ -f data/creditcard.csv ] || aws s3 cp "s3://$BUCKET/raw/creditcard.csv" data/creditcard.csv
 
 # --- levantar la pila (sin --wait: en el primer despliegue model-service espera al primer modelo)
