@@ -1,0 +1,46 @@
+Comprobación de seguridad desde Internet — 2026-12-02T21:12:36Z — objetivo 3.140.174.87
+
+## Puertos TCP (esperado: solo 80 y 443 abiertos)
+22 cerrado
+80 abierto
+443 abierto
+3000 cerrado
+5000 cerrado
+5001 cerrado
+5432 cerrado
+5672 cerrado
+6379 cerrado
+8080 cerrado
+9090 cerrado
+9100 cerrado
+15672 cerrado
+50051 cerrado
+
+## Autenticación y autorización
+POST /v1/score sin clave                -> 401 (esperado 401)
+POST /v1/score con clave inválida       -> 401 (esperado 401)
+POST /v1/score con clave core           -> 200 (esperado 200)
+GET /v1/cases con clave core (sin rol)  -> 403 (esperado 403)
+GET /v1/cases con clave analyst         -> 200 (esperado 200)
+POST /v1/admin/panic con clave analyst  -> 403 (esperado 403)
+
+## Guardrail de PAN
+POST /v1/score con PAN válido (Luhn)    -> 422 (esperado 422)
+
+## La respuesta no contiene el puntaje
+{"transaction_id":"fixture-legit-0001","decision":"approve","mode":"model"}
+OK: sin campo score
+
+## TLS y cabeceras
+X-Content-Type-Options: nosniff
+X-Frame-Options: DENY
+Referrer-Policy: no-referrer
+Strict-Transport-Security: max-age=31536000; includeSubDomains
+tls1_1 -> rechazado por el servidor
+tls1_2 -> aceptado (New, TLSv1/SSLv3, Cipher is ECDHE-RSA-CHACHA20-POLY1305)
+tls1_3 -> aceptado (New, TLSv1/SSLv3, Cipher is AEAD-CHACHA20-POLY1305-SHA256)
+(esperado: TLS 1.2 y 1.3 aceptados; TLS 1.1 rechazado)
+
+## Exposición de servicios internos por Nginx
+GET /metrics   -> 404 (esperado 404)
+GET /          -> 404 (esperado 404)

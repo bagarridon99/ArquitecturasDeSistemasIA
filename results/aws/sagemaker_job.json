@@ -1,0 +1,43 @@
+{
+  "job_name": "escudo-xgb-20261202-205956",
+  "instance_type": "ml.g5.xlarge",
+  "image": "257758044811.dkr.ecr.us-east-2.amazonaws.com/sagemaker-xgboost:1.7-1",
+  "status": "Completed",
+  "training_time_seconds": 89,
+  "billable_time_seconds": 89,
+  "estimated_cost_usd": 0.0348,
+  "cost_note": "estimado con tarifa de lista; el costo real se verifica en Billing",
+  "model_artifact": "s3://escudo-digital-913543474251/sagemaker/output/escudo-xgb-20261202-205956/output/model.tar.gz",
+  "metrics": {
+    "auc_pr": 0.8411361069736087,
+    "auc_roc": 0.9611831865630402,
+    "best_iteration": 142,
+    "train_seconds": 3.1,
+    "rows": {
+      "train": 199364,
+      "validation": 42721,
+      "test": 42722
+    },
+    "xgboost_version": "1.7.4",
+    "at_0.7": {
+      "threshold": 0.7,
+      "precision": 0.8656716417910447,
+      "recall": 0.7837837837837838,
+      "f1": 0.8226950354609929,
+      "tp": 58,
+      "fp": 9,
+      "fn": 16,
+      "tn": 42639
+    },
+    "at_0.3": {
+      "threshold": 0.3,
+      "precision": 0.8051948051948052,
+      "recall": 0.8378378378378378,
+      "f1": 0.8211920529801325,
+      "tp": 62,
+      "fp": 15,
+      "fn": 12,
+      "tn": 42633
+    }
+  }
+}

@@ -1,0 +1,216 @@
+#0 building with "default" instance using docker driver
+
+#1 [tests internal] load build definition from Dockerfile.python
+#1 transferring dockerfile: 931B done
+#1 DONE 0.0s
+
+#2 [tests internal] load metadata for docker.io/library/python:3.11-slim
+#2 DONE 0.1s
+
+#3 [tests internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [tests stage-0 1/7] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#4 DONE 0.0s
+
+#5 [tests internal] load build context
+#5 transferring context: 6.07kB 0.0s done
+#5 DONE 0.0s
+
+#6 [tests stage-0 2/7] WORKDIR /app
+#6 CACHED
+
+#7 [tests stage-0 3/7] COPY services/common/requirements.txt /tmp/requirements-common.txt
+#7 CACHED
+
+#8 [tests stage-0 4/7] COPY tests/requirements.txt /tmp/requirements-service.txt
+#8 DONE 0.0s
+
+#9 [tests stage-0 5/7] RUN --mount=type=cache,target=/root/.cache/pip     pip install -r /tmp/requirements-common.txt -r /tmp/requirements-service.txt
+#9 2.545 Collecting grpcio==1.66.2 (from -r /tmp/requirements-common.txt (line 1))
+#9 2.548   Using cached grpcio-1.66.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (3.9 kB)
+#9 3.384 Collecting grpcio-tools==1.66.2 (from -r /tmp/requirements-common.txt (line 2))
+#9 3.387   Using cached grpcio_tools-1.66.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (5.3 kB)
+#9 3.641 Collecting protobuf==5.27.5 (from -r /tmp/requirements-common.txt (line 3))
+#9 3.643   Using cached protobuf-5.27.5-cp38-abi3-manylinux2014_x86_64.whl.metadata (592 bytes)
+#9 3.667 Collecting prometheus-client==0.21.0 (from -r /tmp/requirements-common.txt (line 4))
+#9 3.670   Using cached prometheus_client-0.21.0-py3-none-any.whl.metadata (1.8 kB)
+#9 3.726 Collecting redis==5.1.1 (from -r /tmp/requirements-common.txt (line 5))
+#9 3.728   Using cached redis-5.1.1-py3-none-any.whl.metadata (9.1 kB)
+#9 3.783 Collecting pytest==8.3.3 (from -r /tmp/requirements-service.txt (line 1))
+#9 3.825   Downloading pytest-8.3.3-py3-none-any.whl.metadata (7.5 kB)
+#9 3.864 Collecting requests==2.32.3 (from -r /tmp/requirements-service.txt (line 2))
+#9 3.877   Downloading requests-2.32.3-py3-none-any.whl.metadata (4.6 kB)
+#9 4.420 Collecting aiohttp==3.10.5 (from -r /tmp/requirements-service.txt (line 3))
+#9 4.434   Downloading aiohttp-3.10.5-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (7.5 kB)
+#9 4.469 Collecting docker==7.1.0 (from -r /tmp/requirements-service.txt (line 4))
+#9 4.482   Downloading docker-7.1.0-py3-none-any.whl.metadata (3.8 kB)
+#9 4.514 Collecting psycopg==3.2.3 (from psycopg[binary]==3.2.3->-r /tmp/requirements-service.txt (line 5))
+#9 4.516   Using cached psycopg-3.2.3-py3-none-any.whl.metadata (4.3 kB)
+#9 4.732 Collecting pydantic==2.9.2 (from -r /tmp/requirements-service.txt (line 6))
+#9 4.734   Using cached pydantic-2.9.2-py3-none-any.whl.metadata (149 kB)
+#9 4.956 Collecting numpy==1.26.4 (from -r /tmp/requirements-service.txt (line 7))
+#9 4.959   Using cached numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+#9 5.093 Collecting pandas==2.2.2 (from -r /tmp/requirements-service.txt (line 8))
+#9 5.095   Using cached pandas-2.2.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (19 kB)
+#9 5.297 Collecting pyarrow==17.0.0 (from -r /tmp/requirements-service.txt (line 9))
+#9 5.300   Using cached pyarrow-17.0.0-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (3.3 kB)
+#9 5.327 Requirement already satisfied: setuptools in /usr/local/lib/python3.11/site-packages (from grpcio-tools==1.66.2->-r /tmp/requirements-common.txt (line 2)) (79.0.1)
+#9 5.354 Collecting iniconfig (from pytest==8.3.3->-r /tmp/requirements-service.txt (line 1))
+#9 5.367   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+#9 5.374 Requirement already satisfied: packaging in /usr/local/lib/python3.11/site-packages (from pytest==8.3.3->-r /tmp/requirements-service.txt (line 1)) (26.4)
+#9 5.394 Collecting pluggy<2,>=1.5 (from pytest==8.3.3->-r /tmp/requirements-service.txt (line 1))
+#9 5.406   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+#9 5.542 Collecting charset-normalizer<4,>=2 (from requests==2.32.3->-r /tmp/requirements-service.txt (line 2))
+#9 5.544   Using cached charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+#9 5.567 Collecting idna<4,>=2.5 (from requests==2.32.3->-r /tmp/requirements-service.txt (line 2))
+#9 5.569   Using cached idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+#9 5.608 Collecting urllib3<3,>=1.21.1 (from requests==2.32.3->-r /tmp/requirements-service.txt (line 2))
+#9 5.610   Using cached urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+#9 5.638 Collecting certifi>=2017.4.17 (from requests==2.32.3->-r /tmp/requirements-service.txt (line 2))
+#9 5.640   Using cached certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+#9 5.672 Collecting aiohappyeyeballs>=2.3.0 (from aiohttp==3.10.5->-r /tmp/requirements-service.txt (line 3))
+#9 5.684   Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl.metadata (5.9 kB)
+#9 5.707 Collecting aiosignal>=1.1.2 (from aiohttp==3.10.5->-r /tmp/requirements-service.txt (line 3))
+#9 5.720   Downloading aiosignal-1.4.0-py3-none-any.whl.metadata (3.7 kB)
+#9 5.747 Collecting attrs>=17.3.0 (from aiohttp==3.10.5->-r /tmp/requirements-service.txt (line 3))
+#9 5.760   Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+#9 5.828 Collecting frozenlist>=1.1.1 (from aiohttp==3.10.5->-r /tmp/requirements-service.txt (line 3))
+#9 5.841   Downloading frozenlist-1.8.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (20 kB)
+#9 6.098 Collecting multidict<7.0,>=4.5 (from aiohttp==3.10.5->-r /tmp/requirements-service.txt (line 3))
+#9 6.111   Downloading multidict-6.9.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (5.3 kB)
+#9 6.493 Collecting yarl<2.0,>=1.0 (from aiohttp==3.10.5->-r /tmp/requirements-service.txt (line 3))
+#9 6.495   Using cached yarl-1.25.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (111 kB)
+#9 6.555 Collecting typing-extensions>=4.6 (from psycopg==3.2.3->psycopg[binary]==3.2.3->-r /tmp/requirements-service.txt (line 5))
+#9 6.557   Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#9 6.580 Collecting annotated-types>=0.6.0 (from pydantic==2.9.2->-r /tmp/requirements-service.txt (line 6))
+#9 6.582   Using cached annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#9 7.466 Collecting pydantic-core==2.23.4 (from pydantic==2.9.2->-r /tmp/requirements-service.txt (line 6))
+#9 7.468   Using cached pydantic_core-2.23.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.6 kB)
+#9 7.557 Collecting python-dateutil>=2.8.2 (from pandas==2.2.2->-r /tmp/requirements-service.txt (line 8))
+#9 7.559   Using cached python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+#9 7.603 Collecting pytz>=2020.1 (from pandas==2.2.2->-r /tmp/requirements-service.txt (line 8))
+#9 7.605   Using cached pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+#9 7.629 Collecting tzdata>=2022.7 (from pandas==2.2.2->-r /tmp/requirements-service.txt (line 8))
+#9 7.631   Using cached tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+#9 7.802 Collecting psycopg-binary==3.2.3 (from psycopg[binary]==3.2.3->-r /tmp/requirements-service.txt (line 5))
+#9 7.804   Using cached psycopg_binary-3.2.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (2.8 kB)
+#9 7.945 Collecting propcache>=0.2.1 (from yarl<2.0,>=1.0->aiohttp==3.10.5->-r /tmp/requirements-service.txt (line 3))
+#9 7.947   Using cached propcache-0.5.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (25 kB)
+#9 7.991 Using cached grpcio-1.66.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (5.8 MB)
+#9 7.999 Using cached grpcio_tools-1.66.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.4 MB)
+#9 8.015 Using cached protobuf-5.27.5-cp38-abi3-manylinux2014_x86_64.whl (309 kB)
+#9 8.021 Using cached prometheus_client-0.21.0-py3-none-any.whl (54 kB)
+#9 8.024 Using cached redis-5.1.1-py3-none-any.whl (261 kB)
+#9 8.040 Downloading pytest-8.3.3-py3-none-any.whl (342 kB)
+#9 8.074    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 342.3/342.3 kB 10.7 MB/s eta 0:00:00
+#9 8.087 Downloading requests-2.32.3-py3-none-any.whl (64 kB)
+#9 8.094    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 64.9/64.9 kB 10.0 MB/s eta 0:00:00
+#9 8.130 Downloading aiohttp-3.10.5-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (1.3 MB)
+#9 8.169    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 36.3 MB/s eta 0:00:00
+#9 8.181 Downloading docker-7.1.0-py3-none-any.whl (147 kB)
+#9 8.190    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 147.8/147.8 kB 19.2 MB/s eta 0:00:00
+#9 8.192 Using cached psycopg-3.2.3-py3-none-any.whl (197 kB)
+#9 8.197 Using cached pydantic-2.9.2-py3-none-any.whl (434 kB)
+#9 8.202 Using cached numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.3 MB)
+#9 8.293 Using cached pandas-2.2.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (13.0 MB)
+#9 8.361 Using cached pyarrow-17.0.0-cp311-cp311-manylinux_2_28_x86_64.whl (39.9 MB)
+#9 8.589 Using cached psycopg_binary-3.2.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (4.2 MB)
+#9 8.615 Using cached pydantic_core-2.23.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.1 MB)
+#9 8.643 Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl (15 kB)
+#9 8.665 Downloading aiosignal-1.4.0-py3-none-any.whl (7.5 kB)
+#9 8.679 Using cached annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#9 8.693 Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+#9 8.712    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 67.5/67.5 kB 9.2 MB/s eta 0:00:00
+#9 8.713 Using cached certifi-2026.11.20-py3-none-any.whl (127 kB)
+#9 8.716 Using cached charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
+#9 8.735 Downloading frozenlist-1.8.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (231 kB)
+#9 8.751    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 231.1/231.1 kB 21.0 MB/s eta 0:00:00
+#9 8.755 Using cached idna-3.20-py3-none-any.whl (69 kB)
+#9 8.776 Downloading multidict-6.9.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (320 kB)
+#9 8.787    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 320.7/320.7 kB 31.4 MB/s eta 0:00:00
+#9 8.809 Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+#9 8.817 Using cached python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+#9 8.822 Using cached pytz-2026.6-py2.py3-none-any.whl (506 kB)
+#9 8.833 Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#9 8.837 Using cached tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+#9 8.846 Using cached urllib3-2.8.0-py3-none-any.whl (135 kB)
+#9 8.849 Using cached yarl-1.25.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (117 kB)
+#9 8.873 Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+#9 8.888 Using cached propcache-0.5.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (235 kB)
+#9 9.594 Installing collected packages: pytz, urllib3, tzdata, typing-extensions, redis, psycopg-binary, protobuf, propcache, prometheus-client, pluggy, numpy, multidict, iniconfig, idna, grpcio, frozenlist, charset-normalizer, certifi, attrs, annotated-types, aiohappyeyeballs, yarl, requests, python-dateutil, pytest, pydantic-core, pyarrow, psycopg, grpcio-tools, aiosignal, pydantic, pandas, docker, aiohttp
+#9 18.19 Successfully installed aiohappyeyeballs-2.7.1 aiohttp-3.10.5 aiosignal-1.4.0 annotated-types-0.8.0 attrs-26.1.0 certifi-2026.11.20 charset-normalizer-3.5.3 docker-7.1.0 frozenlist-1.8.0 grpcio-1.66.2 grpcio-tools-1.66.2 idna-3.20 iniconfig-2.3.1 multidict-6.9.1 numpy-1.26.4 pandas-2.2.2 pluggy-1.7.0 prometheus-client-0.21.0 propcache-0.5.4 protobuf-5.27.5 psycopg-3.2.3 psycopg-binary-3.2.3 pyarrow-17.0.0 pydantic-2.9.2 pydantic-core-2.23.4 pytest-8.3.3 python-dateutil-4.0.0 pytz-2026.6 redis-5.1.1 requests-2.32.3 typing-extensions-4.16.0 tzdata-2026.6 urllib3-2.8.0 yarl-1.25.1
+#9 18.19 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv
+#9 DONE 21.7s
+
+#10 [tests stage-0 6/7] RUN useradd --create-home --uid 1000 app
+#10 DONE 0.2s
+
+#11 [tests stage-0 7/7] COPY --chown=app:app services /app/services
+#11 DONE 0.0s
+
+#12 [tests] exporting to image
+#12 exporting layers
+#12 exporting layers 1.0s done
+#12 writing image sha256:0056bd4dca2320053e38b005547dbd8f3d4943da86155c2295f09b1e2c071a22 done
+#12 naming to docker.io/library/escudo-digital-tests done
+#12 DONE 1.0s
+
+#13 [tests] resolving provenance for metadata file
+#13 DONE 0.0s
+============================= test session starts ==============================
+platform linux -- Python 3.11.18, pytest-8.3.3, pluggy-1.7.0 -- /usr/local/bin/python3.11
+cachedir: .pytest_cache
+rootdir: /app
+collecting ... collected 46 items
+
+tests/test_integration.py::test_tc01_legitimate_transaction_is_approved PASSED [  2%]
+tests/test_integration.py::test_tc02_obvious_fraud_is_blocked PASSED     [  4%]
+tests/test_integration.py::test_tc03_gray_zone_is_reviewed_and_creates_a_case PASSED [  6%]
+tests/test_integration.py::test_tc04_invalid_api_key_is_401_and_publishes_nothing[None] PASSED [  8%]
+tests/test_integration.py::test_tc04_invalid_api_key_is_401_and_publishes_nothing[wrong-key] PASSED [ 10%]
+tests/test_integration.py::test_tc05_pan_in_the_payload_is_422_and_not_recorded PASSED [ 13%]
+tests/test_integration.py::test_tc06_invalid_features_are_decided_by_rules[_nan_feature] PASSED [ 15%]
+tests/test_integration.py::test_tc06_invalid_features_are_decided_by_rules[_out_of_range_feature] PASSED [ 17%]
+tests/test_integration.py::test_tc06_model_returning_nan_falls_back PASSED [ 19%]
+tests/test_integration.py::test_tc07_model_service_down_falls_back_opens_breaker_and_alerts PASSED [ 21%]
+tests/test_integration.py::test_tc08_slow_model_times_out_within_the_global_deadline PASSED [ 23%]
+tests/test_integration.py::test_tc09_rate_limit_returns_429 PASSED       [ 26%]
+tests/test_integration.py::test_tc10_poison_message_goes_to_the_dlq_after_three_attempts PASSED [ 28%]
+tests/test_integration.py::test_tc11_response_never_contains_the_score PASSED [ 30%]
+tests/test_integration.py::test_tc12_audit_log_is_immutable PASSED       [ 32%]
+tests/test_integration.py::test_tc13_panic_button_forces_rules PASSED    [ 34%]
+tests/test_integration.py::test_tc14_injected_drift_raises_psi_and_fires_the_alert PASSED [ 36%]
+tests/test_integration.py::test_tc15_degraded_canary_is_rolled_back_automatically PASSED [ 39%]
+tests/test_unit.py::test_luhn_accepts_valid_and_rejects_invalid PASSED   [ 41%]
+tests/test_unit.py::test_pan_detected_in_common_formats[4111111111111111] PASSED [ 43%]
+tests/test_unit.py::test_pan_detected_in_common_formats[4111 1111 1111 1111] PASSED [ 45%]
+tests/test_unit.py::test_pan_detected_in_common_formats[4111-1111-1111-1111] PASSED [ 47%]
+tests/test_unit.py::test_pan_detected_in_common_formats[pago con 4111111111111111 hoy] PASSED [ 50%]
+tests/test_unit.py::test_pan_detected_in_common_formats[3782 822463 10005] PASSED [ 52%]
+tests/test_unit.py::test_no_pan_in_ordinary_values[tx-abcdef123456] PASSED [ 54%]
+tests/test_unit.py::test_no_pan_in_ordinary_values[1700000000000] PASSED [ 56%]
+tests/test_unit.py::test_no_pan_in_ordinary_values[4111111111111112] PASSED [ 58%]
+tests/test_unit.py::test_no_pan_in_ordinary_values[order-12345] PASSED   [ 60%]
+tests/test_unit.py::test_no_pan_in_ordinary_values[2026-11-19] PASSED    [ 63%]
+tests/test_unit.py::test_schema_rejects_pan_in_any_field PASSED          [ 65%]
+tests/test_unit.py::test_schema_accepts_nan_features_for_the_fallback PASSED [ 67%]
+tests/test_unit.py::test_schema_rejects_unknown_and_missing_features PASSED [ 69%]
+tests/test_unit.py::test_decision_thresholds[0.0-approve] PASSED         [ 71%]
+tests/test_unit.py::test_decision_thresholds[0.2999-approve] PASSED      [ 73%]
+tests/test_unit.py::test_decision_thresholds[0.3-review] PASSED          [ 76%]
+tests/test_unit.py::test_decision_thresholds[0.7-review] PASSED          [ 78%]
+tests/test_unit.py::test_decision_thresholds[0.7001-block] PASSED        [ 80%]
+tests/test_unit.py::test_decision_thresholds[1.0-block] PASSED           [ 82%]
+tests/test_unit.py::test_fallback_rules PASSED                           [ 84%]
+tests/test_unit.py::test_invalid_features_and_incoherent_model_responses PASSED [ 86%]
+tests/test_unit.py::test_breaker_opens_after_consecutive_failures PASSED [ 89%]
+tests/test_unit.py::test_breaker_opens_on_high_error_rate PASSED         [ 91%]
+tests/test_unit.py::test_breaker_half_open_probes_and_closes PASSED      [ 93%]
+tests/test_unit.py::test_breaker_reopens_when_a_probe_fails PASSED       [ 95%]
+tests/test_unit.py::test_window_aggregates PASSED                        [ 97%]
+tests/test_unit.py::test_psi_is_small_for_the_same_distribution_and_large_after_a_shift PASSED [100%]
+
+-------------- generated xml file: /app/results/pytest_report.xml --------------
+======================== 46 passed in 259.84s (0:04:19) ========================

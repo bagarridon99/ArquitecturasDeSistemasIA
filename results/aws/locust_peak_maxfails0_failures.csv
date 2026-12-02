@@ -1,0 +1,2 @@
+Method,Name,Error,Occurrences
+POST,/v1/score,CatchResponseError('HTTP 504'),5829

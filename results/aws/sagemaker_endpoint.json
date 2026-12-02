@@ -1,0 +1,29 @@
+{
+  "endpoint_name": "escudo-xgb-serverless-20261202-205956",
+  "memory_mb": 2048,
+  "max_concurrency": 5,
+  "time_to_in_service_seconds": 185.9,
+  "cold_start_ms": 910.0,
+  "warm_latency_ms": {
+    "n": 59,
+    "p50": 208.4,
+    "p95": 307.8,
+    "p99": 309.2
+  },
+  "scores": {
+    "legit_mean": 0.0001,
+    "fraud_mean": 0.8385
+  },
+  "burst": {
+    "requests": 70,
+    "threads": 10,
+    "errors": 0,
+    "seconds": 9.42,
+    "throughput_rps": 7.4,
+    "p50_ms": 209.9,
+    "p99_ms": 8324.9
+  },
+  "estimated_cost_usd": 0.00319,
+  "cost_note": "estimado: segundos de c\u00f3mputo medidos x GB x tarifa de lista; sin cargo por inactividad",
+  "deleted_after_test": true
+}

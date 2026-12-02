@@ -1,6 +1,6 @@
 # Escudo Digital (ITY1102 · EP3)
 
-Sistema de detección de fraude en transacciones en tiempo real para el caso PagoSeguro. Es la implementación del diseño de las EP1/EP2 (arc42): una API recibe cada transacción, consulta un modelo de aprendizaje supervisado por gRPC y responde **solo la decisión** (`approve`, `review` o `block`); si el modelo falla, decide por reglas. Todo corre **en local con Docker Compose**, sin servicios en la nube, y **Grafana** es la interfaz. Contratos, constantes y fases están en [CLAUDE.md](CLAUDE.md); las decisiones que no estaban allí, en [docs/decisiones.md](docs/decisiones.md).
+Sistema de detección de fraude en transacciones en tiempo real para el caso PagoSeguro. Es la implementación del diseño de las EP1/EP2 (arc42): una API recibe cada transacción, consulta un modelo de aprendizaje supervisado por gRPC y responde **solo la decisión** (`approve`, `review` o `block`); si el modelo falla, decide por reglas. Corre con **Docker Compose** en local (EP3) y, para la Evaluación Final Transversal (EFT), **desplegado en AWS** (ver [Despliegue en AWS](#despliegue-en-aws-eft)); **Grafana** es la interfaz. Contratos, constantes y fases están en [CLAUDE.md](CLAUDE.md); las decisiones que no estaban allí, en [docs/decisiones.md](docs/decisiones.md).
 
 ## Arquitectura
 
@@ -15,6 +15,33 @@ cliente ──► Nginx (TLS, límite de tasa) ──► scoring-api ×N ──g
                                                     drift-monitor: PSI, reentrenamiento, compuerta, canary, rollback
 Prometheus ◄── métricas de todos los servicios ──► Grafana (tableros Técnico, Modelo, Negocio + alertas)
 ```
+
+## Despliegue en AWS (EFT)
+
+El mismo sistema corre en una EC2 en `us-east-2` (cuenta del EFT). Solo se implementa lo que pide la rúbrica; las decisiones y sus causas están en [docs/decisiones.md](docs/decisiones.md) (bloque «EFT»).
+
+| Qué | Dónde |
+|---|---|
+| API y Swagger | `https://<IP>/docs` (certificado autofirmado: aceptar la excepción) · `POST https://<IP>/v1/score` con `X-API-Key` |
+| Grafana | `https://<IP>/grafana/` (usuario `admin`; la clave está en SSM) |
+| Puertos abiertos | solo 80 y 443; sin SSH (acceso por Session Manager); Prometheus, RabbitMQ y MLflow no se exponen |
+
+La IP es la salida `public_ip` de Terraform (`terraform output public_ip`).
+
+```bash
+# Infraestructura (cuenta del EFT; allowed_account_ids impide aplicarlo en otra)
+cd infra/terraform && AWS_PROFILE=escudo terraform init && AWS_PROFILE=escudo terraform apply
+# Dataset a S3 (el CSV no se versiona)
+aws s3 cp data/creditcard.csv s3://escudo-digital-<cuenta>/raw/ --profile escudo
+# Despliegue: cada push a main ejecuta .github/workflows/ci-cd.yml (test → build → deploy → smoke test)
+# Claves (se generan en Terraform y viven en SSM Parameter Store)
+aws ssm get-parameter --name /escudo/api_key_core --with-decryption --query Parameter.Value --output text --profile escudo --region us-east-2
+aws ssm get-parameter --name /escudo/grafana_admin_password --with-decryption --query Parameter.Value --output text --profile escudo --region us-east-2
+# Entrenamiento y endpoint Serverless en SageMaker (borra el endpoint al terminar); deja results/aws/sagemaker_*.json
+AWS_PROFILE=escudo python scripts/sagemaker_eft.py
+```
+
+**Operación y costos.** Apagar al terminar cada sesión: `aws ec2 stop-instances --instance-ids <id> --profile escudo --region us-east-2` (la IP elástica se conserva; prender con `start-instances`). Para borrar todo: `terraform destroy`. La evidencia medida en AWS (pruebas, carga, SageMaker, costos) está en `results/aws/`.
 
 ## Requisitos
 

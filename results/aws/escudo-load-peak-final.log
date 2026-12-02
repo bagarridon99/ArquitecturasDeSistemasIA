@@ -1,0 +1,1385 @@
+=== peak
+ Container escudo-digital-rabbitmq-1  Running
+ Container escudo-digital-redis-1  Running
+ Container escudo-digital-rabbitmq-init-1  Created
+ Container escudo-digital-postgres-1  Running
+ Container escudo-digital-prometheus-1  Running
+ Container escudo-digital-audit-worker-1  Recreate
+ Container escudo-digital-grafana-1  Running
+ Container escudo-digital-mlflow-1  Running
+ Container escudo-digital-model-service-1  Running
+ Container escudo-digital-case-service-1  Recreate
+ Container escudo-digital-anomaly-worker-1  Recreate
+ Container escudo-digital-drift-monitor-1  Running
+ Container escudo-digital-feature-updater-1  Recreate
+ Container escudo-digital-scoring-api-1  Running
+ Container escudo-digital-scoring-api-2  Running
+ Container escudo-digital-nginx-1  Running
+ Container escudo-digital-notifier-1  Recreate
+ Container escudo-digital-anomaly-worker-1  Recreated
+ Container escudo-digital-case-service-1  Recreated
+ Container escudo-digital-notifier-1  Recreated
+ Container escudo-digital-feature-updater-1  Recreated
+ Container escudo-digital-audit-worker-1  Recreated
+ Container escudo-digital-rabbitmq-1  Waiting
+ Container escudo-digital-postgres-1  Waiting
+ Container escudo-digital-prometheus-1  Waiting
+ Container escudo-digital-mlflow-1  Waiting
+ Container escudo-digital-redis-1  Waiting
+ Container escudo-digital-mlflow-1  Waiting
+ Container escudo-digital-prometheus-1  Waiting
+ Container escudo-digital-postgres-1  Waiting
+ Container escudo-digital-redis-1  Waiting
+ Container escudo-digital-mlflow-1  Healthy
+ Container escudo-digital-postgres-1  Healthy
+ Container escudo-digital-redis-1  Healthy
+ Container escudo-digital-redis-1  Healthy
+ Container escudo-digital-mlflow-1  Healthy
+ Container escudo-digital-postgres-1  Healthy
+ Container escudo-digital-prometheus-1  Healthy
+ Container escudo-digital-prometheus-1  Healthy
+ Container escudo-digital-rabbitmq-1  Healthy
+ Container escudo-digital-rabbitmq-init-1  Starting
+ Container escudo-digital-rabbitmq-init-1  Started
+ Container escudo-digital-rabbitmq-init-1  Waiting
+ Container escudo-digital-redis-1  Waiting
+ Container escudo-digital-rabbitmq-init-1  Waiting
+ Container escudo-digital-postgres-1  Waiting
+ Container escudo-digital-redis-1  Waiting
+ Container escudo-digital-mlflow-1  Waiting
+ Container escudo-digital-redis-1  Waiting
+ Container escudo-digital-rabbitmq-init-1  Waiting
+ Container escudo-digital-rabbitmq-init-1  Waiting
+ Container escudo-digital-postgres-1  Waiting
+ Container escudo-digital-postgres-1  Waiting
+ Container escudo-digital-rabbitmq-init-1  Waiting
+ Container escudo-digital-rabbitmq-init-1  Waiting
+ Container escudo-digital-rabbitmq-init-1  Exited
+ Container escudo-digital-postgres-1  Healthy
+ Container escudo-digital-postgres-1  Healthy
+ Container escudo-digital-rabbitmq-init-1  Exited
+ Container escudo-digital-redis-1  Healthy
+ Container escudo-digital-rabbitmq-init-1  Exited
+ Container escudo-digital-anomaly-worker-1  Starting
+ Container escudo-digital-rabbitmq-init-1  Exited
+ Container escudo-digital-rabbitmq-init-1  Exited
+ Container escudo-digital-notifier-1  Starting
+ Container escudo-digital-redis-1  Healthy
+ Container escudo-digital-feature-updater-1  Starting
+ Container escudo-digital-redis-1  Healthy
+ Container escudo-digital-scoring-api-2  Waiting
+ Container escudo-digital-scoring-api-1  Waiting
+ Container escudo-digital-mlflow-1  Healthy
+ Container escudo-digital-case-service-1  Starting
+ Container escudo-digital-rabbitmq-init-1  Exited
+ Container escudo-digital-postgres-1  Healthy
+ Container escudo-digital-audit-worker-1  Starting
+ Container escudo-digital-anomaly-worker-1  Started
+ Container escudo-digital-scoring-api-2  Healthy
+ Container escudo-digital-scoring-api-1  Healthy
+ Container escudo-digital-case-service-1  Started
+ Container escudo-digital-feature-updater-1  Started
+ Container escudo-digital-notifier-1  Started
+ Container escudo-digital-audit-worker-1  Started
+ Container escudo-digital-redis-1  Waiting
+ Container escudo-digital-case-service-1  Waiting
+ Container escudo-digital-model-service-1  Waiting
+ Container escudo-digital-prometheus-1  Waiting
+ Container escudo-digital-scoring-api-2  Waiting
+ Container escudo-digital-scoring-api-1  Waiting
+ Container escudo-digital-rabbitmq-init-1  Waiting
+ Container escudo-digital-postgres-1  Waiting
+ Container escudo-digital-notifier-1  Waiting
+ Container escudo-digital-feature-updater-1  Waiting
+ Container escudo-digital-drift-monitor-1  Waiting
+ Container escudo-digital-mlflow-1  Waiting
+ Container escudo-digital-nginx-1  Waiting
+ Container escudo-digital-anomaly-worker-1  Waiting
+ Container escudo-digital-rabbitmq-1  Waiting
+ Container escudo-digital-grafana-1  Waiting
+ Container escudo-digital-audit-worker-1  Waiting
+ Container escudo-digital-nginx-1  Healthy
+ Container escudo-digital-grafana-1  Healthy
+ Container escudo-digital-drift-monitor-1  Healthy
+ Container escudo-digital-mlflow-1  Healthy
+ Container escudo-digital-rabbitmq-init-1  Exited
+ Container escudo-digital-prometheus-1  Healthy
+ Container escudo-digital-model-service-1  Healthy
+ Container escudo-digital-redis-1  Healthy
+ Container escudo-digital-postgres-1  Healthy
+ Container escudo-digital-rabbitmq-1  Healthy
+ Container escudo-digital-scoring-api-2  Healthy
+ Container escudo-digital-scoring-api-1  Healthy
+ Container escudo-digital-anomaly-worker-1  Healthy
+ Container escudo-digital-case-service-1  Healthy
+ Container escudo-digital-audit-worker-1  Healthy
+ Container escudo-digital-notifier-1  Healthy
+ Container escudo-digital-feature-updater-1  Healthy
+#0 building with "default" instance using docker driver
+
+#1 [loadtest internal] load build definition from Dockerfile.python
+#1 transferring dockerfile: 931B done
+#1 DONE 0.0s
+
+#2 [loadtest internal] load metadata for docker.io/library/python:3.11-slim
+#2 DONE 0.2s
+
+#3 [loadtest internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [loadtest stage-0 1/7] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#4 DONE 0.0s
+
+#5 [loadtest internal] load build context
+#5 transferring context: 5.75kB done
+#5 DONE 0.0s
+
+#6 [loadtest stage-0 2/7] WORKDIR /app
+#6 CACHED
+
+#7 [loadtest stage-0 4/7] COPY services/simulator/requirements.txt /tmp/requirements-service.txt
+#7 CACHED
+
+#8 [loadtest stage-0 3/7] COPY services/common/requirements.txt /tmp/requirements-common.txt
+#8 CACHED
+
+#9 [loadtest stage-0 5/7] RUN --mount=type=cache,target=/root/.cache/pip     pip install -r /tmp/requirements-common.txt -r /tmp/requirements-service.txt
+#9 CACHED
+
+#10 [loadtest stage-0 6/7] RUN useradd --create-home --uid 1000 app
+#10 CACHED
+
+#11 [loadtest stage-0 7/7] COPY --chown=app:app services /app/services
+#11 CACHED
+
+#12 [loadtest] exporting to image
+#12 exporting layers done
+#12 writing image sha256:87c81ae22f1a812a2ee695db9d08ed75a49f65c87fa8bd0f13ede75c93b6eb8f done
+#12 naming to docker.io/library/escudo-digital-simulator done
+#12 DONE 0.0s
+
+#13 [loadtest] resolving provenance for metadata file
+#13 DONE 0.0s
+[2026-12-02 21:41:49,859] 4ac5a8921c06/INFO/root: Waiting for workers to be ready, 0 of 4 connected
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                         0     0(0.00%) |      0       0       0      0 |    0.00        0.00
+
+[2026-12-02 21:41:49,864] 4ac5a8921c06/INFO/locust.runners: Worker 4ac5a8921c06_6fbbb3f75eb640468d20e081a012b236 (index 0) reported as ready. 1 workers connected.
+[2026-12-02 21:41:49,865] 4ac5a8921c06/INFO/locust.main: Starting Locust 2.31.5
+[2026-12-02 21:41:50,031] 4ac5a8921c06/INFO/locust.runners: Worker 4ac5a8921c06_a5ffcb489b9446329698360f41c06119 (index 1) reported as ready. 2 workers connected.
+[2026-12-02 21:41:50,032] 4ac5a8921c06/INFO/locust.main: Starting Locust 2.31.5
+[2026-12-02 21:41:50,037] 4ac5a8921c06/INFO/locust.runners: Worker 4ac5a8921c06_1ceecb82bfa44f9a8df7fd7d1e1f5c70 (index 2) reported as ready. 3 workers connected.
+[2026-12-02 21:41:50,038] 4ac5a8921c06/INFO/locust.main: Starting Locust 2.31.5
+[2026-12-02 21:41:50,039] 4ac5a8921c06/INFO/locust.runners: Worker 4ac5a8921c06_8820ae2953dd4be88153b38a8b85fb14 (index 3) reported as ready. 4 workers connected.
+[2026-12-02 21:41:50,042] 4ac5a8921c06/INFO/locust.main: Starting Locust 2.31.5
+[2026-12-02 21:41:50,861] 4ac5a8921c06/INFO/locust.main: Run time limit set to 360 seconds
+[2026-12-02 21:41:50,861] 4ac5a8921c06/INFO/locust.main: Starting Locust 2.31.5
+[2026-12-02 21:41:50,861] 4ac5a8921c06/INFO/locust.runners: Sending spawn jobs of 100 users at 100.00 spawn rate to 4 ready workers
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                         0     0(0.00%) |      0       0       0      0 |    0.00        0.00
+
+[2026-12-02 21:41:51,866] 4ac5a8921c06/INFO/locust.runners: Spawning is complete and report waittime is expired, but not all reports received from workers: {"ScoringUser": 50} (50 total users)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                         98     0(0.00%) |    110       5     222    110 |    0.00        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                        98     0(0.00%) |    110       5     222    110 |    0.00        0.00
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                         98     0(0.00%) |    110       5     222    110 |    0.00        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                        98     0(0.00%) |    110       5     222    110 |    0.00        0.00
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                         98     0(0.00%) |    110       5     222    110 |    0.00        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                        98     0(0.00%) |    110       5     222    110 |    0.00        0.00
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                        437  100(22.88%) |   1374       5    5109    300 |   16.33        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                       437  100(22.88%) |   1374       5    5109    300 |   16.33        0.00
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                        437  100(22.88%) |   1374       5    5109    300 |   16.33        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                       437  100(22.88%) |   1374       5    5109    300 |   16.33        0.00
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                        437  100(22.88%) |   1374       5    5109    300 |   16.33        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                       437  100(22.88%) |   1374       5    5109    300 |   16.33        0.00
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                       2656 2319(87.31%) |    415       0    5109      1 |   53.30       29.40
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      2656 2319(87.31%) |    415       0    5109      1 |   53.30       29.40
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                       3406 3069(90.11%) |    324       0    5109      1 |  256.60      232.70
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      3406 3069(90.11%) |    324       0    5109      1 |  256.60      232.70
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                       5653 5316(94.04%) |    196       0    5109      1 |  356.60      332.70
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      5653 5316(94.04%) |    196       0    5109      1 |  356.60      332.70
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                       8569 8232(96.07%) |    135       0    5109      1 |  616.60      616.60
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      8569 8232(96.07%) |    135       0    5109      1 |  616.60      616.60
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                       9299 8962(96.38%) |    125       0    5109      1 |  813.70      813.70
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      9299 8962(96.38%) |    125       0    5109      1 |  813.70      813.70
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      11530 11193(97.08%) |    101       0    5109      1 |  911.70      911.70
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     11530 11193(97.08%) |    101       0    5109      1 |  911.70      911.70
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      14471 14134(97.67%) |     81       0    5109      1 |  985.00      985.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     14471 14134(97.67%) |     81       0    5109      1 |  985.00      985.00
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      15202 14865(97.78%) |     77       0    5109      1 |  981.20      981.20
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     15202 14865(97.78%) |     77       0    5109      1 |  981.20      981.20
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      17406 17069(98.06%) |     68       0    5109      1 |  979.20      979.20
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     17406 17069(98.06%) |     68       0    5109      1 |  979.20      979.20
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      20428 20091(98.35%) |     61       0    5109      1 |  980.90      980.90
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     20428 20091(98.35%) |     61       0    5109      1 |  980.90      980.90
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      21140 20803(98.41%) |     59       0    5109      1 |  988.30      988.30
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     21140 20803(98.41%) |     59       0    5109      1 |  988.30      988.30
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      23390 23053(98.56%) |     53       0    5109      1 |  988.10      988.10
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     23390 23053(98.56%) |     53       0    5109      1 |  988.10      988.10
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      26330 25993(98.72%) |     48       0    5109      1 |  987.30      987.30
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     26330 25993(98.72%) |     48       0    5109      1 |  987.30      987.30
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      27042 26705(98.75%) |     47       0    5109      1 |  989.80      989.80
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     27042 26705(98.75%) |     47       0    5109      1 |  989.80      989.80
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      29290 28953(98.85%) |     44       0    5109      2 |  992.30      992.30
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     29290 28953(98.85%) |     44       0    5109      2 |  992.30      992.30
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      32234 31897(98.95%) |     40       0    5109      2 |  984.20      984.20
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     32234 31897(98.95%) |     40       0    5109      2 |  984.20      984.20
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      32984 32647(98.98%) |     40       0    5109      2 |  982.20      982.20
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     32984 32647(98.98%) |     40       0    5109      2 |  982.20      982.20
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      35216 34879(99.04%) |     37       0    5109      2 |  984.40      984.40
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     35216 34879(99.04%) |     37       0    5109      2 |  984.40      984.40
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      38237 37900(99.12%) |     35       0    5109      2 |  990.40      990.40
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     38237 37900(99.12%) |     35       0    5109      2 |  990.40      990.40
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      38927 38590(99.13%) |     34       0    5109      2 |  991.50      991.50
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     38927 38590(99.13%) |     34       0    5109      2 |  991.50      991.50
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      41177 40840(99.18%) |     33       0    5109      2 |  991.20      991.20
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     41177 40840(99.18%) |     33       0    5109      2 |  991.20      991.20
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      44139 43802(99.24%) |     31       0    5109      2 |  990.20      990.20
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     44139 43802(99.24%) |     31       0    5109      2 |  990.20      990.20
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      44829 44492(99.25%) |     30       0    5109      2 |  988.20      988.20
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     44829 44492(99.25%) |     30       0    5109      2 |  988.20      988.20
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                          0     0(0.00%) |      0       0       0      0 |    0.00        0.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                         0     0(0.00%) |      0       0       0      0 |    0.00        0.00
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                       2937 2937(100.00%) |     14       0    5001      2 |  472.00      472.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      2937 2937(100.00%) |     14       0    5001      2 |  472.00      472.00
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                       3687 3687(100.00%) |     12       0    5001      2 |  727.25      727.25
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      3687 3687(100.00%) |     12       0    5001      2 |  727.25      727.25
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                       5897 5895(99.97%) |      8       0    5001      2 |  781.80      781.80
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      5897 5895(99.97%) |      8       0    5001      2 |  781.80      781.80
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                       6499 5920(91.09%) |     43       0    5001      2 |  844.14      844.14
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      6499 5920(91.09%) |     43       0    5001      2 |  844.14      844.14
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                       6499 5920(91.09%) |     43       0    5001      2 |  844.14      844.14
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      6499 5920(91.09%) |     43       0    5001      2 |  844.14      844.14
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                       6499 5920(91.09%) |     43       0    5001      2 |  844.14      844.14
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      6499 5920(91.09%) |     43       0    5001      2 |  844.14      844.14
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                       6990 6026(86.21%) |    132       0    5019      2 |  359.00      301.10
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      6990 6026(86.21%) |    132       0    5019      2 |  359.00      301.10
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                       7043 6026(85.56%) |    134       0    5019      2 |  280.50      211.70
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      7043 6026(85.56%) |    134       0    5019      2 |  280.50      211.70
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                       7182 6026(83.90%) |    140       0    5019      2 |  280.50      211.70
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      7182 6026(83.90%) |    140       0    5019      2 |  280.50      211.70
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                       7631 6475(84.85%) |    195       0    5019      2 |   68.30       10.60
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      7631 6475(84.85%) |    195       0    5019      2 |   68.30       10.60
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                       8368 7212(86.19%) |    181       0    5019      2 |  108.10       50.40
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                      8368 7212(86.19%) |    181       0    5019      2 |  108.10       50.40
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      10612 9456(89.11%) |    145       0    5019      2 |  197.20      139.50
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     10612 9456(89.11%) |    145       0    5019      2 |  197.20      139.50
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      13552 12396(91.47%) |    114       0    5019      2 |  457.70      436.20
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     13552 12396(91.47%) |    114       0    5019      2 |  457.70      436.20
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      14302 13146(91.92%) |    108       0    5019      2 |  632.20      632.20
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     14302 13146(91.92%) |    108       0    5019      2 |  632.20      632.20
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      16517 15361(93.00%) |     94       0    5019      2 |  730.20      730.20
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     16517 15361(93.00%) |     94       0    5019      2 |  730.20      730.20
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      19463 18307(94.06%) |     81       0    5019      2 |  988.60      988.60
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     19463 18307(94.06%) |     81       0    5019      2 |  988.60      988.60
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      20200 19044(94.28%) |     79       0    5019      2 |  979.00      979.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     20200 19044(94.28%) |     79       0    5019      2 |  979.00      979.00
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      22394 21238(94.84%) |     72       0    5019      2 |  978.40      978.40
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     22394 21238(94.84%) |     72       0    5019      2 |  978.40      978.40
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      25380 24224(95.45%) |     64       0    5019      2 |  981.50      981.50
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     25380 24224(95.45%) |     64       0    5019      2 |  981.50      981.50
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      26130 24974(95.58%) |     63       0    5019      2 |  985.70      985.70
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     26130 24974(95.58%) |     63       0    5019      2 |  985.70      985.70
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      28336 27180(95.92%) |     58       0    5019      2 |  985.50      985.50
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     28336 27180(95.92%) |     58       0    5019      2 |  985.50      985.50
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      31282 30126(96.30%) |     53       0    5019      2 |  990.70      990.70
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     31282 30126(96.30%) |     53       0    5019      2 |  990.70      990.70
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      32032 30876(96.39%) |     52       0    5019      2 |  986.00      986.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     32032 30876(96.39%) |     52       0    5019      2 |  986.00      986.00
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      34280 33124(96.63%) |     49       0    5019      2 |  988.40      988.40
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     34280 33124(96.63%) |     49       0    5019      2 |  988.40      988.40
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      37223 36067(96.89%) |     45       0    5019      2 |  988.20      988.20
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     37223 36067(96.89%) |     45       0    5019      2 |  988.20      988.20
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      37953 36797(96.95%) |     44       0    5019      2 |  986.20      986.20
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     37953 36797(96.95%) |     44       0    5019      2 |  986.20      986.20
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      40184 39028(97.12%) |     42       0    5019      2 |  986.20      986.20
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     40184 39028(97.12%) |     42       0    5019      2 |  986.20      986.20
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      43162 42006(97.32%) |     39       0    5019      2 |  990.60      990.60
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     43162 42006(97.32%) |     39       0    5019      2 |  990.60      990.60
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      43912 42756(97.37%) |     39       0    5019      2 |  988.20      988.20
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     43912 42756(97.37%) |     39       0    5019      2 |  988.20      988.20
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      46102 44946(97.49%) |     37       0    5019      2 |  986.20      986.20
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     46102 44946(97.49%) |     37       0    5019      2 |  986.20      986.20
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      49090 47934(97.65%) |     35       0    5019      2 |  986.20      986.20
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     49090 47934(97.65%) |     35       0    5019      2 |  986.20      986.20
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      49824 48668(97.68%) |     35       0    5019      2 |  990.40      990.40
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     49824 48668(97.68%) |     35       0    5019      2 |  990.40      990.40
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      52052 50896(97.78%) |     33       0    5019      2 |  990.20      990.20
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     52052 50896(97.78%) |     33       0    5019      2 |  990.20      990.20
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      54996 53840(97.90%) |     32       0    5019      2 |  986.20      986.20
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     54996 53840(97.90%) |     32       0    5019      2 |  986.20      986.20
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      55762 54606(97.93%) |     31       0    5019      2 |  986.20      986.20
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     55762 54606(97.93%) |     31       0    5019      2 |  986.20      986.20
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      57932 56773(98.00%) |     30       0    5019      2 |  988.40      988.40
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     57932 56773(98.00%) |     30       0    5019      2 |  988.40      988.40
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      57999 56791(97.92%) |     31       0    5019      2 |  988.40      988.40
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     57999 56791(97.92%) |     31       0    5019      2 |  988.40      988.40
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      58185 56977(97.92%) |     33       0    5028      2 |  699.20      694.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     58185 56977(97.92%) |     33       0    5028      2 |  699.20      694.00
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      58915 57707(97.95%) |     39       0    5028      2 |  601.20      596.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     58915 57707(97.95%) |     39       0    5028      2 |  601.20      596.00
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      61154 59642(97.53%) |     39       0    5028      2 |  489.70      484.50
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     61154 59642(97.53%) |     39       0    5028      2 |  489.70      484.50
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      61176 59642(97.49%) |     39       0    5028      2 |  489.70      484.50
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     61176 59642(97.49%) |     39       0    5028      2 |  489.70      484.50
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      61208 59642(97.44%) |     39       0    5028      2 |  489.70      484.50
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     61208 59642(97.44%) |     39       0    5028      2 |  489.70      484.50
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      62309 60743(97.49%) |     46       0    5028      2 |  320.90      285.10
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     62309 60743(97.49%) |     46       0    5028      2 |  320.90      285.10
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      63038 61472(97.52%) |     46       0    5028      2 |  421.30      385.50
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     63038 61472(97.52%) |     46       0    5028      2 |  421.30      385.50
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      65267 63701(97.60%) |     44       0    5028      1 |  438.40      402.60
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     65267 63701(97.60%) |     44       0    5028      1 |  438.40      402.60
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      68213 66647(97.70%) |     42       0    5028      1 |  501.70      494.30
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     68213 66647(97.70%) |     42       0    5028      1 |  501.70      494.30
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      68964 67398(97.73%) |     42       0    5028      1 |  690.30      690.30
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     68964 67398(97.73%) |     42       0    5028      1 |  690.30      690.30
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      71214 69648(97.80%) |     41       0    5028      1 |  790.50      790.50
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     71214 69648(97.80%) |     41       0    5028      1 |  790.50      790.50
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      74173 72607(97.89%) |     39       0    5028      1 |  990.10      990.10
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     74173 72607(97.89%) |     39       0    5028      1 |  990.10      990.10
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      74893 73327(97.91%) |     39       0    5028      1 |  988.20      988.20
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     74893 73327(97.91%) |     39       0    5028      1 |  988.20      988.20
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      77116 75550(97.97%) |     38       0    5028      1 |  988.20      988.20
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     77116 75550(97.97%) |     38       0    5028      1 |  988.20      988.20
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      80095 78529(98.04%) |     36       0    5028      1 |  990.40      990.40
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     80095 78529(98.04%) |     36       0    5028      1 |  990.40      990.40
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      80815 79249(98.06%) |     36       0    5028      1 |  988.20      988.20
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     80815 79249(98.06%) |     36       0    5028      1 |  988.20      988.20
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      83035 81469(98.11%) |     35       0    5028      1 |  986.00      986.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     83035 81469(98.11%) |     35       0    5028      1 |  986.00      986.00
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      86019 84453(98.18%) |     34       0    5028      1 |  984.20      984.20
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     86019 84453(98.18%) |     34       0    5028      1 |  984.20      984.20
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      86749 85183(98.19%) |     34       0    5028      1 |  988.40      988.40
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     86749 85183(98.19%) |     34       0    5028      1 |  988.40      988.40
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      89000 87434(98.24%) |     33       0    5028      1 |  990.40      990.40
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     89000 87434(98.24%) |     33       0    5028      1 |  990.40      990.40
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      91920 90354(98.30%) |     32       0    5028      1 |  988.20      988.20
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     91920 90354(98.30%) |     32       0    5028      1 |  988.20      988.20
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      92661 91095(98.31%) |     32       0    5028      1 |  988.00      988.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     92661 91095(98.31%) |     32       0    5028      1 |  988.00      988.00
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      94923 93357(98.35%) |     31       0    5028      1 |  988.20      988.20
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     94923 93357(98.35%) |     31       0    5028      1 |  988.20      988.20
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      97863 96297(98.40%) |     30       0    5028      1 |  988.20      988.20
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     97863 96297(98.40%) |     30       0    5028      1 |  988.20      988.20
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                      98613 97047(98.41%) |     30       0    5028      1 |  984.20      984.20
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                     98613 97047(98.41%) |     30       0    5028      1 |  984.20      984.20
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     100829 99263(98.45%) |     30       0    5028      1 |  984.20      984.20
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    100829 99263(98.45%) |     30       0    5028      1 |  984.20      984.20
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     103829 102263(98.49%) |     29       0    5028      1 |  988.60      988.60
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    103829 102263(98.49%) |     29       0    5028      1 |  988.60      988.60
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     104549 102983(98.50%) |     29       0    5028      1 |  990.20      990.20
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    104549 102983(98.50%) |     29       0    5028      1 |  990.20      990.20
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     106769 105203(98.53%) |     28       0    5028      1 |  988.20      988.20
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    106769 105203(98.53%) |     28       0    5028      1 |  988.20      988.20
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     109735 108169(98.57%) |     27       0    5028      1 |  987.10      987.10
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    109735 108169(98.57%) |     27       0    5028      1 |  987.10      987.10
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     110043 108439(98.54%) |     27       0    5028      1 |  988.20      988.20
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    110043 108439(98.54%) |     27       0    5028      1 |  988.20      988.20
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     110791 109082(98.46%) |     28       0    5028      1 |  990.40      990.40
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    110791 109082(98.46%) |     28       0    5028      1 |  990.40      990.40
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     110791 109082(98.46%) |     28       0    5028      1 |  990.40      990.40
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    110791 109082(98.46%) |     28       0    5028      1 |  990.40      990.40
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     111406 109697(98.47%) |     29       0    5041      1 |  511.00      496.70
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    111406 109697(98.47%) |     29       0    5041      1 |  511.00      496.70
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     113435 111726(98.49%) |     31       0    5041      1 |  463.50      449.20
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    113435 111726(98.49%) |     31       0    5041      1 |  463.50      449.20
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     114921 112660(98.03%) |     33       0    5041      1 |  467.40      453.10
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    114921 112660(98.03%) |     33       0    5041      1 |  467.40      453.10
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     115039 112660(97.93%) |     33       0    5041      1 |  392.80      360.30
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    115039 112660(97.93%) |     33       0    5041      1 |  392.80      360.30
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     115340 112660(97.68%) |     34       0    5041      1 |  392.80      360.30
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    115340 112660(97.68%) |     34       0    5041      1 |  392.80      360.30
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     115344 112664(97.68%) |     34       0    5041      1 |  454.90      357.80
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    115344 112664(97.68%) |     34       0    5041      1 |  454.90      357.80
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     115999 113319(97.69%) |     35       0    5041      1 |  304.30      207.20
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    115999 113319(97.69%) |     35       0    5041      1 |  304.30      207.20
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     118126 115446(97.73%) |     37       0    5045      1 |  275.10      178.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    118126 115446(97.73%) |     37       0    5045      1 |  275.10      178.00
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     121089 118409(97.79%) |     36       0    5045      1 |  409.20      364.80
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    121089 118409(97.79%) |     36       0    5045      1 |  409.20      364.80
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     121830 119150(97.80%) |     36       0    5045      1 |  563.00      563.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    121830 119150(97.80%) |     36       0    5045      1 |  563.00      563.00
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     124073 121393(97.84%) |     36       0    5045      1 |  652.10      652.10
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    124073 121393(97.84%) |     36       0    5045      1 |  652.10      652.10
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     127047 124367(97.89%) |     35       0    5045      1 |  959.80      959.80
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    127047 124367(97.89%) |     35       0    5045      1 |  959.80      959.80
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     127797 125117(97.90%) |     35       0    5045      1 |  988.90      988.90
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    127797 125117(97.90%) |     35       0    5045      1 |  988.90      988.90
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     129987 127307(97.94%) |     34       0    5045      1 |  989.50      989.50
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    129987 127307(97.94%) |     34       0    5045      1 |  989.50      989.50
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     132921 130241(97.98%) |     34       0    5045      1 |  986.70      986.70
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    132921 130241(97.98%) |     34       0    5045      1 |  986.70      986.70
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     133663 130983(97.99%) |     34       0    5045      1 |  980.80      980.80
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    133663 130983(97.99%) |     34       0    5045      1 |  980.80      980.80
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     135886 133206(98.03%) |     33       0    5045      1 |  983.70      983.70
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    135886 133206(98.03%) |     33       0    5045      1 |  983.70      983.70
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     138887 136207(98.07%) |     33       0    5045      1 |  982.50      982.50
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    138887 136207(98.07%) |     33       0    5045      1 |  982.50      982.50
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     139637 136957(98.08%) |     32       0    5045      1 |  986.50      986.50
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    139637 136957(98.08%) |     32       0    5045      1 |  986.50      986.50
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     141882 139202(98.11%) |     32       0    5045      1 |  988.30      988.30
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    141882 139202(98.11%) |     32       0    5045      1 |  988.30      988.30
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     144823 142143(98.15%) |     31       0    5045      1 |  997.40      997.40
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    144823 142143(98.15%) |     31       0    5045      1 |  997.40      997.40
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     145563 142883(98.16%) |     31       0    5045      1 |  989.70      989.70
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    145563 142883(98.16%) |     31       0    5045      1 |  989.70      989.70
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     147770 145090(98.19%) |     31       0    5045      1 |  992.20      992.20
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    147770 145090(98.19%) |     31       0    5045      1 |  992.20      992.20
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     150711 148031(98.22%) |     30       0    5045      1 |  986.20      986.20
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    150711 148031(98.22%) |     30       0    5045      1 |  986.20      986.20
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     151451 148771(98.23%) |     30       0    5045      1 |  982.00      982.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    151451 148771(98.23%) |     30       0    5045      1 |  982.00      982.00
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     153694 151014(98.26%) |     30       0    5045      1 |  980.20      980.20
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    153694 151014(98.26%) |     30       0    5045      1 |  980.20      980.20
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     156696 154016(98.29%) |     29       0    5045      1 |  989.00      988.90
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    156696 154016(98.29%) |     29       0    5045      1 |  989.00      988.90
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     157446 154766(98.30%) |     29       0    5045      1 |  932.10      932.10
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    157446 154766(98.30%) |     29       0    5045      1 |  932.10      932.10
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     159650 156970(98.32%) |     29       0    5045      1 |  992.20      992.20
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    159650 156970(98.32%) |     29       0    5045      1 |  992.20      992.20
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     162468 159785(98.35%) |     28       0    5045      1 |  992.40      992.40
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    162468 159785(98.35%) |     28       0    5045      1 |  992.40      992.40
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     162498 159785(98.33%) |     28       0    5045      1 |  992.40      992.40
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    162498 159785(98.33%) |     28       0    5045      1 |  992.40      992.40
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     162566 159785(98.29%) |     29       0    5045      1 |  992.40      992.40
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    162566 159785(98.29%) |     29       0    5045      1 |  992.40      992.40
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     163355 160574(98.30%) |     32       0    5045      1 |  602.10      592.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    163355 160574(98.30%) |     32       0    5045      1 |  602.10      592.00
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     164105 161324(98.31%) |     31       0    5045      1 |  409.90      399.80
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    164105 161324(98.31%) |     31       0    5045      1 |  409.90      399.80
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     166355 163574(98.33%) |     31       0    5045      1 |  469.50      459.40
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    166355 163574(98.33%) |     31       0    5045      1 |  469.50      459.40
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     168295 165444(98.31%) |     31       0    5045      1 |  473.50      463.40
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    168295 165444(98.31%) |     31       0    5045      1 |  473.50      463.40
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     168295 165444(98.31%) |     31       0    5045      1 |  473.50      463.40
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    168295 165444(98.31%) |     31       0    5045      1 |  473.50      463.40
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     168295 165444(98.31%) |     31       0    5045      1 |  473.50      463.40
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    168295 165444(98.31%) |     31       0    5045      1 |  473.50      463.40
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     170136 167285(98.32%) |     34       0    5045      1 |  509.40      502.40
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    170136 167285(98.32%) |     34       0    5045      1 |  509.40      502.40
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     170855 168004(98.33%) |     33       0    5045      1 |  417.10      410.10
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    170855 168004(98.33%) |     33       0    5045      1 |  417.10      410.10
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     173078 170227(98.35%) |     33       0    5045      1 |  475.20      468.20
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    173078 170227(98.35%) |     33       0    5045      1 |  475.20      468.20
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     176073 173222(98.38%) |     33       0    5045      1 |  561.90      561.90
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    176073 173222(98.38%) |     33       0    5045      1 |  561.90      561.90
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     176824 173973(98.39%) |     32       0    5045      1 |  802.30      802.30
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    176824 173973(98.39%) |     32       0    5045      1 |  802.30      802.30
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     179081 176230(98.41%) |     32       0    5045      1 |  861.90      861.90
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    179081 176230(98.41%) |     32       0    5045      1 |  861.90      861.90
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     182021 179170(98.43%) |     32       0    5045      1 |  992.20      992.20
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    182021 179170(98.43%) |     32       0    5045      1 |  992.20      992.20
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     182771 179920(98.44%) |     31       0    5045      1 |  935.30      935.30
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    182771 179920(98.44%) |     31       0    5045      1 |  935.30      935.30
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     184958 182107(98.46%) |     31       0    5045      1 |  992.20      992.20
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    184958 182107(98.46%) |     31       0    5045      1 |  992.20      992.20
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     187904 185053(98.48%) |     31       0    5045      1 |  986.20      986.20
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    187904 185053(98.48%) |     31       0    5045      1 |  986.20      986.20
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     188655 185804(98.49%) |     31       0    5045      1 |  923.40      923.40
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    188655 185804(98.49%) |     31       0    5045      1 |  923.40      923.40
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     190891 188040(98.51%) |     30       0    5045      1 |  980.20      980.20
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    190891 188040(98.51%) |     30       0    5045      1 |  980.20      980.20
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     193892 191041(98.53%) |     30       0    5045      1 |  986.40      986.40
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    193892 191041(98.53%) |     30       0    5045      1 |  986.40      986.40
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     194642 191791(98.54%) |     30       0    5045      1 |  933.90      933.90
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    194642 191791(98.54%) |     30       0    5045      1 |  933.90      933.90
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     196847 193996(98.55%) |     29       0    5045      1 |  992.20      992.20
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    196847 193996(98.55%) |     29       0    5045      1 |  992.20      992.20
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     199789 196938(98.57%) |     29       0    5045      1 |  992.20      992.20
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    199789 196938(98.57%) |     29       0    5045      1 |  992.20      992.20
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     200539 197688(98.58%) |     29       0    5045      1 |  931.40      931.40
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    200539 197688(98.58%) |     29       0    5045      1 |  931.40      931.40
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     202730 199879(98.59%) |     29       0    5045      1 |  988.20      988.20
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    202730 199879(98.59%) |     29       0    5045      1 |  988.20      988.20
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     205698 202847(98.61%) |     28       0    5045      1 |  982.20      982.20
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    205698 202847(98.61%) |     28       0    5045      1 |  982.20      982.20
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     206450 203599(98.62%) |     28       0    5045      1 |  926.30      926.30
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    206450 203599(98.62%) |     28       0    5045      1 |  926.30      926.30
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     208701 205850(98.63%) |     28       0    5045      1 |  984.40      984.40
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    208701 205850(98.63%) |     28       0    5045      1 |  984.40      984.40
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     211679 208828(98.65%) |     27       0    5045      1 |  990.40      990.40
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    211679 208828(98.65%) |     27       0    5045      1 |  990.40      990.40
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     213119 210268(98.66%) |     27       0    5045      1 |  951.40      951.40
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    213119 210268(98.66%) |     27       0    5045      1 |  951.40      951.40
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     214619 211768(98.67%) |     27       0    5045      1 |  987.20      987.20
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    214619 211768(98.67%) |     27       0    5045      1 |  987.20      987.20
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     215566 212611(98.63%) |     27       0    5045      1 |  992.20      992.20
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    215566 212611(98.63%) |     27       0    5045      1 |  992.20      992.20
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     215568 212613(98.63%) |     27       0    5045      1 |  704.40      694.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    215568 212613(98.63%) |     27       0    5045      1 |  704.40      694.00
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     215574 212619(98.63%) |     27       0    5045      1 |  704.40      694.00
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    215574 212619(98.63%) |     27       0    5045      1 |  704.40      694.00
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     218173 215218(98.65%) |     29       0    5045      1 |  454.30      443.90
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    218173 215218(98.65%) |     29       0    5045      1 |  454.30      443.90
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     219637 216678(98.65%) |     29       0    5045      1 |  418.80      408.40
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    219637 216678(98.65%) |     29       0    5045      1 |  418.80      408.40
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     221049 218084(98.66%) |     29       0    5045      1 |  458.90      448.50
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    221049 218084(98.66%) |     29       0    5045      1 |  458.90      448.50
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     221106 218084(98.63%) |     29       0    5045      1 |  458.90      448.50
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    221106 218084(98.63%) |     29       0    5045      1 |  458.90      448.50
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     221815 218793(98.64%) |     31       0    5045      1 |  554.00      547.30
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    221815 218793(98.64%) |     31       0    5045      1 |  554.00      547.30
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     222035 219013(98.64%) |     31       0    5045      1 |  554.00      547.30
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    222035 219013(98.64%) |     31       0    5045      1 |  554.00      547.30
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     224975 221953(98.66%) |     31       0    5045      1 |  483.90      477.20
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    224975 221953(98.66%) |     31       0    5045      1 |  483.90      477.20
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     227201 224179(98.67%) |     31       0    5045      1 |  457.00      450.30
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    227201 224179(98.67%) |     31       0    5045      1 |  457.00      450.30
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     227951 224929(98.67%) |     31       0    5045      1 |  474.80      468.10
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    227951 224929(98.67%) |     31       0    5045      1 |  474.80      468.10
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     230951 227929(98.69%) |     30       0    5045      1 |  765.40      765.40
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    230951 227929(98.69%) |     30       0    5045      1 |  765.40      765.40
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     233159 230137(98.70%) |     30       0    5045      1 |  973.30      973.30
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    233159 230137(98.70%) |     30       0    5045      1 |  973.30      973.30
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     233910 230888(98.71%) |     30       0    5045      1 |  991.20      991.20
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    233910 230888(98.71%) |     30       0    5045      1 |  991.20      991.20
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     236854 233832(98.72%) |     30       0    5045      1 |  991.40      991.40
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    236854 233832(98.72%) |     30       0    5045      1 |  991.40      991.40
+
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     239052 236030(98.74%) |     29       0    5045      1 |  971.60      971.60
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    239052 236030(98.74%) |     29       0    5045      1 |  971.60      971.60
+
+[2026-12-02 21:47:50,861] 4ac5a8921c06/INFO/locust.main: --run-time limit reached, shutting down
+[2026-12-02 21:47:50,867] 4ac5a8921c06/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-12-02 21:47:50,871] 4ac5a8921c06/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-12-02 21:47:50,872] 4ac5a8921c06/INFO/locust.runners: Got quit message from master, shutting down...
+[2026-12-02 21:47:50,874] 4ac5a8921c06/INFO/locust.runners: Got quit message from master, shutting down...
+Traceback (most recent call last):
+  File "/usr/local/bin/locust", line 8, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/locust/main.py", line 697, in main
+    save_html_report()
+  File "/usr/local/lib/python3.11/site-packages/locust/main.py", line 681, in save_html_report
+    html_report = get_html_report(environment, show_download_link=False)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/locust/html.py", line 55, in get_html_report
+    update_stats_history(environment.runner)
+  File "/usr/local/lib/python3.11/site-packages/locust/stats.py", line 908, in update_stats_history
+    current_response_time_percentiles = {
+                                        ^
+  File "/usr/local/lib/python3.11/site-packages/locust/stats.py", line 911, in <dictcomp>
+    stats.total.get_current_response_time_percentile(percentile) or 0,
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/locust/stats.py", line 597, in get_current_response_time_percentile
+    raise ValueError(
+ValueError: StatsEntry.use_response_times_cache must be set to True if we should be able to calculate the _current_ response time percentile
+Traceback (most recent call last):
+  File "/usr/local/bin/locust", line 8, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/locust/main.py", line 697, in main
+    save_html_report()
+  File "/usr/local/lib/python3.11/site-packages/locust/main.py", line 681, in save_html_report
+    html_report = get_html_report(environment, show_download_link=False)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/locust/html.py", line 55, in get_html_report
+    update_stats_history(environment.runner)
+  File "/usr/local/lib/python3.11/site-packages/locust/stats.py", line 908, in update_stats_history
+    current_response_time_percentiles = {
+                                        ^
+  File "/usr/local/lib/python3.11/site-packages/locust/stats.py", line 911, in <dictcomp>
+    stats.total.get_current_response_time_percentile(percentile) or 0,
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/locust/stats.py", line 597, in get_current_response_time_percentile
+    raise ValueError(
+ValueError: StatsEntry.use_response_times_cache must be set to True if we should be able to calculate the _current_ response time percentile
+Traceback (most recent call last):
+  File "/usr/local/bin/locust", line 8, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/locust/main.py", line 697, in main
+    save_html_report()
+  File "/usr/local/lib/python3.11/site-packages/locust/main.py", line 681, in save_html_report
+    html_report = get_html_report(environment, show_download_link=False)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/locust/html.py", line 55, in get_html_report
+    update_stats_history(environment.runner)
+  File "/usr/local/lib/python3.11/site-packages/locust/stats.py", line 908, in update_stats_history
+    current_response_time_percentiles = {
+                                        ^
+  File "/usr/local/lib/python3.11/site-packages/locust/stats.py", line 911, in <dictcomp>
+    stats.total.get_current_response_time_percentile(percentile) or 0,
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/locust/stats.py", line 597, in get_current_response_time_percentile
+    raise ValueError(
+ValueError: StatsEntry.use_response_times_cache must be set to True if we should be able to calculate the _current_ response time percentile
+Traceback (most recent call last):
+  File "/usr/local/bin/locust", line 8, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/locust/main.py", line 697, in main
+    save_html_report()
+  File "/usr/local/lib/python3.11/site-packages/locust/main.py", line 681, in save_html_report
+    html_report = get_html_report(environment, show_download_link=False)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/locust/html.py", line 55, in get_html_report
+    update_stats_history(environment.runner)
+  File "/usr/local/lib/python3.11/site-packages/locust/stats.py", line 908, in update_stats_history
+    current_response_time_percentiles = {
+                                        ^
+  File "/usr/local/lib/python3.11/site-packages/locust/stats.py", line 911, in <dictcomp>
+    stats.total.get_current_response_time_percentile(percentile) or 0,
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/site-packages/locust/stats.py", line 597, in get_current_response_time_percentile
+    raise ValueError(
+ValueError: StatsEntry.use_response_times_cache must be set to True if we should be able to calculate the _current_ response time percentile
+[2026-12-02 21:47:51,604] 4ac5a8921c06/INFO/locust.main: writing html report to file: /app/results/locust_peak.html
+{
+  "scenario": "peak",
+  "target_tps": 1000.0,
+  "users": 100,
+  "api_replicas": 2,
+  "warmup_seconds": 60,
+  "steady_seconds_planned": 300,
+  "requests": 240482,
+  "failures": 237460,
+  "achieved_tps": 798.0,
+  "p50_ms": 1,
+  "p95_ms": 16,
+  "p99_ms": 390.0,
+  "error_pct": 98.743,
+  "fallback_pct": 58.14
+}
+[2026-12-02 21:47:52,108] 4ac5a8921c06/INFO/locust.main: Shutting down (exit code 1)
+Type     Name                                                                          # reqs      # fails |    Avg     Min     Max    Med |   req/s  failures/s
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+POST     /v1/score                                                                     240482 237460(98.74%) |     29       0    5045      1 |  798.00      787.97
+--------|----------------------------------------------------------------------------|-------|-------------|-------|-------|-------|-------|--------|-----------
+         Aggregated                                                                    240482 237460(98.74%) |     29       0    5045      1 |  798.00      787.97
+
+Response time percentiles (approximated)
+Type     Name                                                                                  50%    66%    75%    80%    90%    95%    98%    99%  99.9% 99.99%   100% # reqs
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+POST     /v1/score                                                                               1      2      2      3      7     16     64    390   5000   5000   5000 240482
+--------|--------------------------------------------------------------------------------|--------|------|------|------|------|------|------|------|------|------|------|------
+         Aggregated                                                                              1      2      2      3      7     16     64    390   5000   5000   5000 240482
+
+Error report
+# occurrences      Error                                                                                               
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+236406             POST /v1/score: 'HTTP 502'                                                                          
+1054               POST /v1/score: 'HTTP 504'                                                                          
+------------------|---------------------------------------------------------------------------------------------------------------------------------------------
+
+(locust terminó con código 1)
+=== FIN

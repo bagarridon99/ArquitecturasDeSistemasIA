@@ -1,0 +1,16 @@
+{
+  "scenario": "high",
+  "target_tps": 100.0,
+  "users": 10,
+  "api_replicas": 2,
+  "warmup_seconds": 60,
+  "steady_seconds_planned": 300,
+  "requests": 29711,
+  "failures": 0,
+  "achieved_tps": 99.39,
+  "p50_ms": 19,
+  "p95_ms": 69,
+  "p99_ms": 120.0,
+  "error_pct": 0.0,
+  "fallback_pct": 0.084
+}

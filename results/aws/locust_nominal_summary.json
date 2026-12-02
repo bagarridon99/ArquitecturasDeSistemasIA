@@ -1,0 +1,16 @@
+{
+  "scenario": "nominal",
+  "target_tps": 2.3,
+  "users": 1,
+  "api_replicas": 2,
+  "warmup_seconds": 60,
+  "steady_seconds_planned": 300,
+  "requests": 688,
+  "failures": 0,
+  "achieved_tps": 2.3,
+  "p50_ms": 12,
+  "p95_ms": 24,
+  "p99_ms": 33,
+  "error_pct": 0.0,
+  "fallback_pct": 0.0
+}

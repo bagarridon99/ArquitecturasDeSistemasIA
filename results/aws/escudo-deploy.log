@@ -1,0 +1,828 @@
+HEAD is now at fed5409 eft: despliegue en AWS (Terraform, EC2 con Compose, CI/CD por OIDC, proxy de Grafana)
+deploy: fed5409 -> fed5409
+#0 building with "default" instance using docker driver
+
+#1 [drift-monitor internal] load build definition from Dockerfile.python
+#1 transferring dockerfile: 931B done
+#1 DONE 0.0s
+
+#2 [anomaly-worker internal] load build definition from Dockerfile.python
+#2 transferring dockerfile: 931B done
+#2 DONE 0.0s
+
+#3 [scoring-api internal] load build definition from Dockerfile.python
+#3 transferring dockerfile: 931B done
+#3 DONE 0.0s
+
+#4 [model-service internal] load build definition from Dockerfile.python
+#4 transferring dockerfile: 931B done
+#4 DONE 0.0s
+
+#5 [feature-updater internal] load build definition from Dockerfile.python
+#5 transferring dockerfile: 931B done
+#5 DONE 0.0s
+
+#6 [audit-worker internal] load build definition from Dockerfile.python
+#6 transferring dockerfile: 931B done
+#6 DONE 0.1s
+
+#7 [notifier internal] load build definition from Dockerfile.python
+#7 transferring dockerfile: 931B done
+#7 DONE 0.1s
+
+#8 [case-service internal] load build definition from Dockerfile.python
+#8 transferring dockerfile: 931B done
+#8 DONE 0.1s
+
+#9 [anomaly-worker internal] load metadata for docker.io/library/python:3.11-slim
+#9 DONE 0.2s
+
+#10 [drift-monitor internal] load .dockerignore
+#10 transferring context: 2B done
+#10 DONE 0.0s
+
+#11 [anomaly-worker stage-0 1/7] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#11 DONE 0.0s
+
+#12 [notifier internal] load .dockerignore
+#12 transferring context: 2B done
+#12 DONE 0.0s
+
+#13 [audit-worker internal] load .dockerignore
+#13 transferring context: 2B done
+#13 DONE 0.0s
+
+#14 [feature-updater internal] load .dockerignore
+#14 transferring context: 2B done
+#14 DONE 0.0s
+
+#15 [case-service internal] load .dockerignore
+#15 transferring context: 2B done
+#15 DONE 0.1s
+
+#16 [anomaly-worker internal] load .dockerignore
+#16 transferring context: 2B done
+#16 DONE 0.1s
+
+#17 [drift-monitor internal] load build context
+#17 transferring context: 5.75kB done
+#17 DONE 0.0s
+
+#18 [audit-worker internal] load build context
+#18 transferring context: 5.75kB done
+#18 DONE 0.1s
+
+#11 [scoring-api stage-0 1/7] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#11 DONE 0.0s
+
+#19 [model-service internal] load .dockerignore
+#19 transferring context: 2B 0.0s done
+#19 DONE 0.1s
+
+#20 [scoring-api internal] load .dockerignore
+#20 transferring context: 2B done
+#20 DONE 0.1s
+
+#21 [notifier internal] load build context
+#21 transferring context: 5.75kB done
+#21 DONE 0.0s
+
+#22 [drift-monitor stage-0 5/7] RUN --mount=type=cache,target=/root/.cache/pip     pip install -r /tmp/requirements-common.txt -r /tmp/requirements-service.txt
+#22 CACHED
+
+#23 [drift-monitor stage-0 6/7] RUN useradd --create-home --uid 1000 app
+#23 CACHED
+
+#24 [drift-monitor stage-0 4/7] COPY services/drift_monitor/requirements.txt /tmp/requirements-service.txt
+#24 CACHED
+
+#25 [drift-monitor stage-0 3/7] COPY services/common/requirements.txt /tmp/requirements-common.txt
+#25 CACHED
+
+#26 [drift-monitor stage-0 7/7] COPY --chown=app:app services /app/services
+#26 CACHED
+
+#27 [feature-updater internal] load build context
+#27 transferring context: 5.75kB done
+#27 DONE 0.1s
+
+#28 [anomaly-worker internal] load build context
+#28 transferring context: 5.75kB 0.0s done
+#28 DONE 0.1s
+
+#29 [notifier stage-0 6/7] RUN useradd --create-home --uid 1000 app
+#29 CACHED
+
+#30 [notifier stage-0 5/7] RUN --mount=type=cache,target=/root/.cache/pip     pip install -r /tmp/requirements-common.txt -r /tmp/requirements-service.txt
+#30 CACHED
+
+#31 [notifier stage-0 3/7] COPY services/common/requirements.txt /tmp/requirements-common.txt
+#31 CACHED
+
+#32 [notifier stage-0 4/7] COPY services/workers/requirements.txt /tmp/requirements-service.txt
+#32 CACHED
+
+#33 [notifier stage-0 7/7] COPY --chown=app:app services /app/services
+#33 CACHED
+
+#34 [scoring-api internal] load build context
+#34 transferring context: 5.75kB done
+#34 DONE 0.0s
+
+#35 [model-service internal] load build context
+#35 transferring context: 5.75kB done
+#35 DONE 0.0s
+
+#36 [case-service internal] load build context
+#36 transferring context: 5.75kB done
+#36 DONE 0.1s
+
+#37 [scoring-api stage-0 3/7] COPY services/common/requirements.txt /tmp/requirements-common.txt
+#37 CACHED
+
+#38 [scoring-api stage-0 5/7] RUN --mount=type=cache,target=/root/.cache/pip     pip install -r /tmp/requirements-common.txt -r /tmp/requirements-service.txt
+#38 CACHED
+
+#39 [scoring-api stage-0 2/7] WORKDIR /app
+#39 CACHED
+
+#40 [scoring-api stage-0 6/7] RUN useradd --create-home --uid 1000 app
+#40 CACHED
+
+#41 [scoring-api stage-0 4/7] COPY services/scoring_api/requirements.txt /tmp/requirements-service.txt
+#41 CACHED
+
+#42 [scoring-api stage-0 7/7] COPY --chown=app:app services /app/services
+#42 CACHED
+
+#43 [feature-updater] exporting to image
+#43 exporting layers done
+#43 writing image sha256:63dcc6f23ec737f31ba272fb6e7e097457e758d6507734276a12d9e07782d192
+#43 writing image sha256:63dcc6f23ec737f31ba272fb6e7e097457e758d6507734276a12d9e07782d192 0.0s done
+#43 naming to docker.io/library/escudo-digital-workers done
+#43 DONE 0.1s
+
+#44 [model-service stage-0 4/7] COPY services/model_service/requirements.txt /tmp/requirements-service.txt
+#44 CACHED
+
+#39 [model-service stage-0 2/7] WORKDIR /app
+#39 CACHED
+
+#45 [model-service stage-0 6/7] RUN useradd --create-home --uid 1000 app
+#45 CACHED
+
+#46 [model-service stage-0 5/7] RUN --mount=type=cache,target=/root/.cache/pip     pip install -r /tmp/requirements-common.txt -r /tmp/requirements-service.txt
+#46 CACHED
+
+#47 [model-service stage-0 3/7] COPY services/common/requirements.txt /tmp/requirements-common.txt
+#47 CACHED
+
+#48 [model-service stage-0 7/7] COPY --chown=app:app services /app/services
+#48 CACHED
+
+#49 [drift-monitor] exporting to image
+#49 exporting layers done
+#49 writing image sha256:91b031aa6919c4f3afe474fd210a4e670efb1bc9979a624b7850b11277918dd9 done
+#49 naming to docker.io/library/escudo-digital-drift-monitor done
+#49 DONE 0.0s
+
+#50 [scoring-api] exporting to image
+#50 exporting layers done
+#50 writing image sha256:7a9e9176571ae7d7007e09c0254560155311cbf6e27b710720aa37520b963064 done
+#50 naming to docker.io/library/escudo-digital-scoring-api done
+#50 DONE 0.0s
+
+#51 [anomaly-worker] exporting to image
+#51 exporting layers done
+#51 writing image sha256:3ebf819f0d0ea338a4a54ecb5c261e35f3aeeea1611d1c8d9bf2cdcfae71a177 0.0s done
+#51 naming to docker.io/library/escudo-digital-workers done
+#51 DONE 0.0s
+
+#52 [case-service] exporting to image
+#52 exporting layers done
+#52 writing image sha256:4fdb71510dcd9bb8df488ae944cf0bfac8be361b550a85bce3582deed2e5fe51 done
+#52 naming to docker.io/library/escudo-digital-workers done
+#52 DONE 0.0s
+
+#53 [model-service] exporting to image
+#53 exporting layers done
+#53 writing image sha256:62afce474a24c03fc62e9082fa8162172da11246c2853a6951648a11632bc42f done
+#53 naming to docker.io/library/escudo-digital-model-service done
+#53 DONE 0.0s
+
+#54 [notifier] exporting to image
+#54 exporting layers done
+#54 writing image sha256:284fee94275472d2c9fb255d0c5383d653a696d9017eb35bafe8f249b4af1a74 done
+#54 naming to docker.io/library/escudo-digital-workers 0.0s done
+#54 DONE 0.1s
+
+#55 [audit-worker] exporting to image
+#55 exporting layers done
+#55 writing image sha256:56ff6e55b638001c38bad15be6a17f294443175bbc3e8b6537024e4fb33db34f 0.0s done
+#55 naming to docker.io/library/escudo-digital-workers done
+#55 DONE 0.1s
+
+#56 [drift-monitor] resolving provenance for metadata file
+#56 DONE 0.0s
+
+#57 [scoring-api] resolving provenance for metadata file
+#57 DONE 0.0s
+
+#58 [anomaly-worker] resolving provenance for metadata file
+#58 DONE 0.0s
+
+#59 [model-service] resolving provenance for metadata file
+#59 DONE 0.0s
+
+#60 [case-service] resolving provenance for metadata file
+#60 DONE 0.0s
+
+#61 [audit-worker] resolving provenance for metadata file
+#61 DONE 0.0s
+
+#62 [notifier] resolving provenance for metadata file
+#62 DONE 0.0s
+
+#63 [feature-updater] resolving provenance for metadata file
+#63 DONE 0.0s
+ Container escudo-digital-prometheus-1  Running
+ Container escudo-digital-mlflow-1  Running
+ Container escudo-digital-redis-1  Running
+ Container escudo-digital-postgres-1  Running
+ Container escudo-digital-model-service-1  Running
+ Container escudo-digital-rabbitmq-1  Running
+ Container escudo-digital-rabbitmq-init-1  Created
+ Container escudo-digital-drift-monitor-1  Running
+ Container escudo-digital-audit-worker-1  Running
+ Container escudo-digital-grafana-1  Running
+ Container escudo-digital-anomaly-worker-1  Running
+ Container escudo-digital-feature-updater-1  Running
+ Container escudo-digital-notifier-1  Running
+ Container escudo-digital-scoring-api-1  Running
+ Container escudo-digital-case-service-1  Running
+ Container escudo-digital-scoring-api-2  Running
+ Container escudo-digital-nginx-1  Running
+ Container escudo-digital-rabbitmq-1  Waiting
+ Container escudo-digital-redis-1  Waiting
+ Container escudo-digital-mlflow-1  Waiting
+ Container escudo-digital-mlflow-1  Waiting
+ Container escudo-digital-redis-1  Waiting
+ Container escudo-digital-prometheus-1  Waiting
+ Container escudo-digital-postgres-1  Waiting
+ Container escudo-digital-postgres-1  Waiting
+ Container escudo-digital-prometheus-1  Waiting
+ Container escudo-digital-redis-1  Healthy
+ Container escudo-digital-prometheus-1  Healthy
+ Container escudo-digital-redis-1  Healthy
+ Container escudo-digital-rabbitmq-1  Healthy
+ Container escudo-digital-rabbitmq-init-1  Starting
+ Container escudo-digital-prometheus-1  Healthy
+ Container escudo-digital-postgres-1  Healthy
+ Container escudo-digital-mlflow-1  Healthy
+ Container escudo-digital-mlflow-1  Healthy
+ Container escudo-digital-postgres-1  Healthy
+ Container escudo-digital-rabbitmq-init-1  Started
+ Container escudo-digital-rabbitmq-init-1  Waiting
+ Container escudo-digital-redis-1  Waiting
+ Container escudo-digital-rabbitmq-init-1  Waiting
+ Container escudo-digital-postgres-1  Waiting
+ Container escudo-digital-postgres-1  Waiting
+ Container escudo-digital-rabbitmq-init-1  Waiting
+ Container escudo-digital-postgres-1  Waiting
+ Container escudo-digital-rabbitmq-init-1  Waiting
+ Container escudo-digital-mlflow-1  Waiting
+ Container escudo-digital-rabbitmq-init-1  Waiting
+ Container escudo-digital-redis-1  Waiting
+ Container escudo-digital-rabbitmq-init-1  Waiting
+ Container escudo-digital-redis-1  Waiting
+ Container escudo-digital-rabbitmq-init-1  Exited
+ Container escudo-digital-postgres-1  Healthy
+ Container escudo-digital-rabbitmq-init-1  Exited
+ Container escudo-digital-postgres-1  Healthy
+ Container escudo-digital-redis-1  Healthy
+ Container escudo-digital-rabbitmq-init-1  Exited
+ Container escudo-digital-rabbitmq-init-1  Exited
+ Container escudo-digital-rabbitmq-init-1  Exited
+ Container escudo-digital-mlflow-1  Healthy
+ Container escudo-digital-rabbitmq-init-1  Exited
+ Container escudo-digital-redis-1  Healthy
+ Container escudo-digital-postgres-1  Healthy
+ Container escudo-digital-scoring-api-2  Waiting
+ Container escudo-digital-scoring-api-1  Waiting
+ Container escudo-digital-redis-1  Healthy
+ Container escudo-digital-scoring-api-2  Healthy
+ Container escudo-digital-scoring-api-1  Healthy
+entrenando el primer modelo...
+ Container escudo-digital-mlflow-1  Running
+#0 building with "default" instance using docker driver
+
+#1 [trainer internal] load build definition from Dockerfile.python
+#1 transferring dockerfile: 931B done
+#1 DONE 0.0s
+
+#2 [trainer internal] load metadata for docker.io/library/python:3.11-slim
+#2 DONE 0.1s
+
+#3 [trainer internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [trainer stage-0 1/7] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#4 DONE 0.0s
+
+#5 [trainer internal] load build context
+#5 transferring context: 5.75kB done
+#5 DONE 0.0s
+
+#6 [trainer stage-0 2/7] WORKDIR /app
+#6 CACHED
+
+#7 [trainer stage-0 3/7] COPY services/common/requirements.txt /tmp/requirements-common.txt
+#7 CACHED
+
+#8 [trainer stage-0 4/7] COPY services/trainer/requirements.txt /tmp/requirements-service.txt
+#8 CACHED
+
+#9 [trainer stage-0 5/7] RUN --mount=type=cache,target=/root/.cache/pip     pip install -r /tmp/requirements-common.txt -r /tmp/requirements-service.txt
+#9 CACHED
+
+#10 [trainer stage-0 6/7] RUN useradd --create-home --uid 1000 app
+#10 CACHED
+
+#11 [trainer stage-0 7/7] COPY --chown=app:app services /app/services
+#11 CACHED
+
+#12 [trainer] exporting to image
+#12 exporting layers done
+#12 writing image sha256:d66d7087091880a75fcf264f54003abbaf6ae53c14a246112e583bad8d4680c8 done
+#12 naming to docker.io/library/escudo-digital-trainer done
+#12 DONE 0.0s
+
+#13 [trainer] resolving provenance for metadata file
+#13 DONE 0.0s
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/app/services/trainer/train.py", line 120, in <module>
+    main()
+  File "/app/services/trainer/train.py", line 66, in main
+    CHAMPION_DIR.mkdir(parents=True, exist_ok=True)
+  File "/usr/local/lib/python3.11/pathlib.py", line 1116, in mkdir
+    os.mkdir(self, mode)
+PermissionError: [Errno 13] Permission denied: '/app/models/champion'
+HEAD is now at df6dad1 eft: permisos de models/ para el usuario app, log del deploy y confianza OIDC con id inmutable de GitHub
+deploy: df6dad1 -> df6dad1
+#0 building with "default" instance using docker driver
+
+#1 [case-service internal] load build definition from Dockerfile.python
+#1 transferring dockerfile: 931B done
+#1 DONE 0.0s
+
+#2 [feature-updater internal] load build definition from Dockerfile.python
+#2 transferring dockerfile: 931B 0.0s done
+#2 DONE 0.0s
+
+#3 [drift-monitor internal] load build definition from Dockerfile.python
+#3 transferring dockerfile: 931B done
+#3 DONE 0.0s
+
+#4 [notifier internal] load build definition from Dockerfile.python
+#4 transferring dockerfile: 931B done
+#4 DONE 0.0s
+
+#5 [audit-worker internal] load build definition from Dockerfile.python
+#5 transferring dockerfile: 931B done
+#5 DONE 0.0s
+
+#6 [anomaly-worker internal] load build definition from Dockerfile.python
+#6 transferring dockerfile: 931B done
+#6 DONE 0.1s
+
+#7 [scoring-api internal] load build definition from Dockerfile.python
+#7 transferring dockerfile: 931B 0.0s done
+#7 DONE 0.1s
+
+#8 [model-service internal] load build definition from Dockerfile.python
+#8 transferring dockerfile: 931B done
+#8 DONE 0.1s
+
+#9 [model-service internal] load metadata for docker.io/library/python:3.11-slim
+#9 DONE 0.2s
+
+#10 [anomaly-worker internal] load .dockerignore
+#10 transferring context: 2B done
+#10 DONE 0.0s
+
+#11 [notifier internal] load .dockerignore
+#11 transferring context: 2B done
+#11 DONE 0.0s
+
+#12 [anomaly-worker internal] load build context
+#12 DONE 0.0s
+
+#13 [scoring-api stage-0 1/7] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#13 DONE 0.0s
+
+#14 [scoring-api internal] load .dockerignore
+#14 transferring context: 2B done
+#14 DONE 0.0s
+
+#15 [feature-updater internal] load .dockerignore
+#15 transferring context: 2B done
+#15 DONE 0.1s
+
+#16 [audit-worker internal] load .dockerignore
+#16 transferring context: 2B done
+#16 DONE 0.0s
+
+#17 [model-service internal] load .dockerignore
+#17 transferring context: 2B done
+#17 DONE 0.1s
+
+#18 [scoring-api internal] load build context
+#18 transferring context: 5.75kB 0.0s done
+#18 DONE 0.1s
+
+#13 [case-service stage-0 1/7] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#13 DONE 0.0s
+
+#19 [drift-monitor internal] load .dockerignore
+#19 transferring context: 2B done
+#19 DONE 0.1s
+
+#20 [case-service internal] load .dockerignore
+#20 transferring context: 2B 0.0s done
+#20 DONE 0.1s
+
+#12 [anomaly-worker internal] load build context
+#12 transferring context: 5.75kB 0.0s done
+#12 DONE 0.1s
+
+#21 [notifier internal] load build context
+#21 transferring context: 5.75kB 0.0s done
+#21 DONE 0.1s
+
+#22 [feature-updater internal] load build context
+#22 transferring context: 5.75kB 0.0s done
+#22 DONE 0.1s
+
+#23 [drift-monitor internal] load build context
+#23 transferring context: 5.75kB done
+#23 DONE 0.1s
+
+#24 [audit-worker internal] load build context
+#24 transferring context: 5.75kB done
+#24 DONE 0.1s
+
+#25 [anomaly-worker stage-0 6/7] RUN useradd --create-home --uid 1000 app
+#25 CACHED
+
+#26 [anomaly-worker stage-0 3/7] COPY services/common/requirements.txt /tmp/requirements-common.txt
+#26 CACHED
+
+#27 [anomaly-worker stage-0 5/7] RUN --mount=type=cache,target=/root/.cache/pip     pip install -r /tmp/requirements-common.txt -r /tmp/requirements-service.txt
+#27 CACHED
+
+#28 [anomaly-worker stage-0 4/7] COPY services/workers/requirements.txt /tmp/requirements-service.txt
+#28 CACHED
+
+#29 [anomaly-worker stage-0 7/7] COPY --chown=app:app services /app/services
+#29 CACHED
+
+#30 [drift-monitor stage-0 3/7] COPY services/common/requirements.txt /tmp/requirements-common.txt
+#30 CACHED
+
+#31 [drift-monitor stage-0 5/7] RUN --mount=type=cache,target=/root/.cache/pip     pip install -r /tmp/requirements-common.txt -r /tmp/requirements-service.txt
+#31 CACHED
+
+#32 [drift-monitor stage-0 4/7] COPY services/drift_monitor/requirements.txt /tmp/requirements-service.txt
+#32 CACHED
+
+#33 [drift-monitor stage-0 6/7] RUN useradd --create-home --uid 1000 app
+#33 CACHED
+
+#34 [drift-monitor stage-0 7/7] COPY --chown=app:app services /app/services
+#34 CACHED
+
+#35 [model-service internal] load build context
+#35 transferring context: 5.75kB done
+#35 DONE 0.1s
+
+#36 [anomaly-worker] exporting to image
+#36 exporting layers done
+#36 writing image sha256:3ebf819f0d0ea338a4a54ecb5c261e35f3aeeea1611d1c8d9bf2cdcfae71a177 done
+#36 naming to docker.io/library/escudo-digital-workers 0.0s done
+#36 DONE 0.0s
+
+#37 [model-service stage-0 6/7] RUN useradd --create-home --uid 1000 app
+#37 CACHED
+
+#38 [model-service stage-0 3/7] COPY services/common/requirements.txt /tmp/requirements-common.txt
+#38 CACHED
+
+#39 [model-service stage-0 4/7] COPY services/model_service/requirements.txt /tmp/requirements-service.txt
+#39 CACHED
+
+#40 [model-service stage-0 5/7] RUN --mount=type=cache,target=/root/.cache/pip     pip install -r /tmp/requirements-common.txt -r /tmp/requirements-service.txt
+#40 CACHED
+
+#41 [model-service stage-0 7/7] COPY --chown=app:app services /app/services
+#41 CACHED
+
+#42 [scoring-api stage-0 2/7] WORKDIR /app
+#42 CACHED
+
+#43 [scoring-api stage-0 3/7] COPY services/common/requirements.txt /tmp/requirements-common.txt
+#43 CACHED
+
+#44 [scoring-api stage-0 6/7] RUN useradd --create-home --uid 1000 app
+#44 CACHED
+
+#45 [scoring-api stage-0 4/7] COPY services/scoring_api/requirements.txt /tmp/requirements-service.txt
+#45 CACHED
+
+#46 [scoring-api stage-0 5/7] RUN --mount=type=cache,target=/root/.cache/pip     pip install -r /tmp/requirements-common.txt -r /tmp/requirements-service.txt
+#46 CACHED
+
+#47 [scoring-api stage-0 7/7] COPY --chown=app:app services /app/services
+#47 CACHED
+
+#48 [feature-updater] exporting to image
+#48 exporting layers done
+#48 writing image sha256:63dcc6f23ec737f31ba272fb6e7e097457e758d6507734276a12d9e07782d192 done
+#48 naming to docker.io/library/escudo-digital-workers 0.0s done
+#48 DONE 0.0s
+
+#49 [case-service internal] load build context
+#49 transferring context: 5.75kB 0.0s done
+#49 DONE 0.1s
+
+#50 [notifier] exporting to image
+#50 exporting layers done
+#50 writing image sha256:284fee94275472d2c9fb255d0c5383d653a696d9017eb35bafe8f249b4af1a74 done
+#50 naming to docker.io/library/escudo-digital-workers done
+#50 DONE 0.0s
+
+#51 [drift-monitor] exporting to image
+#51 exporting layers done
+#51 writing image sha256:91b031aa6919c4f3afe474fd210a4e670efb1bc9979a624b7850b11277918dd9 0.0s done
+#51 naming to docker.io/library/escudo-digital-drift-monitor done
+#51 DONE 0.0s
+
+#52 [case-service] exporting to image
+#52 exporting layers done
+#52 writing image sha256:4fdb71510dcd9bb8df488ae944cf0bfac8be361b550a85bce3582deed2e5fe51 0.0s done
+#52 naming to docker.io/library/escudo-digital-workers done
+#52 DONE 0.0s
+
+#53 [scoring-api] exporting to image
+#53 exporting layers done
+#53 writing image sha256:7a9e9176571ae7d7007e09c0254560155311cbf6e27b710720aa37520b963064 0.0s done
+#53 naming to docker.io/library/escudo-digital-scoring-api done
+#53 DONE 0.0s
+
+#54 [model-service] exporting to image
+#54 exporting layers done
+#54 writing image sha256:62afce474a24c03fc62e9082fa8162172da11246c2853a6951648a11632bc42f 0.0s done
+#54 naming to docker.io/library/escudo-digital-model-service done
+#54 DONE 0.0s
+
+#55 [audit-worker] exporting to image
+#55 exporting layers done
+#55 writing image sha256:56ff6e55b638001c38bad15be6a17f294443175bbc3e8b6537024e4fb33db34f done
+#55 naming to docker.io/library/escudo-digital-workers 0.0s done
+#55 DONE 0.0s
+
+#56 [anomaly-worker] resolving provenance for metadata file
+#56 DONE 0.0s
+
+#57 [notifier] resolving provenance for metadata file
+#57 DONE 0.0s
+
+#58 [drift-monitor] resolving provenance for metadata file
+#58 DONE 0.0s
+
+#59 [case-service] resolving provenance for metadata file
+#59 DONE 0.0s
+
+#60 [feature-updater] resolving provenance for metadata file
+#60 DONE 0.0s
+
+#61 [model-service] resolving provenance for metadata file
+#61 DONE 0.0s
+
+#62 [scoring-api] resolving provenance for metadata file
+#62 DONE 0.0s
+
+#63 [audit-worker] resolving provenance for metadata file
+#63 DONE 0.0s
+ Container escudo-digital-prometheus-1  Running
+ Container escudo-digital-postgres-1  Running
+ Container escudo-digital-redis-1  Running
+ Container escudo-digital-mlflow-1  Running
+ Container escudo-digital-rabbitmq-1  Running
+ Container escudo-digital-grafana-1  Running
+ Container escudo-digital-rabbitmq-init-1  Created
+ Container escudo-digital-drift-monitor-1  Running
+ Container escudo-digital-case-service-1  Running
+ Container escudo-digital-model-service-1  Running
+ Container escudo-digital-anomaly-worker-1  Running
+ Container escudo-digital-feature-updater-1  Running
+ Container escudo-digital-audit-worker-1  Running
+ Container escudo-digital-notifier-1  Running
+ Container escudo-digital-scoring-api-1  Running
+ Container escudo-digital-scoring-api-2  Running
+ Container escudo-digital-nginx-1  Running
+ Container escudo-digital-postgres-1  Waiting
+ Container escudo-digital-prometheus-1  Waiting
+ Container escudo-digital-prometheus-1  Waiting
+ Container escudo-digital-postgres-1  Waiting
+ Container escudo-digital-redis-1  Waiting
+ Container escudo-digital-mlflow-1  Waiting
+ Container escudo-digital-redis-1  Waiting
+ Container escudo-digital-mlflow-1  Waiting
+ Container escudo-digital-rabbitmq-1  Waiting
+ Container escudo-digital-prometheus-1  Healthy
+ Container escudo-digital-redis-1  Healthy
+ Container escudo-digital-mlflow-1  Healthy
+ Container escudo-digital-postgres-1  Healthy
+ Container escudo-digital-prometheus-1  Healthy
+ Container escudo-digital-redis-1  Healthy
+ Container escudo-digital-rabbitmq-1  Healthy
+ Container escudo-digital-rabbitmq-init-1  Starting
+ Container escudo-digital-mlflow-1  Healthy
+ Container escudo-digital-postgres-1  Healthy
+ Container escudo-digital-rabbitmq-init-1  Started
+ Container escudo-digital-rabbitmq-init-1  Waiting
+ Container escudo-digital-postgres-1  Waiting
+ Container escudo-digital-redis-1  Waiting
+ Container escudo-digital-postgres-1  Waiting
+ Container escudo-digital-mlflow-1  Waiting
+ Container escudo-digital-rabbitmq-init-1  Waiting
+ Container escudo-digital-rabbitmq-init-1  Waiting
+ Container escudo-digital-redis-1  Waiting
+ Container escudo-digital-rabbitmq-init-1  Waiting
+ Container escudo-digital-rabbitmq-init-1  Waiting
+ Container escudo-digital-redis-1  Waiting
+ Container escudo-digital-rabbitmq-init-1  Waiting
+ Container escudo-digital-postgres-1  Waiting
+ Container escudo-digital-rabbitmq-init-1  Exited
+ Container escudo-digital-rabbitmq-init-1  Exited
+ Container escudo-digital-mlflow-1  Healthy
+ Container escudo-digital-rabbitmq-init-1  Exited
+ Container escudo-digital-rabbitmq-init-1  Exited
+ Container escudo-digital-postgres-1  Healthy
+ Container escudo-digital-redis-1  Healthy
+ Container escudo-digital-rabbitmq-init-1  Exited
+ Container escudo-digital-redis-1  Healthy
+ Container escudo-digital-redis-1  Healthy
+ Container escudo-digital-rabbitmq-init-1  Exited
+ Container escudo-digital-postgres-1  Healthy
+ Container escudo-digital-postgres-1  Healthy
+ Container escudo-digital-scoring-api-2  Waiting
+ Container escudo-digital-scoring-api-1  Waiting
+ Container escudo-digital-scoring-api-2  Healthy
+ Container escudo-digital-scoring-api-1  Healthy
+entrenando el primer modelo...
+ Container escudo-digital-mlflow-1  Running
+#0 building with "default" instance using docker driver
+
+#1 [trainer internal] load build definition from Dockerfile.python
+#1 transferring dockerfile: 931B done
+#1 DONE 0.0s
+
+#2 [trainer internal] load metadata for docker.io/library/python:3.11-slim
+#2 DONE 0.1s
+
+#3 [trainer internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [trainer stage-0 1/7] FROM docker.io/library/python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34
+#4 DONE 0.0s
+
+#5 [trainer internal] load build context
+#5 transferring context: 5.75kB done
+#5 DONE 0.0s
+
+#6 [trainer stage-0 3/7] COPY services/common/requirements.txt /tmp/requirements-common.txt
+#6 CACHED
+
+#7 [trainer stage-0 2/7] WORKDIR /app
+#7 CACHED
+
+#8 [trainer stage-0 6/7] RUN useradd --create-home --uid 1000 app
+#8 CACHED
+
+#9 [trainer stage-0 4/7] COPY services/trainer/requirements.txt /tmp/requirements-service.txt
+#9 CACHED
+
+#10 [trainer stage-0 5/7] RUN --mount=type=cache,target=/root/.cache/pip     pip install -r /tmp/requirements-common.txt -r /tmp/requirements-service.txt
+#10 CACHED
+
+#11 [trainer stage-0 7/7] COPY --chown=app:app services /app/services
+#11 CACHED
+
+#12 [trainer] exporting to image
+#12 exporting layers done
+#12 writing image sha256:d66d7087091880a75fcf264f54003abbaf6ae53c14a246112e583bad8d4680c8 done
+#12 naming to docker.io/library/escudo-digital-trainer done
+#12 DONE 0.0s
+
+#13 [trainer] resolving provenance for metadata file
+#13 DONE 0.0s
+2026-12-02 20:53:29,087 INFO trainer split {'train': {'rows': 199364, 'frauds': 344}, 'val': {'rows': 42721, 'frauds': 74}, 'test': {'rows': 42722, 'frauds': 74}}
+2026-12-02 20:53:58,296 INFO trainer AUC-PR=0.8516 AUC-ROC=0.9776 recall@1%FPR=0.8784
+[0;93m2026-12-02 20:54:00.351525792 [W:onnxruntime:, execution_frame.cc:870 VerifyOutputSizes] Expected shape from model of {-1,1} does not match actual shape of {2000,2} for output probabilities[m
+2026-12-02 20:54:00,405 INFO trainer onnx: {'exported': True, 'max_abs_diff': 8.664210326969624e-08}
+2026/12/02 20:54:05 INFO mlflow.tracking.fluent: Experiment with name 'fraude-xgb' does not exist. Creating a new experiment.
+2026/12/02 20:54:06 WARNING mlflow.models.model: Model logged without a signature and input example. Please set `input_example` parameter when logging the model to auto infer the model signature.
+Successfully registered model 'fraude-xgb'.
+2026/12/02 20:54:06 INFO mlflow.store.model_registry.abstract_store: Waiting up to 300 seconds for model version to finish creation. Model name: fraude-xgb, version 1
+Created version '1' of model 'fraude-xgb'.
+2026/12/02 20:54:06 INFO mlflow.tracking._tracking_service.client: 🏃 View run champion-initial at: http://mlflow:5000/#/experiments/1/runs/e801651f976f4d2dbab9bc0537a3e77a.
+2026/12/02 20:54:06 INFO mlflow.tracking._tracking_service.client: 🧪 View experiment at: http://mlflow:5000/#/experiments/1.
+2026-12-02 20:54:06,255 INFO trainer registered fraude-xgb v1 as 'champion' in 39s
+ Container escudo-digital-rabbitmq-1  Running
+ Container escudo-digital-rabbitmq-init-1  Created
+ Container escudo-digital-notifier-1  Recreate
+ Container escudo-digital-mlflow-1  Running
+ Container escudo-digital-redis-1  Running
+ Container escudo-digital-model-service-1  Running
+ Container escudo-digital-prometheus-1  Running
+ Container escudo-digital-anomaly-worker-1  Recreate
+ Container escudo-digital-feature-updater-1  Recreate
+ Container escudo-digital-postgres-1  Running
+ Container escudo-digital-audit-worker-1  Recreate
+ Container escudo-digital-grafana-1  Running
+ Container escudo-digital-drift-monitor-1  Running
+ Container escudo-digital-case-service-1  Recreate
+ Container escudo-digital-scoring-api-1  Running
+ Container escudo-digital-scoring-api-2  Running
+ Container escudo-digital-nginx-1  Running
+ Container escudo-digital-case-service-1  Recreated
+ Container escudo-digital-audit-worker-1  Recreated
+ Container escudo-digital-anomaly-worker-1  Recreated
+ Container escudo-digital-notifier-1  Recreated
+ Container escudo-digital-feature-updater-1  Recreated
+ Container escudo-digital-prometheus-1  Waiting
+ Container escudo-digital-postgres-1  Waiting
+ Container escudo-digital-rabbitmq-1  Waiting
+ Container escudo-digital-redis-1  Waiting
+ Container escudo-digital-mlflow-1  Waiting
+ Container escudo-digital-prometheus-1  Waiting
+ Container escudo-digital-postgres-1  Waiting
+ Container escudo-digital-redis-1  Waiting
+ Container escudo-digital-mlflow-1  Waiting
+ Container escudo-digital-redis-1  Healthy
+ Container escudo-digital-rabbitmq-1  Healthy
+ Container escudo-digital-rabbitmq-init-1  Starting
+ Container escudo-digital-prometheus-1  Healthy
+ Container escudo-digital-postgres-1  Healthy
+ Container escudo-digital-postgres-1  Healthy
+ Container escudo-digital-redis-1  Healthy
+ Container escudo-digital-mlflow-1  Healthy
+ Container escudo-digital-prometheus-1  Healthy
+ Container escudo-digital-mlflow-1  Healthy
+ Container escudo-digital-rabbitmq-init-1  Started
+ Container escudo-digital-rabbitmq-init-1  Waiting
+ Container escudo-digital-postgres-1  Waiting
+ Container escudo-digital-redis-1  Waiting
+ Container escudo-digital-rabbitmq-init-1  Waiting
+ Container escudo-digital-postgres-1  Waiting
+ Container escudo-digital-mlflow-1  Waiting
+ Container escudo-digital-redis-1  Waiting
+ Container escudo-digital-rabbitmq-init-1  Waiting
+ Container escudo-digital-rabbitmq-init-1  Waiting
+ Container escudo-digital-rabbitmq-init-1  Waiting
+ Container escudo-digital-redis-1  Waiting
+ Container escudo-digital-postgres-1  Waiting
+ Container escudo-digital-rabbitmq-init-1  Waiting
+ Container escudo-digital-mlflow-1  Healthy
+ Container escudo-digital-redis-1  Healthy
+ Container escudo-digital-postgres-1  Healthy
+ Container escudo-digital-rabbitmq-init-1  Exited
+ Container escudo-digital-rabbitmq-init-1  Exited
+ Container escudo-digital-rabbitmq-init-1  Exited
+ Container escudo-digital-redis-1  Healthy
+ Container escudo-digital-feature-updater-1  Starting
+ Container escudo-digital-redis-1  Healthy
+ Container escudo-digital-anomaly-worker-1  Starting
+ Container escudo-digital-rabbitmq-init-1  Exited
+ Container escudo-digital-rabbitmq-init-1  Exited
+ Container escudo-digital-notifier-1  Starting
+ Container escudo-digital-rabbitmq-init-1  Exited
+ Container escudo-digital-scoring-api-2  Waiting
+ Container escudo-digital-scoring-api-1  Waiting
+ Container escudo-digital-postgres-1  Healthy
+ Container escudo-digital-audit-worker-1  Starting
+ Container escudo-digital-postgres-1  Healthy
+ Container escudo-digital-case-service-1  Starting
+ Container escudo-digital-scoring-api-2  Healthy
+ Container escudo-digital-scoring-api-1  Healthy
+ Container escudo-digital-anomaly-worker-1  Started
+ Container escudo-digital-notifier-1  Started
+ Container escudo-digital-audit-worker-1  Started
+ Container escudo-digital-feature-updater-1  Started
+ Container escudo-digital-case-service-1  Started
+OK: readyz 200 y /v1/score sin clave -> 401. Versión df6dad1 desplegada.

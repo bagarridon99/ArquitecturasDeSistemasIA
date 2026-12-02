@@ -1,0 +1,59 @@
+{
+  "auc_pr": 0.8516259600125323,
+  "auc_roc": 0.9775655650022561,
+  "recall_at_1pct_fpr": 0.8783783783783784,
+  "at_0.7": {
+    "threshold": 0.7,
+    "rule": "score > 0.7",
+    "accuracy": 0.9995084499789336,
+    "precision": 0.9076923076923077,
+    "recall": 0.7972972972972973,
+    "f1": 0.8489208633093526,
+    "confusion_matrix": {
+      "tn": 42642,
+      "fp": 6,
+      "fn": 15,
+      "tp": 59
+    }
+  },
+  "at_0.3": {
+    "threshold": 0.3,
+    "rule": "score >= 0.3",
+    "accuracy": 0.9994148214034924,
+    "precision": 0.855072463768116,
+    "recall": 0.7972972972972973,
+    "f1": 0.8251748251748252,
+    "confusion_matrix": {
+      "tn": 42638,
+      "fp": 10,
+      "fn": 15,
+      "tp": 59
+    }
+  },
+  "decisions": {
+    "approve": 42653,
+    "review": 4,
+    "block": 65,
+    "fraude_efectivo": 0.0003511071579045925,
+    "falsos_positivos": 0.09230769230769231
+  },
+  "split": {
+    "train": {
+      "rows": 199364,
+      "frauds": 344
+    },
+    "val": {
+      "rows": 42721,
+      "frauds": 74
+    },
+    "test": {
+      "rows": 42722,
+      "frauds": 74
+    }
+  },
+  "onnx": {
+    "exported": true,
+    "max_abs_diff": 1.7881393432617188e-07
+  },
+  "model_version": "v1"
+}
