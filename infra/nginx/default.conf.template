@@ -15,8 +15,11 @@ map $scheme $hsts {
 }
 
 # Round-robin across every scoring-api replica (resolved when nginx starts).
+# max_fails=0 disables Nginx's passive health check. With the default (max_fails=1, fail_timeout=10s) a few timeouts
+# under CPU saturation marked every replica as down and Nginx answered 502 ("no live upstreams") to almost all traffic
+# (EFT peak run on 2 vCPU). The API has its own 180 ms deadline and rule fallback, so it must keep receiving requests.
 upstream scoring_api {
-    server scoring-api:8000;
+    server scoring-api:8000 max_fails=0;
     keepalive 64;
 }
 

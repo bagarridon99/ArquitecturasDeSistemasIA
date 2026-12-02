@@ -17,7 +17,10 @@ if [ "$SCENARIO" = "degraded" ]; then
   sleep 3
 fi
 START=$(date +%s)
+# Locust exits non-zero when requests fail; keep going so the time window is always written.
+RC=0
 docker compose --profile tools run --rm --build --no-deps \
-  -e SCENARIO="$SCENARIO" -e API_REPLICAS="$REPLICAS" loadtest
+  -e SCENARIO="$SCENARIO" -e API_REPLICAS="$REPLICAS" loadtest || RC=$?
 # Time window of the run (epoch seconds), used to query Prometheus for the same period.
 echo "{\"start\": $START, \"end\": $(date +%s)}" > "results/locust_${SCENARIO}_window.json"
+exit $RC

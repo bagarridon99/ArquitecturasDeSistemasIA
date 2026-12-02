@@ -50,6 +50,8 @@ chown -R 1000:1000 models results
 
 # --- levantar la pila (sin --wait: en el primer despliegue model-service espera al primer modelo)
 $COMPOSE up -d --build
+# Nginx lee su configuración al arrancar y la plantilla es un archivo montado: se recrea para aplicar cambios.
+$COMPOSE up -d --force-recreate --no-deps nginx
 
 # --- primer modelo (el alias champion queda en la versión 1)
 if [ ! -f models/.trained ]; then
