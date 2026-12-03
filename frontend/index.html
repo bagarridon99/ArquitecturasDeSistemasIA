@@ -3,140 +3,357 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Escudo Digital · Panel</title>
+<title>Escudo Digital · Centro de monitoreo</title>
 <style>
-  :root { --bg:#f4f6f9; --card:#fff; --ink:#14213d; --muted:#5b6475; --line:#dfe4ec; --navy:#0b2545;
-          --ok:#1b7f4b; --okbg:#e3f4ea; --warn:#9a6700; --warnbg:#fdf1d4; --bad:#b42318; --badbg:#fde4e1; --acc:#1d6fd8; }
-  * { box-sizing:border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
-  header { background:var(--navy); color:#fff; padding:18px 28px; display:flex; align-items:center; gap:24px; flex-wrap:wrap; }
-  header h1 { margin:0; font-size:20px; letter-spacing:.2px; }
-  header small { color:#b9c6dc; display:block; font-size:13px; }
-  nav { margin-left:auto; display:flex; gap:6px; flex-wrap:wrap; }
-  nav a { color:#dbe6f7; text-decoration:none; padding:6px 12px; border-radius:6px; font-size:14px; }
-  nav a:hover { background:#1b3a66; }
-  main { max-width:1100px; margin:0 auto; padding:24px 20px 60px; }
-  section { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:22px 24px; margin-bottom:20px; }
-  h2 { margin:0 0 4px; font-size:18px; }
-  p.sub { margin:0 0 16px; color:var(--muted); font-size:14px; }
-  .grid { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); }
-  .kpi { border:1px solid var(--line); border-radius:10px; padding:12px 14px; background:#fbfcfe; }
-  .kpi b { display:block; font-size:24px; font-variant-numeric:tabular-nums; }
-  .kpi span { color:var(--muted); font-size:13px; }
-  .pill { display:inline-block; padding:2px 10px; border-radius:999px; font-size:13px; font-weight:600; }
-  .ok { background:var(--okbg); color:var(--ok); } .warn { background:var(--warnbg); color:var(--warn); } .bad { background:var(--badbg); color:var(--bad); }
-  button, .btn { font:inherit; border:1px solid var(--line); background:#fff; color:var(--ink); padding:8px 14px; border-radius:8px; cursor:pointer; text-decoration:none; display:inline-block; }
-  button:hover, .btn:hover { border-color:var(--acc); color:var(--acc); }
-  button.primary { background:var(--acc); border-color:var(--acc); color:#fff; } button.primary:hover { background:#155bb5; color:#fff; }
-  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:10px 0; }
-  input[type=password], input[type=text] { font:inherit; padding:8px 10px; border:1px solid var(--line); border-radius:8px; min-width:260px; }
-  textarea { width:100%; min-height:190px; font:12.5px/1.45 ui-monospace,Menlo,Consolas,monospace; border:1px solid var(--line); border-radius:8px; padding:10px; }
-  table { border-collapse:collapse; width:100%; font-size:14px; }
-  th, td { text-align:left; padding:7px 10px; border-bottom:1px solid var(--line); font-variant-numeric:tabular-nums; }
-  th { color:var(--muted); font-weight:600; font-size:13px; }
-  pre { background:#0f1b2e; color:#d6e2f5; padding:14px; border-radius:8px; overflow:auto; font-size:12.5px; line-height:1.5; max-height:420px; }
-  .result { display:none; border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-top:12px; }
-  .decision { font-size:26px; font-weight:700; text-transform:uppercase; }
-  .two { display:grid; gap:20px; grid-template-columns:1fr 1fr; } @media (max-width:800px){ .two { grid-template-columns:1fr; } }
-  .links { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); }
-  .links a { border:1px solid var(--line); border-radius:10px; padding:14px; text-decoration:none; color:var(--ink); background:#fbfcfe; }
-  .links a:hover { border-color:var(--acc); } .links a b { display:block; color:var(--acc); } .links a span { color:var(--muted); font-size:13px; }
-  .note { color:var(--muted); font-size:13px; margin-top:8px; }
-  .bar { height:8px; border-radius:4px; background:#c9d6ea; position:relative; } .bar i { position:absolute; left:0; top:0; bottom:0; border-radius:4px; background:var(--acc); }
+:root {
+  color-scheme: dark;
+  --bg:#0a0e13; --panel:#11171f; --panel-2:#161e28; --border:#222c39; --border-2:#2c3847;
+  --text:#e6edf5; --text-2:#a3b0c0; --text-3:#6f7d8f;
+  --accent:#338ced; --accent-soft:rgba(51,140,237,.14);
+  --good:#0aac23; --warning:#fbb315; --serious:#f18a59; --critical:#dc3c3d;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+* { box-sizing:border-box; }
+html, body { margin:0; height:100%; }
+body { background:var(--bg); color:var(--text); font:14px/1.5 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; display:flex; }
+a { color:inherit; }
+code, .mono { font-family:var(--mono); font-size:12.5px; }
+.num { font-variant-numeric:tabular-nums; }
+
+/* Sidebar */
+.sidebar { width:248px; flex:none; background:var(--panel); border-right:1px solid var(--border); display:flex; flex-direction:column; height:100vh; position:sticky; top:0; }
+.brand { display:flex; gap:10px; align-items:center; padding:18px 18px 16px; border-bottom:1px solid var(--border); }
+.brand svg { flex:none; }
+.brand b { display:block; font-size:15px; letter-spacing:.2px; }
+.brand span { display:block; font-size:12px; color:var(--text-3); }
+.navgroup { padding:14px 10px 4px; }
+.navgroup h6 { margin:0 8px 6px; font-size:11px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--text-3); }
+.navgroup a { display:flex; align-items:center; gap:10px; padding:7px 10px; border-radius:6px; text-decoration:none; color:var(--text-2); font-size:13.5px; }
+.navgroup a:hover { background:var(--panel-2); color:var(--text); }
+.navgroup a.active { background:var(--accent-soft); color:var(--text); box-shadow: inset 2px 0 0 var(--accent); }
+.navgroup a svg { width:16px; height:16px; flex:none; stroke:currentColor; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.navgroup a .ext { margin-left:auto; width:12px; height:12px; opacity:.5; }
+.sidefoot { margin-top:auto; padding:14px 18px; border-top:1px solid var(--border); font-size:12px; color:var(--text-3); }
+.env { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:700; letter-spacing:.06em; color:var(--text); background:var(--panel-2); border:1px solid var(--border-2); border-radius:4px; padding:2px 8px; margin-bottom:8px; }
+
+/* Shell */
+.shell { flex:1; min-width:0; display:flex; flex-direction:column; }
+.topbar { height:60px; flex:none; display:flex; align-items:center; gap:18px; padding:0 26px; border-bottom:1px solid var(--border); background:rgba(10,14,19,.92); position:sticky; top:0; z-index:5; backdrop-filter:blur(6px); }
+.topbar h1 { margin:0; font-size:16px; font-weight:600; }
+.topbar .crumb { color:var(--text-3); font-size:12.5px; }
+.topbar .right { margin-left:auto; display:flex; align-items:center; gap:14px; }
+.global { display:flex; align-items:center; gap:8px; font-size:13px; padding:5px 12px; border:1px solid var(--border-2); border-radius:999px; background:var(--panel); }
+.dot { width:8px; height:8px; border-radius:50%; background:var(--text-3); flex:none; }
+.dot.good { background:var(--good); box-shadow:0 0 0 0 rgba(10,172,35,.6); animation:pulse 2s infinite; }
+.dot.critical { background:var(--critical); }
+.dot.warning { background:var(--warning); }
+@keyframes pulse { 0% { box-shadow:0 0 0 0 rgba(10,172,35,.55); } 70% { box-shadow:0 0 0 7px rgba(10,172,35,0); } 100% { box-shadow:0 0 0 0 rgba(10,172,35,0); } }
+@media (prefers-reduced-motion: reduce) { .dot.good { animation:none; } }
+.clock { font-family:var(--mono); font-size:12.5px; color:var(--text-2); }
+.btn { font:inherit; font-size:13px; color:var(--text); background:var(--panel-2); border:1px solid var(--border-2); border-radius:6px; padding:6px 12px; cursor:pointer; display:inline-flex; align-items:center; gap:7px; text-decoration:none; }
+.btn:hover { border-color:var(--accent); }
+.btn.primary { background:var(--accent); border-color:var(--accent); color:#fff; font-weight:600; }
+.btn.primary:hover { filter:brightness(1.08); }
+.btn.ghost { background:transparent; }
+main { padding:22px 26px 48px; }
+.view { display:none; } .view.active { display:block; }
+
+/* Panels */
+.grid { display:grid; gap:14px; }
+.g4 { grid-template-columns:repeat(4, minmax(0,1fr)); }
+.g3 { grid-template-columns:repeat(3, minmax(0,1fr)); }
+.g2 { grid-template-columns:repeat(2, minmax(0,1fr)); }
+.g21 { grid-template-columns:minmax(0,2fr) minmax(0,1fr); }
+@media (max-width:1150px) { .g4 { grid-template-columns:repeat(2,minmax(0,1fr)); } .g21, .g3 { grid-template-columns:1fr; } }
+@media (max-width:760px) { body { display:block; } .sidebar { display:none; } .g4, .g2 { grid-template-columns:1fr; } }
+.panel { background:var(--panel); border:1px solid var(--border); border-radius:8px; min-width:0; }
+.ph { display:flex; align-items:center; gap:10px; padding:12px 16px; border-bottom:1px solid var(--border); }
+.ph h3 { margin:0; font-size:13.5px; font-weight:600; }
+.ph .meta { margin-left:auto; font-size:12px; color:var(--text-3); }
+.pb { padding:14px 16px; }
+.mt { margin-top:14px; }
+.note { font-size:12px; color:var(--text-3); }
+
+/* Service health */
+.svc { padding:14px 16px; }
+.svc .top { display:flex; align-items:center; gap:8px; }
+.svc .name { font-weight:600; font-size:13.5px; }
+.svc .role { font-size:12px; color:var(--text-3); margin-top:2px; }
+.svc .stats { display:flex; gap:18px; margin-top:12px; font-size:12px; color:var(--text-3); }
+.svc .stats b { display:block; font-size:16px; color:var(--text); font-weight:600; }
+
+/* Status chips (icon + label, never color alone) */
+.chip { display:inline-flex; align-items:center; gap:5px; font-size:12px; font-weight:600; padding:2px 8px 2px 6px; border-radius:4px; border:1px solid; white-space:nowrap; }
+.chip svg { width:12px; height:12px; stroke:currentColor; fill:none; stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; }
+.chip.good { color:#3fd45a; border-color:rgba(10,172,35,.45); background:rgba(10,172,35,.1); }
+.chip.critical { color:#f06b6c; border-color:rgba(220,60,61,.5); background:rgba(220,60,61,.1); }
+.chip.warning { color:var(--warning); border-color:rgba(251,179,21,.45); background:rgba(251,179,21,.08); }
+.chip.neutral { color:var(--text-2); border-color:var(--border-2); background:var(--panel-2); }
+.svc .top .chip { margin-left:auto; }
+
+/* KPI tiles */
+.kpi { padding:14px 16px; }
+.kpi .lbl { font-size:12px; color:var(--text-3); }
+.kpi .val { font-size:26px; font-weight:600; margin-top:2px; font-variant-numeric:tabular-nums; letter-spacing:-.01em; }
+.kpi .sub { font-size:12px; color:var(--text-2); margin-top:2px; }
+
+/* Tables */
+table { width:100%; border-collapse:collapse; font-size:13px; }
+th, td { text-align:left; padding:9px 16px; border-bottom:1px solid var(--border); vertical-align:middle; }
+th { font-size:11.5px; font-weight:600; color:var(--text-3); text-transform:uppercase; letter-spacing:.05em; background:var(--panel-2); }
+td.r, th.r { text-align:right; font-variant-numeric:tabular-nums; }
+tbody tr:hover td { background:rgba(255,255,255,.015); }
+tbody tr:last-child td { border-bottom:none; }
+.empty { color:var(--text-3); text-align:center; padding:22px; }
+
+/* Charts */
+.chart { position:relative; }
+.chart svg { display:block; width:100%; overflow:visible; }
+.chart .tip { position:absolute; pointer-events:none; background:#1d2633; border:1px solid var(--border-2); border-radius:6px; padding:7px 10px; font-size:12px; white-space:nowrap; opacity:0; transform:translate(-50%, -110%); transition:opacity .08s; box-shadow:0 6px 18px rgba(0,0,0,.35); }
+.chart .tip b { font-size:13px; }
+.axis text { fill:var(--text-3); font-size:11px; font-family:var(--mono); }
+.grid-line { stroke:var(--border); stroke-width:1; }
+
+/* Console */
+textarea { width:100%; min-height:300px; resize:vertical; font:12px/1.5 var(--mono); color:#cfe0f5; background:#0c1219; border:1px solid var(--border-2); border-radius:6px; padding:10px 12px; }
+textarea:focus, input:focus { outline:2px solid var(--accent); outline-offset:1px; }
+.seg { display:inline-flex; border:1px solid var(--border-2); border-radius:6px; overflow:hidden; }
+.seg button { font:inherit; font-size:12.5px; background:var(--panel-2); color:var(--text-2); border:0; border-right:1px solid var(--border-2); padding:6px 12px; cursor:pointer; }
+.seg button:last-child { border-right:0; }
+.seg button.on { background:var(--accent-soft); color:var(--text); }
+.toolbar { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin-bottom:12px; }
+.resp-empty { color:var(--text-3); text-align:center; padding:50px 10px; font-size:13px; }
+.verdict { display:flex; align-items:center; gap:14px; padding:16px; border-radius:8px; border:1px solid var(--border-2); background:var(--panel-2); }
+.verdict .big { font-size:24px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; }
+.verdict.good .big { color:#3fd45a; } .verdict.warning .big { color:var(--warning); } .verdict.critical .big { color:#f06b6c; }
+.kv { display:grid; grid-template-columns:auto 1fr; gap:6px 16px; font-size:13px; margin-top:14px; }
+.kv dt { color:var(--text-3); } .kv dd { margin:0; font-variant-numeric:tabular-nums; }
+pre.raw { margin:12px 0 0; background:#0c1219; border:1px solid var(--border); border-radius:6px; padding:10px 12px; font:12px/1.5 var(--mono); color:#b9cbe0; overflow:auto; max-height:360px; }
+.tag { font-family:var(--mono); font-size:11.5px; padding:1px 6px; border-radius:3px; background:var(--panel-2); border:1px solid var(--border-2); color:var(--text-2); }
+
+/* Confusion matrix */
+.cm { display:grid; grid-template-columns:110px 1fr 1fr; gap:6px; font-size:12.5px; }
+.cm div { padding:12px; border-radius:6px; background:var(--panel-2); border:1px solid var(--border); }
+.cm .h { background:none; border:none; color:var(--text-3); font-size:11.5px; text-transform:uppercase; letter-spacing:.05em; padding:4px 6px; display:flex; align-items:center; }
+.cm .c b { display:block; font-size:22px; font-variant-numeric:tabular-nums; }
+.cm .c span { color:var(--text-3); font-size:12px; }
+.cm .c.ok { box-shadow: inset 3px 0 0 var(--accent); }
+
+/* Shap bars */
+.shap { display:flex; flex-direction:column; gap:3px; min-width:220px; }
+.shap .r { display:grid; grid-template-columns:44px 1fr 52px; gap:8px; align-items:center; font-size:12px; }
+.shap .track { height:6px; background:var(--panel-2); border-radius:3px; position:relative; }
+.shap .track i { position:absolute; top:0; bottom:0; border-radius:3px; }
+
+/* Architecture */
+.arch { display:grid; grid-template-columns:repeat(5, minmax(0,1fr)); gap:10px; align-items:stretch; }
+.arch .n { background:var(--panel-2); border:1px solid var(--border-2); border-radius:6px; padding:10px 12px; font-size:12.5px; }
+.arch .n b { display:block; font-size:13px; }
+.arch .n span { color:var(--text-3); font-size:12px; }
+.arch .arrow { display:flex; align-items:center; justify-content:center; color:var(--text-3); }
+.layer { display:grid; grid-template-columns:150px 1fr; gap:12px; padding:10px 0; border-bottom:1px solid var(--border); align-items:start; }
+.layer:last-child { border-bottom:none; }
+.layer h5 { margin:2px 0 0; font-size:12px; color:var(--text-3); text-transform:uppercase; letter-spacing:.05em; }
+.boxes { display:flex; flex-wrap:wrap; gap:8px; }
+.box { background:var(--panel-2); border:1px solid var(--border-2); border-radius:6px; padding:8px 12px; font-size:12.5px; }
+.box b { display:block; font-size:13px; } .box span { color:var(--text-3); font-size:12px; }
+
+dialog { background:var(--panel); color:var(--text); border:1px solid var(--border-2); border-radius:10px; padding:0; width:min(440px, 92vw); }
+dialog::backdrop { background:rgba(0,0,0,.6); }
+dialog .pb input { width:100%; font:13px var(--mono); padding:9px 11px; background:#0c1219; color:var(--text); border:1px solid var(--border-2); border-radius:6px; }
+details summary { cursor:pointer; color:var(--text-2); font-size:13px; }
 </style>
 </head>
 <body>
-<header>
-  <div><h1>Escudo Digital · detección de fraude en tiempo real</h1><small>Caso PagoSeguro · AWS us-east-2 · acceso solo por HTTPS</small></div>
-  <nav><a href="#estado">Estado</a><a href="#probar">Probar</a><a href="#casos">Casos</a><a href="#monitoreo">Monitoreo</a><a href="#modelo">Modelo</a><a href="#cargas">Carga y pruebas</a><a href="#aws">AWS y seguridad</a></nav>
-</header>
-<main>
 
-<section id="estado">
-  <h2>1. Estado del sistema</h2>
-  <p class="sub">Consulta <code>/readyz</code> cada 10 segundos. Comprueba Redis, RabbitMQ y el servicio de inferencia gRPC.</p>
-  <div class="grid" id="estado-grid"><div class="kpi"><span>Cargando…</span></div></div>
-  <p class="note" id="estado-nota"></p>
-</section>
-
-<section id="probar">
-  <h2>2. Probar una transacción</h2>
-  <p class="sub">Envía la transacción a <code>POST /v1/score</code>. La clave se pide aquí y queda solo en esta pestaña (no se guarda en el servidor ni en el código). La API devuelve únicamente la decisión y el modo, nunca el puntaje.</p>
-  <div class="row">
-    <input type="password" id="key" placeholder="Clave API (X-API-Key)" autocomplete="off">
-    <button id="key-guardar">Usar clave</button><span id="key-estado" class="note"></span>
+<aside class="sidebar" aria-label="Navegación">
+  <div class="brand">
+    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2.5 4.5 7v8.2c0 7.3 4.9 12.4 11.5 14.3 6.6-1.9 11.5-7 11.5-14.3V7L16 2.5Z" fill="#338ced" fill-opacity=".16" stroke="#338ced" stroke-width="1.8"/><path d="m11 16 3.4 3.4L21.5 12" fill="none" stroke="#e6edf5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div><b>Escudo Digital</b><span>Monitoreo de fraude · PagoSeguro</span></div>
   </div>
-  <div class="row">
-    <b>Muestras:</b>
-    <button data-m="legit">Legítima</button><button data-m="gray">Zona gris</button><button data-m="fraud">Fraude evidente</button>
-    <b style="margin-left:14px">Controles de seguridad:</b>
-    <button id="t-sinclave">Sin clave (401)</button><button id="t-pan">Con número de tarjeta (422)</button>
+  <nav>
+    <div class="navgroup"><h6>Operación</h6>
+      <a href="#resumen" data-nav="resumen"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Resumen operativo</a>
+      <a href="#consola" data-nav="consola"><svg viewBox="0 0 24 24"><path d="m4 17 6-5-6-5"/><path d="M12 19h8"/></svg>Consola de decisiones</a>
+      <a href="#casos" data-nav="casos"><svg viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="M9 13h6M9 17h4"/></svg>Cola de revisión</a>
+    </div>
+    <div class="navgroup"><h6>Análisis</h6>
+      <a href="#modelo" data-nav="modelo"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.8 2.8M16.2 16.2 19 19M5 19l2.8-2.8M16.2 7.8 19 5"/></svg>Modelo</a>
+      <a href="#rendimiento" data-nav="rendimiento"><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m7 15 4-4 3 3 6-6"/></svg>Rendimiento</a>
+      <a href="#seguridad" data-nav="seguridad"><svg viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Seguridad</a>
+      <a href="#infra" data-nav="infra"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="6" rx="1.5"/><rect x="3" y="14" width="18" height="6" rx="1.5"/><path d="M7 7h.01M7 17h.01"/></svg>Infraestructura</a>
+    </div>
+    <div class="navgroup"><h6>Herramientas</h6>
+      <a href="/grafana/d/escudo-tecnico" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Grafana · Técnico<svg class="ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+      <a href="/grafana/d/escudo-modelo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Grafana · Modelo<svg class="ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+      <a href="/grafana/d/escudo-negocio" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Grafana · Negocio<svg class="ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+      <a href="/grafana/alerting/list" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>Alertas<svg class="ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+      <a href="/docs" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>API · Swagger<svg class="ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+    </div>
+  </nav>
+  <div class="sidefoot">
+    <div class="env"><span class="dot good" style="animation:none"></span>PRODUCCIÓN</div>
+    <div>AWS · us-east-2</div>
+    <div>EC2 m7i-flex.large · Docker Compose</div>
+    <div id="side-model">Modelo: —</div>
   </div>
-  <textarea id="payload" spellcheck="false"></textarea>
-  <div class="row"><button class="primary" id="enviar">Enviar transacción</button><span class="note">Cada envío genera un <code>transaction_id</code> nuevo (la API es idempotente por ese campo).</span></div>
-  <div class="result" id="resultado"></div>
-  <h3 style="font-size:15px;margin:18px 0 6px">Historial de esta sesión</h3>
-  <table><thead><tr><th>Hora</th><th>Muestra</th><th>HTTP</th><th>Decisión</th><th>Modo</th><th>Latencia (ms)</th></tr></thead><tbody id="historial"><tr><td colspan="6" class="note">Aún no hay envíos.</td></tr></tbody></table>
-</section>
+</aside>
 
-<section id="casos">
-  <h2>3. Casos de revisión</h2>
-  <p class="sub">Las transacciones en <code>review</code> o <code>block</code> crean un caso con su explicación SHAP. Requiere una clave con rol <em>analyst</em> o <em>supervisor</em>.</p>
-  <div class="row"><button id="casos-cargar" class="primary">Cargar casos pendientes</button><span id="casos-msg" class="note"></span></div>
-  <table><thead><tr><th>Caso</th><th>Transacción</th><th>Decisión</th><th>Modo</th><th>Modelo</th><th>Variables que más pesan (SHAP)</th></tr></thead><tbody id="casos-tabla"><tr><td colspan="6" class="note">Sin datos cargados.</td></tr></tbody></table>
-</section>
+<div class="shell">
+  <header class="topbar">
+    <div><h1 id="view-title">Resumen operativo</h1><div class="crumb" id="view-sub">Estado en vivo de los servicios y objetivos del sistema</div></div>
+    <div class="right">
+      <div class="global" id="global" role="status"><span class="dot"></span><span>Comprobando…</span></div>
+      <span class="clock" id="clock">--:--:-- UTC</span>
+      <button class="btn" id="key-btn" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.3-9.3M16 7l3 3M18 5l2 2"/></svg><span id="key-label">Sin clave API</span></button>
+    </div>
+  </header>
 
-<section id="monitoreo">
-  <h2>4. Monitoreo y documentación de la API</h2>
-  <p class="sub">Grafana pide usuario <code>admin</code> y la contraseña guardada en SSM (<code>/escudo/grafana_admin_password</code>, ver README).</p>
-  <div class="links">
-    <a href="/grafana/d/escudo-tecnico" target="_blank" rel="noopener"><b>Grafana · Técnico</b><span>Latencia p50/p95/p99, errores, fallback, circuit breaker, colas.</span></a>
-    <a href="/grafana/d/escudo-modelo" target="_blank" rel="noopener"><b>Grafana · Modelo</b><span>Versión activa, deriva (PSI), canary, tasa de bloqueo.</span></a>
-    <a href="/grafana/d/escudo-negocio" target="_blank" rel="noopener"><b>Grafana · Negocio</b><span>Decisiones, fraude efectivo, falsos positivos, casos.</span></a>
-    <a href="/grafana/alerting/list" target="_blank" rel="noopener"><b>Grafana · Alertas</b><span>Reglas de alerta del diseño EP2 §8.2.</span></a>
-    <a href="/docs" target="_blank" rel="noopener"><b>Swagger (OpenAPI)</b><span>Documentación interactiva de la API REST.</span></a>
-    <a href="/openapi.json" target="_blank" rel="noopener"><b>openapi.json</b><span>Contrato de la API en formato máquina.</span></a>
-  </div>
-</section>
+  <main>
+  <!-- RESUMEN -->
+  <section class="view" data-view="resumen">
+    <div class="grid g4" id="svc-grid"></div>
+    <div class="grid g21 mt">
+      <div class="panel">
+        <div class="ph"><h3>Tiempo de respuesta del gateway</h3><span class="meta" id="lat-meta">/readyz cada 5 s · últimos 5 min</span></div>
+        <div class="pb"><div class="chart" id="lat-chart"></div><div class="note" style="margin-top:6px">Medido desde este navegador: incluye la red entre el usuario y AWS. La latencia interna del servicio está en Grafana · Técnico.</div></div>
+      </div>
+      <div class="panel">
+        <div class="ph"><h3>Decisiones de esta sesión</h3><span class="meta"><a href="#consola" style="color:var(--accent);text-decoration:none">Abrir consola →</a></span></div>
+        <div class="pb">
+          <div class="grid g3" style="gap:8px" id="sess-counts"></div>
+          <table class="mt" style="margin-left:-16px;margin-right:-16px;width:calc(100% + 32px)"><tbody id="sess-feed"><tr><td class="empty">Sin transacciones enviadas en esta sesión.</td></tr></tbody></table>
+        </div>
+      </div>
+    </div>
+    <div class="grid g4 mt" id="kpi-grid"></div>
+    <div class="panel mt">
+      <div class="ph"><h3>Cumplimiento de objetivos</h3><span class="meta">Mediciones reales en esta instancia · fuente: results/aws</span></div>
+      <table><thead><tr><th>Objetivo</th><th>Meta</th><th class="r">Medido</th><th>Estado</th></tr></thead><tbody id="slo"></tbody></table>
+    </div>
+  </section>
 
-<section id="modelo">
-  <h2>5. Modelo y datos</h2>
-  <p class="sub">Medido sobre el conjunto de prueba (42.722 transacciones, 74 fraudes) del dataset Kaggle <em>creditcard</em> (284.807 filas). Fuente: <code>/evidencia/metrics.json</code>.</p>
-  <div class="grid" id="modelo-kpis"></div>
-  <div class="two" style="margin-top:16px">
-    <div><h3 style="font-size:15px;margin:0 0 6px">Matriz de confusión (umbral 0,7 → block)</h3><table id="matriz"></table></div>
-    <div><h3 style="font-size:15px;margin:0 0 6px">Decisiones sobre el conjunto de prueba</h3><table id="decisiones"></table></div>
-  </div>
-  <h3 style="font-size:15px;margin:18px 0 6px">SageMaker (servicio de IA gestionado)</h3>
-  <div class="grid" id="sm-kpis"></div>
-  <p class="note" id="sm-nota"></p>
-</section>
+  <!-- CONSOLA -->
+  <section class="view" data-view="consola">
+    <div class="grid g2">
+      <div class="panel">
+        <div class="ph"><h3>Solicitud</h3><span class="meta mono">POST /v1/score</span></div>
+        <div class="pb">
+          <div class="toolbar">
+            <div class="seg" id="samples" role="group" aria-label="Muestras"><button data-m="legit" class="on">Legítima</button><button data-m="gray">Zona gris</button><button data-m="fraud">Fraude</button></div>
+            <button class="btn primary" id="send" style="margin-left:auto">Enviar transacción</button>
+          </div>
+          <textarea id="payload" spellcheck="false" aria-label="Cuerpo JSON de la transacción"></textarea>
+          <div class="toolbar" style="margin:10px 0 0">
+            <span class="note">Pruebas de control:</span>
+            <button class="btn ghost" id="t-nokey">Sin clave → 401</button>
+            <button class="btn ghost" id="t-pan">Número de tarjeta → 422</button>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="ph"><h3>Respuesta</h3><span class="meta" id="resp-meta"></span></div>
+        <div class="pb" id="resp"><div class="resp-empty">Envía una transacción para ver la decisión.<br>La API responde solo la decisión y el modo; el puntaje nunca sale del sistema.</div></div>
+      </div>
+    </div>
+    <div class="panel mt">
+      <div class="ph"><h3>Registro de decisiones</h3><span class="meta">Esta sesión del navegador</span></div>
+      <table><thead><tr><th>Hora (UTC)</th><th>Transacción</th><th>Muestra</th><th class="r">HTTP</th><th>Decisión</th><th>Modo</th><th class="r">Latencia</th></tr></thead><tbody id="log"><tr><td colspan="7" class="empty">Sin registros.</td></tr></tbody></table>
+    </div>
+  </section>
 
-<section id="cargas">
-  <h2>6. Pruebas de carga y de software</h2>
-  <p class="sub">Resultados reales medidos en esta misma instancia (Locust corriendo en el mismo servidor). Fuente: <code>/evidencia/evidence_tables.json</code>.</p>
-  <table><thead><tr><th>Escenario</th><th>TPS objetivo</th><th>TPS real</th><th>p50 ms</th><th>p95 ms</th><th>p99 ms</th><th>Error %</th><th>Fallback %</th></tr></thead><tbody id="cargas-tabla"></tbody></table>
-  <p class="note">En el pico (1.000 TPS) la instancia de 2 vCPU no sostiene la carga: Nginx responde 502 al saturarse. Está documentado como límite de capacidad.</p>
-  <div class="grid" style="margin-top:16px" id="pruebas-kpis"></div>
-  <div class="two" style="margin-top:16px">
-    <div><h3 style="font-size:15px;margin:0 0 6px">Inferencia gRPC (1.000 llamadas)</h3><table id="grpc"></table></div>
-    <div><h3 style="font-size:15px;margin:0 0 6px">Latencia interna p99 durante el pico (ms)</h3><p class="note" style="margin:0 0 6px">Con el servidor saturado; 1.000 y 100 son el límite superior del histograma de Prometheus.</p><table id="presupuesto"></table></div>
-  </div>
-</section>
+  <!-- CASOS -->
+  <section class="view" data-view="casos">
+    <div class="panel">
+      <div class="ph"><h3>Casos pendientes de revisión</h3><span class="meta" id="cases-meta">Requiere clave con rol analyst o supervisor</span><button class="btn" id="cases-load">Actualizar</button></div>
+      <table><thead><tr><th class="r">Caso</th><th>Transacción</th><th>Decisión</th><th>Modo</th><th>Modelo</th><th>Creado</th><th>Variables que más influyen (SHAP)</th></tr></thead><tbody id="cases"><tr><td colspan="7" class="empty">Pulsa «Actualizar» para consultar la cola.</td></tr></tbody></table>
+    </div>
+    <p class="note" style="margin-top:10px">Las decisiones <code>review</code> y <code>block</code> crean un caso; el case-service calcula la explicación SHAP de forma asíncrona. Valores positivos empujan hacia fraude. El bloqueo definitivo requiere la aprobación de un segundo usuario con rol supervisor.</p>
+  </section>
 
-<section id="aws">
-  <h2>7. AWS y seguridad</h2>
-  <p class="sub">Resultado de la comprobación de seguridad hecha desde Internet (<code>scripts/eft_security_check.sh</code>). Fuente: <code>/evidencia/security_check.txt</code>.</p>
-  <pre id="seguridad">Cargando…</pre>
-  <div class="grid" style="margin-top:12px">
-    <div class="kpi"><b>EC2</b><span>m7i-flex.large · Docker Compose · Elastic IP</span></div>
-    <div class="kpi"><b>S3 + SSM</b><span>dataset y artefactos en S3 · secretos en Parameter Store</span></div>
-    <div class="kpi"><b>GitHub Actions</b><span>test → build → deploy (OIDC + SSM, sin claves)</span></div>
-    <div class="kpi"><b>SageMaker</b><span>entrenamiento y endpoint Serverless de prueba</span></div>
-  </div>
-</section>
+  <!-- MODELO -->
+  <section class="view" data-view="modelo">
+    <div class="grid g4" id="model-kpis"></div>
+    <div class="grid g2 mt">
+      <div class="panel"><div class="ph"><h3>Matriz de confusión</h3><span class="meta">umbral 0,7 → block · conjunto de prueba</span></div><div class="pb"><div class="cm" id="cm"></div></div></div>
+      <div class="panel"><div class="ph"><h3>Distribución de decisiones</h3><span class="meta">conjunto de prueba</span></div><table><thead><tr><th>Decisión</th><th>Regla</th><th class="r">Transacciones</th><th class="r">Proporción</th></tr></thead><tbody id="dec"></tbody></table><div class="pb" style="padding-top:10px"><div class="note" id="split-note"></div></div></div>
+    </div>
+    <div class="panel mt">
+      <div class="ph"><h3>Entrenamiento en EC2 vs Amazon SageMaker</h3><span class="meta">mismo dataset y partición</span></div>
+      <table><thead><tr><th>Métrica</th><th class="r">EC2 · champion (producción)</th><th class="r">SageMaker Training Job</th></tr></thead><tbody id="cmp"></tbody></table>
+    </div>
+    <div class="grid g4 mt" id="sm-kpis"></div>
+  </section>
 
-</main>
+  <!-- RENDIMIENTO -->
+  <section class="view" data-view="rendimiento">
+    <div class="grid g21">
+      <div class="panel"><div class="ph"><h3>Latencia p99 por escenario de carga</h3><span class="meta">Locust · 60 s de calentamiento + 300 s estables</span></div><div class="pb"><div class="chart" id="p99-chart"></div></div></div>
+      <div class="panel"><div class="ph"><h3>Capacidad</h3></div><div class="pb" id="cap"></div></div>
+    </div>
+    <div class="panel mt">
+      <div class="ph"><h3>Pruebas de carga</h3><span class="meta">2 réplicas de scoring-api · generador de carga en la misma instancia</span></div>
+      <table><thead><tr><th>Escenario</th><th class="r">TPS objetivo</th><th class="r">TPS real</th><th class="r">Solicitudes</th><th class="r">p50</th><th class="r">p95</th><th class="r">p99</th><th class="r">Error</th><th class="r">Fallback</th><th>Meta p99 &lt; 90 ms</th></tr></thead><tbody id="load"></tbody></table>
+    </div>
+    <div class="grid g2 mt">
+      <div class="panel"><div class="ph"><h3>Servicio de inferencia gRPC</h3><span class="meta">1.000 llamadas secuenciales</span></div><table><tbody id="grpc"></tbody></table></div>
+      <div class="panel"><div class="ph"><h3>Pruebas automatizadas</h3><span class="meta">pytest en AWS</span></div><div class="pb" id="tests"></div></div>
+    </div>
+  </section>
+
+  <!-- SEGURIDAD -->
+  <section class="view" data-view="seguridad">
+    <div class="grid g4" id="sec-kpis"></div>
+    <div class="panel mt">
+      <div class="ph"><h3>Controles verificados desde Internet</h3><span class="meta" id="sec-meta"></span></div>
+      <table><thead><tr><th>Grupo</th><th>Control</th><th>Esperado</th><th>Obtenido</th><th>Resultado</th></tr></thead><tbody id="sec"></tbody></table>
+    </div>
+    <div class="panel mt"><div class="pb"><details><summary>Salida completa de <code>scripts/eft_security_check.sh</code></summary><pre class="raw" id="sec-raw"></pre></details></div></div>
+  </section>
+
+  <!-- INFRA -->
+  <section class="view" data-view="infra">
+    <div class="panel">
+      <div class="ph"><h3>Arquitectura desplegada</h3><span class="meta">una instancia EC2 con Docker Compose</span></div>
+      <div class="pb">
+        <div class="layer"><h5>Entrada</h5><div class="boxes"><div class="box"><b>Internet</b><span>solo 80 / 443</span></div><div class="box"><b>Nginx</b><span>TLS 1.2/1.3 · límite de tasa · balanceo</span></div></div></div>
+        <div class="layer"><h5>Decisión</h5><div class="boxes"><div class="box"><b>scoring-api ×2</b><span>FastAPI · auth por rol · guardrails</span></div><div class="box"><b>model-service</b><span>gRPC · XGBoost · timeout 60 ms</span></div><div class="box"><b>Redis</b><span>feature store · ventana 5 min</span></div><div class="box"><b>Circuit breaker</b><span>fallback por reglas · deadline 180 ms</span></div></div></div>
+        <div class="layer"><h5>Eventos</h5><div class="boxes"><div class="box"><b>RabbitMQ</b><span>fraud.events · colas quorum · DLQ</span></div><div class="box"><b>5 workers</b><span>audit · features · cases · notify · anomaly</span></div><div class="box"><b>PostgreSQL</b><span>audit_log append-only · casos · etiquetas</span></div></div></div>
+        <div class="layer"><h5>Ciclo del modelo</h5><div class="boxes"><div class="box"><b>MLflow</b><span>registro · alias champion</span></div><div class="box"><b>drift-monitor</b><span>PSI · canary 10 % · rollback</span></div><div class="box"><b>SageMaker</b><span>Training Job · endpoint Serverless de prueba</span></div></div></div>
+        <div class="layer"><h5>Observabilidad</h5><div class="boxes"><div class="box"><b>Prometheus</b><span>métricas · reglas de alerta</span></div><div class="box"><b>Grafana</b><span>Técnico · Modelo · Negocio</span></div><div class="box"><b>Este panel</b><span>estado, consola y evidencia</span></div></div></div>
+      </div>
+    </div>
+    <div class="panel mt">
+      <div class="ph"><h3>Recursos de AWS</h3><span class="meta">gestionados con Terraform</span></div>
+      <table><thead><tr><th>Servicio</th><th>Uso</th><th>Configuración</th></tr></thead><tbody>
+        <tr><td><b>EC2</b></td><td>Servidor de la aplicación</td><td>m7i-flex.large (2 vCPU, 8 GB) · Elastic IP · EBS gp3 cifrado · IMDSv2</td></tr>
+        <tr><td><b>Security Group</b></td><td>Firewall</td><td>Entrada solo 80/443 · sin SSH (acceso por Session Manager)</td></tr>
+        <tr><td><b>S3</b></td><td>Dataset y artefactos del modelo</td><td>Bloqueo de acceso público · cifrado · solo TLS</td></tr>
+        <tr><td><b>SSM Parameter Store</b></td><td>Secretos</td><td>8 parámetros SecureString · se inyectan al desplegar</td></tr>
+        <tr><td><b>IAM + OIDC</b></td><td>Identidades</td><td>Rol de la EC2 · rol de GitHub Actions sin claves · rol de SageMaker</td></tr>
+        <tr><td><b>GitHub Actions</b></td><td>CI/CD</td><td>test → build → deploy (SSM Run Command) → prueba de humo · rollback automático</td></tr>
+        <tr><td><b>SageMaker</b></td><td>IA como servicio</td><td>Training Job XGBoost 1.7 · endpoint Serverless de prueba (eliminado tras medir)</td></tr>
+      </tbody></table>
+    </div>
+  </section>
+  </main>
+</div>
+
+<dialog id="key-dlg">
+  <form method="dialog">
+    <div class="ph"><h3>Clave API</h3></div>
+    <div class="pb">
+      <p class="note" style="margin-top:0">Se envía en la cabecera <code>X-API-Key</code>. Queda solo en esta pestaña (sessionStorage) y se borra al cerrarla. Rol <b>core</b> para decidir transacciones; <b>analyst</b> o <b>supervisor</b> para ver casos.</p>
+      <input type="password" id="key-in" autocomplete="off" placeholder="Pega la clave aquí">
+      <div class="toolbar" style="margin:14px 0 0;justify-content:flex-end">
+        <button class="btn ghost" value="clear" id="key-clear">Quitar clave</button>
+        <button class="btn" value="cancel">Cancelar</button>
+        <button class="btn primary" value="save" id="key-save">Guardar</button>
+      </div>
+    </div>
+  </form>
+</dialog>
+
 <script>
 const MUESTRAS = {
  "legit": {
@@ -261,108 +478,317 @@ const MUESTRAS = {
  }
 };
 const $ = s => document.querySelector(s);
-const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const pct = (x, d=2) => (x*100).toLocaleString('es-CL',{maximumFractionDigits:d}) + ' %';
-const num = (x, d=2) => Number(x).toLocaleString('es-CL',{maximumFractionDigits:d});
-const kpi = (v, l) => `<div class="kpi"><b>${v}</b><span>${l}</span></div>`;
-const getJSON = async p => { const r = await fetch(p, {cache:'no-store'}); if (!r.ok) throw new Error(p + ' → ' + r.status); return r.json(); };
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = (x, d=1) => x == null || isNaN(x) ? '—' : Number(x).toLocaleString('es-CL', {maximumFractionDigits:d});
+const pct = (x, d=1) => x == null ? '—' : fmt(x*100, d) + ' %';
+const ICON = { good:'<svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg>', critical:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>', warning:'<svg viewBox="0 0 24 24"><path d="M12 7v6M12 17h.01"/></svg>', neutral:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.5"/></svg>' };
+const chip = (kind, label) => `<span class="chip ${kind}">${ICON[kind]}${esc(label)}</span>`;
+const DEC = { approve:['good','APPROVE'], review:['warning','REVIEW'], block:['critical','BLOCK'] };
+const getJSON = async p => { const r = await fetch(p, {cache:'no-store'}); if (!r.ok) throw new Error(p + ' ' + r.status); return r.json(); };
+const NS = 'http://www.w3.org/2000/svg';
+const hhmmss = d => d.toISOString().slice(11, 19);
+const utc = d => d.toISOString().slice(0, 19).replace('T', ' ') + ' UTC';
 
-/* 1. Estado */
-async function estado() {
-  const g = $('#estado-grid');
-  try {
-    const r = await fetch('/readyz', {cache:'no-store'}); const d = await r.json();
-    const pill = ok => `<span class="pill ${ok?'ok':'bad'}">${ok?'operativo':'caído'}</span>`;
-    g.innerHTML = kpi(pill(d.ready), 'Sistema (readyz)') +
-      kpi(pill(d.checks.redis), 'Redis · feature store') + kpi(pill(d.checks.rabbitmq), 'RabbitMQ · eventos') + kpi(pill(d.checks.grpc), 'Modelo · gRPC');
-    $('#estado-nota').textContent = 'Última lectura: ' + new Date().toLocaleTimeString('es-CL') + ' · ' + location.origin;
-  } catch (e) { g.innerHTML = kpi('<span class="pill bad">sin respuesta</span>', 'No se pudo consultar /readyz'); }
+/* ---------- Routing ---------- */
+const VIEWS = {
+  resumen:['Resumen operativo','Estado en vivo de los servicios y objetivos del sistema'],
+  consola:['Consola de decisiones','Envía transacciones a la API de scoring y revisa la respuesta'],
+  casos:['Cola de revisión','Casos generados por decisiones review y block, con su explicación'],
+  modelo:['Modelo','Calidad del clasificador XGBoost en el conjunto de prueba'],
+  rendimiento:['Rendimiento','Latencia y capacidad medidas con Locust en esta instancia'],
+  seguridad:['Seguridad','Controles verificados desde Internet contra el despliegue'],
+  infra:['Infraestructura','Componentes desplegados en AWS'],
+};
+function route() {
+  const v = VIEWS[location.hash.slice(1)] ? location.hash.slice(1) : 'resumen';
+  document.querySelectorAll('.view').forEach(s => s.classList.toggle('active', s.dataset.view === v));
+  document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('active', a.dataset.nav === v));
+  $('#view-title').textContent = VIEWS[v][0]; $('#view-sub').textContent = VIEWS[v][1];
+  document.title = VIEWS[v][0] + ' · Escudo Digital';
+  requestAnimationFrame(drawAll);
 }
-estado(); setInterval(estado, 10000);
+addEventListener('hashchange', route);
 
-/* 2. Probar */
-const keyIn = $('#key');
-keyIn.value = sessionStorage.getItem('escudo_key') || '';
-const keyEstado = () => $('#key-estado').textContent = keyIn.value ? 'Clave cargada en esta pestaña.' : 'Sin clave.';
-keyEstado();
-$('#key-guardar').onclick = () => { sessionStorage.setItem('escudo_key', keyIn.value.trim()); keyEstado(); };
-let muestraActual = 'legit';
-function cargarMuestra(m) { muestraActual = m; $('#payload').value = JSON.stringify(MUESTRAS[m], null, 2); }
-document.querySelectorAll('button[data-m]').forEach(b => b.onclick = () => cargarMuestra(b.dataset.m));
-cargarMuestra('legit');
+/* ---------- Clock ---------- */
+const tick = () => { $('#clock').textContent = hhmmss(new Date()) + ' UTC'; }; tick(); setInterval(tick, 1000);
 
-const hist = [];
-function pintarHistorial() {
-  $('#historial').innerHTML = hist.map(h => `<tr><td>${h.hora}</td><td>${esc(h.m)}</td><td>${h.http}</td><td>${esc(h.decision||'—')}</td><td>${esc(h.mode||'—')}</td><td>${h.ms}</td></tr>`).join('');
+/* ---------- API key ---------- */
+const getKey = () => sessionStorage.getItem('escudo_key') || '';
+const keyLabel = () => { $('#key-label').textContent = getKey() ? 'Clave API cargada' : 'Sin clave API'; };
+$('#key-btn').onclick = () => { $('#key-in').value = getKey(); $('#key-dlg').showModal(); };
+$('#key-dlg').addEventListener('close', () => {
+  const v = $('#key-dlg').returnValue;
+  if (v === 'save') sessionStorage.setItem('escudo_key', $('#key-in').value.trim());
+  if (v === 'clear') sessionStorage.removeItem('escudo_key');
+  $('#key-in').value = ''; keyLabel();
+});
+$('#key-in').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('#key-dlg').close('save'); } });
+keyLabel();
+
+/* ---------- Charts (single series; hover tooltip) ---------- */
+function niceMax(v) { if (v <= 0) return 1; const p = Math.pow(10, Math.floor(Math.log10(v))); for (const m of [1, 2, 2.5, 5, 10]) if (m * p >= v) return m * p; return 10 * p; }
+function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+
+function lineChart(host, points, opts) {
+  host.innerHTML = ''; const W = host.clientWidth || 600, H = opts.height || 220, m = {t:22, r:14, b:26, l:44};
+  const svg = el('svg', {viewBox:`0 0 ${W} ${H}`, height:H, role:'img', 'aria-label':opts.label}, host);
+  const tip = document.createElement('div'); tip.className = 'tip'; host.appendChild(tip);
+  const iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const okVals = points.filter(p => p.ok).map(p => p.v);
+  const ymax = niceMax(Math.max(10, ...okVals) * 1.15);
+  const n = opts.capacity, x = i => m.l + (n <= 1 ? 0 : i * iw / (n - 1)), y = v => m.t + ih - (v / ymax) * ih;
+  const ax = el('g', {class:'axis'}, svg);
+  for (let k = 0; k <= 4; k++) { const v = ymax * k / 4, yy = y(v); el('line', {x1:m.l, x2:W - m.r, y1:yy, y2:yy, class:'grid-line'}, ax); const t = el('text', {x:m.l - 8, y:yy + 4, 'text-anchor':'end'}, ax); t.textContent = fmt(v, 0); }
+  const tl = el('text', {x:m.l, y:H - 6}, ax); tl.textContent = '−5 min'; const tr = el('text', {x:W - m.r, y:H - 6, 'text-anchor':'end'}, ax); tr.textContent = 'ahora';
+  const unit = el('text', {x:m.l - 8, y:9, 'text-anchor':'end'}, ax); unit.textContent = 'ms';
+  if (!points.length) { const t = el('text', {x:W/2, y:H/2, 'text-anchor':'middle'}, ax); t.textContent = 'Esperando lecturas…'; return; }
+  const off = n - points.length, segs = []; let cur = [];
+  points.forEach((p, i) => { if (p.ok) cur.push([x(i + off), y(p.v)]); else { if (cur.length) segs.push(cur); cur = []; } });
+  if (cur.length) segs.push(cur);
+  segs.forEach(s => {
+    if (s.length > 1) el('path', {d:`M${s[0][0]},${m.t + ih} L` + s.map(q => q.join(',')).join(' L') + ` L${s[s.length - 1][0]},${m.t + ih} Z`, fill:'var(--accent)', 'fill-opacity':.12}, svg);
+    el('path', {d:'M' + s.map(q => q.join(',')).join(' L'), fill:'none', stroke:'var(--accent)', 'stroke-width':2, 'stroke-linejoin':'round', 'stroke-linecap':'round'}, svg);
+  });
+  points.forEach((p, i) => { if (!p.ok) el('circle', {cx:x(i + off), cy:m.t + ih - 4, r:4, fill:'var(--critical)', stroke:'var(--panel)', 'stroke-width':2}, svg); });
+  const last = points[points.length - 1]; if (last.ok) el('circle', {cx:x(points.length - 1 + off), cy:y(last.v), r:4, fill:'var(--accent)', stroke:'var(--panel)', 'stroke-width':2}, svg);
+  const cross = el('line', {y1:m.t, y2:m.t + ih, stroke:'var(--text-3)', 'stroke-dasharray':'3 3', opacity:0}, svg);
+  const dot = el('circle', {r:4.5, fill:'var(--accent)', stroke:'var(--panel)', 'stroke-width':2, opacity:0}, svg);
+  const hit = el('rect', {x:m.l, y:m.t, width:iw, height:ih, fill:'transparent'}, svg);
+  hit.addEventListener('mousemove', ev => {
+    const r = svg.getBoundingClientRect(), px = (ev.clientX - r.left) * W / r.width;
+    let i = Math.round((px - m.l) / (iw / (n - 1))) - off; i = Math.max(0, Math.min(points.length - 1, i));
+    const p = points[i], xx = x(i + off); cross.setAttribute('x1', xx); cross.setAttribute('x2', xx); cross.setAttribute('opacity', 1);
+    if (p.ok) { dot.setAttribute('cx', xx); dot.setAttribute('cy', y(p.v)); dot.setAttribute('opacity', 1); } else dot.setAttribute('opacity', 0);
+    tip.innerHTML = `<b>${p.ok ? fmt(p.v, 0) + ' ms' : 'Sin respuesta'}</b><br><span class="note">${hhmmss(p.t)} UTC</span>`;
+    tip.style.left = (xx * r.width / W) + 'px'; tip.style.top = ((p.ok ? y(p.v) : m.t + ih) * r.height / H) + 'px'; tip.style.opacity = 1;
+  });
+  hit.addEventListener('mouseleave', () => { tip.style.opacity = 0; cross.setAttribute('opacity', 0); dot.setAttribute('opacity', 0); });
 }
-async function enviar(etiqueta, payloadObj, conClave = true) {
-  const box = $('#resultado'); box.style.display = 'block';
-  payloadObj.transaction_id = 'ui-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-  $('#payload').value = JSON.stringify(payloadObj, null, 2);
-  const headers = {'Content-Type':'application/json'};
-  const k = (sessionStorage.getItem('escudo_key') || keyIn.value).trim();
-  if (conClave && k) headers['X-API-Key'] = k;
+
+function hbarChart(host, rows, opts) {
+  host.innerHTML = ''; const W = host.clientWidth || 600, bh = 30, gap = 26, m = {t:opts.refs ? 22 : 6, r:70, b:24, l:opts.labelW || 110};
+  const H = m.t + rows.length * (bh + gap) - gap + m.b, iw = W - m.l - m.r;
+  const svg = el('svg', {viewBox:`0 0 ${W} ${H}`, height:H, role:'img', 'aria-label':opts.label}, host);
+  const tip = document.createElement('div'); tip.className = 'tip'; host.appendChild(tip);
+  const xmax = opts.max || niceMax(Math.max(...rows.map(r => r.v), ...(opts.refs || []).map(r => r.v)) * 1.05);
+  const x = v => m.l + (v / xmax) * iw, ax = el('g', {class:'axis'}, svg), ih = rows.length * (bh + gap) - gap;
+  for (let k = 0; k <= 4; k++) { const v = xmax * k / 4; el('line', {x1:x(v), x2:x(v), y1:m.t, y2:m.t + ih, class:'grid-line'}, ax); const t = el('text', {x:x(v), y:H - 6, 'text-anchor':'middle'}, ax); t.textContent = opts.tick ? opts.tick(v) : fmt(v, 0); }
+  rows.forEach((r, i) => {
+    const yy = m.t + i * (bh + gap), w = Math.max(2, x(r.v) - m.l);
+    const lab = el('text', {x:m.l - 10, y:yy + bh / 2 + 4, 'text-anchor':'end', fill:'var(--text-2)', 'font-size':12.5}, svg); lab.textContent = r.label;
+    const rr = Math.min(4, w / 2);
+    el('path', {d:`M${m.l},${yy} H${m.l + w - rr} Q${m.l + w},${yy} ${m.l + w},${yy + rr} V${yy + bh - rr} Q${m.l + w},${yy + bh} ${m.l + w - rr},${yy + bh} H${m.l} Z`, fill:'var(--accent)'}, svg);
+    const val = el('text', {x:m.l + w + 8, y:yy + bh / 2 + 4, fill:'var(--text)', 'font-size':12.5, 'font-weight':600}, svg); val.textContent = opts.fmt(r.v);
+    const hit = el('rect', {x:0, y:yy - gap / 2, width:W, height:bh + gap, fill:'transparent'}, svg);
+    hit.addEventListener('mousemove', ev => { const b = svg.getBoundingClientRect(); tip.innerHTML = r.tip; tip.style.left = ((ev.clientX - b.left)) + 'px'; tip.style.top = ((yy) * b.height / H) + 'px'; tip.style.opacity = 1; });
+    hit.addEventListener('mouseleave', () => tip.style.opacity = 0);
+  });
+  (opts.refs || []).forEach(rf => {
+    el('line', {x1:x(rf.v), x2:x(rf.v), y1:m.t - 6, y2:m.t + ih + 4, stroke:'var(--text-2)', 'stroke-width':1.2, 'stroke-dasharray':'4 3'}, svg);
+    const t = el('text', {x:x(rf.v) + 4, y:m.t - 9, fill:'var(--text-2)', 'font-size':11.5}, svg); t.textContent = rf.label;
+  });
+}
+
+/* ---------- Live health ---------- */
+const CAP = 60, hist = [], up = {gateway:[0,0], redis:[0,0], rabbitmq:[0,0], grpc:[0,0]}, lastLat = {};
+const SVCS = [
+  ['gateway','API · Gateway','Nginx + scoring-api (HTTPS)'],
+  ['redis','Redis','Feature store en línea'],
+  ['rabbitmq','RabbitMQ','Bus de eventos fraud.events'],
+  ['grpc','Modelo · gRPC','model-service (XGBoost)'],
+];
+let lastState = null;
+async function poll() {
+  const t0 = performance.now(); let ok = false, checks = {};
+  try { const r = await fetch('/readyz', {cache:'no-store'}); const d = await r.json(); checks = d.checks || {}; ok = r.ok && d.ready; } catch (e) { checks = {}; }
+  const ms = performance.now() - t0, reached = Object.keys(checks).length > 0;
+  hist.push({t:new Date(), v:ms, ok:reached}); if (hist.length > CAP) hist.shift();
+  const state = {gateway:reached, redis:!!checks.redis, rabbitmq:!!checks.rabbitmq, grpc:!!checks.grpc};
+  for (const k in state) { up[k][1]++; if (state[k]) up[k][0]++; }
+  lastLat.gateway = reached ? ms : null; lastState = state;
+  renderHealth(ok);
+}
+function renderHealth(allOk) {
+  const g = $('#global');
+  const down = SVCS.filter(([k]) => !lastState[k]).map(s => s[1]);
+  g.innerHTML = allOk ? '<span class="dot good"></span><span>Todos los servicios operativos</span>'
+                      : `<span class="dot critical"></span><span>${down.length ? 'Degradado: ' + esc(down.join(', ')) : 'Sin respuesta'}</span>`;
+  $('#svc-grid').innerHTML = SVCS.map(([k, name, role]) => {
+    const okk = lastState[k], [a, b] = up[k];
+    return `<div class="panel svc"><div class="top"><span class="name">${name}</span>${chip(okk ? 'good' : 'critical', okk ? 'Operativo' : 'Caído')}</div>
+      <div class="role">${role}</div>
+      <div class="stats"><div><b class="num">${fmt(a / b * 100, 1)} %</b>disponibilidad en la sesión</div><div><b class="num">${b}</b>lecturas</div>${k === 'gateway' ? `<div><b class="num">${lastLat.gateway == null ? '—' : fmt(lastLat.gateway, 0) + ' ms'}</b>última respuesta</div>` : ''}</div></div>`;
+  }).join('');
+  if (document.querySelector('[data-view=resumen]').classList.contains('active')) drawLat();
+}
+const drawLat = () => lineChart($('#lat-chart'), hist, {capacity:CAP, height:230, label:'Tiempo de respuesta del gateway en los últimos 5 minutos'});
+
+/* ---------- Console ---------- */
+let sample = 'legit';
+const setSample = m => { sample = m; document.querySelectorAll('#samples button').forEach(b => b.classList.toggle('on', b.dataset.m === m)); $('#payload').value = JSON.stringify(MUESTRAS[m], null, 2); };
+document.querySelectorAll('#samples button').forEach(b => b.onclick = () => setSample(b.dataset.m));
+setSample('legit');
+const SAMPLE_LABEL = {legit:'Legítima', gray:'Zona gris', fraud:'Fraude', nokey:'Sin clave', pan:'Con número de tarjeta'};
+const log = [];
+function renderLog() {
+  const rows = log.map(h => `<tr><td class="mono">${h.hora}</td><td class="mono">${esc(h.tx)}</td><td>${esc(SAMPLE_LABEL[h.m] || h.m)}</td><td class="r">${h.http}</td>
+    <td>${h.decision ? chip(DEC[h.decision][0], DEC[h.decision][1]) : chip('neutral', 'rechazada')}</td><td>${h.mode ? `<span class="tag">${esc(h.mode)}</span>` : '—'}</td><td class="r">${h.ms} ms</td></tr>`).join('');
+  $('#log').innerHTML = rows || '<tr><td colspan="7" class="empty">Sin registros.</td></tr>';
+  const c = {approve:0, review:0, block:0}; log.forEach(h => { if (c[h.decision] != null) c[h.decision]++; });
+  $('#sess-counts').innerHTML = ['approve', 'review', 'block'].map(k => `<div class="panel kpi" style="background:var(--panel-2)"><div class="lbl">${chip(DEC[k][0], DEC[k][1])}</div><div class="val">${c[k]}</div></div>`).join('');
+  $('#sess-feed').innerHTML = log.slice(0, 5).map(h => `<tr><td class="mono" style="color:var(--text-3)">${h.hora}</td><td>${esc(SAMPLE_LABEL[h.m] || h.m)}</td><td>${h.decision ? chip(DEC[h.decision][0], DEC[h.decision][1]) : chip('neutral', 'HTTP ' + h.http)}</td><td class="r">${h.ms} ms</td></tr>`).join('')
+    || '<tr><td class="empty">Sin transacciones enviadas en esta sesión.</td></tr>';
+}
+renderLog();
+async function send(m, obj, withKey = true) {
+  obj.transaction_id = 'web-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 6);
+  $('#payload').value = JSON.stringify(obj, null, 2);
+  const headers = {'Content-Type':'application/json'}; if (withKey && getKey()) headers['X-API-Key'] = getKey();
   const t0 = performance.now(); let http = 0, body = {};
-  try { const r = await fetch('/v1/score', {method:'POST', headers, body:JSON.stringify(payloadObj)}); http = r.status; body = await r.json().catch(() => ({})); }
-  catch (e) { body = {error: String(e)}; }
-  const ms = Math.round(performance.now() - t0);
-  const cls = http === 200 ? ({approve:'ok', review:'warn', block:'bad'}[body.decision] || 'ok') : 'bad';
-  box.innerHTML = `<div class="decision pill ${cls}" style="font-size:22px">${esc(body.decision || 'HTTP ' + http)}</div>
-    <div class="row"><span>HTTP <b>${http}</b></span><span>Modo <b>${esc(body.mode || '—')}</b></span><span>Latencia medida en el navegador <b>${ms} ms</b></span></div>
-    <pre>${esc(JSON.stringify(body, null, 2))}</pre>`;
-  hist.unshift({hora:new Date().toLocaleTimeString('es-CL'), m:etiqueta, http, decision:body.decision, mode:body.mode, ms}); hist.splice(12); pintarHistorial();
+  try { const r = await fetch('/v1/score', {method:'POST', headers, body:JSON.stringify(obj)}); http = r.status; body = await r.json().catch(() => ({})); } catch (e) { body = {error:String(e)}; }
+  const ms = Math.round(performance.now() - t0), d = DEC[body.decision];
+  const msg = {401:'Autenticación requerida: falta la clave o no es válida.', 403:'El rol de la clave no permite esta operación.', 422:'Solicitud rechazada por los guardrails de entrada (no se registra el contenido).', 429:'Límite de tasa alcanzado en el gateway.'}[http];
+  $('#resp-meta').textContent = `HTTP ${http} · ${ms} ms`;
+  $('#resp').innerHTML = (d
+      ? `<div class="verdict ${d[0]}"><div class="big">${d[1]}</div><div>${chip(d[0], {approve:'Aprobada', review:'A revisión', block:'Bloqueada'}[body.decision])}<div class="note" style="margin-top:4px">${body.mode === 'model' ? 'Decidida por el modelo' : 'Decidida por reglas (fallback)'}</div></div></div>`
+      : `<div class="verdict critical"><div class="big">HTTP ${http}</div><div class="note">${esc(msg || 'Respuesta inesperada')}</div></div>`)
+    + `<dl class="kv"><dt>Transacción</dt><dd class="mono">${esc(obj.transaction_id)}</dd><dt>Modo</dt><dd>${esc(body.mode || '—')}</dd><dt>Latencia</dt><dd>${ms} ms (navegador ↔ AWS)</dd></dl>`
+    + `<pre class="raw">${esc(JSON.stringify(body, null, 2))}</pre>`;
+  log.unshift({hora:hhmmss(new Date()), tx:obj.transaction_id, m, http, decision:d ? body.decision : null, mode:body.mode, ms}); log.splice(25); renderLog();
 }
-$('#enviar').onclick = () => { let o; try { o = JSON.parse($('#payload').value); } catch (e) { alert('El JSON no es válido: ' + e.message); return; } enviar(muestraActual, o); };
-$('#t-sinclave').onclick = () => enviar('sin clave', structuredClone(MUESTRAS.legit), false);
-$('#t-pan').onclick = () => { const o = structuredClone(MUESTRAS.legit); o.card_token = '4111 1111 1111 1111'; enviar('con PAN', o); };
+$('#send').onclick = () => { let o; try { o = JSON.parse($('#payload').value); } catch (e) { alert('El JSON no es válido: ' + e.message); return; } send(sample, o); };
+$('#t-nokey').onclick = () => send('nokey', structuredClone(MUESTRAS.legit), false);
+$('#t-pan').onclick = () => { const o = structuredClone(MUESTRAS.legit); o.card_token = '4111 1111 1111 1111'; send('pan', o); };
 
-/* 3. Casos */
-$('#casos-cargar').onclick = async () => {
-  const k = (sessionStorage.getItem('escudo_key') || keyIn.value).trim(), msg = $('#casos-msg'), tb = $('#casos-tabla');
-  msg.textContent = 'Consultando…';
-  const r = await fetch('/v1/cases?status=pending', {headers: k ? {'X-API-Key':k} : {}});
-  if (r.status === 401 || r.status === 403) { msg.textContent = 'HTTP ' + r.status + ': hace falta una clave con rol analyst o supervisor.'; tb.innerHTML = '<tr><td colspan="6" class="note">Sin acceso.</td></tr>'; return; }
-  const d = await r.json(); msg.textContent = d.length + ' caso(s) pendiente(s).';
-  tb.innerHTML = d.length ? d.map(c => {
-    const v = (c.shap && c.shap.values) ? Object.entries(c.shap.values).sort((a,b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0,3).map(([n,x]) => `${n} (${x>0?'+':''}${num(x,2)})`).join(', ') : '—';
-    return `<tr><td>${c.id}</td><td>${esc(c.transaction_id)}</td><td>${esc(c.decision||'—')}</td><td>${esc(c.mode||'—')}</td><td>${esc(c.model_version||'—')}</td><td>${esc(v)}</td></tr>`; }).join('')
-    : '<tr><td colspan="6" class="note">No hay casos pendientes. Envía una muestra «Zona gris» o «Fraude evidente» y vuelve a cargar.</td></tr>';
+/* ---------- Cases ---------- */
+$('#cases-load').onclick = async () => {
+  const meta = $('#cases-meta'), tb = $('#cases'); meta.textContent = 'Consultando…';
+  let r; try { r = await fetch('/v1/cases?status=pending&limit=100', {headers:getKey() ? {'X-API-Key':getKey()} : {}}); } catch (e) { meta.textContent = 'Error de red'; return; }
+  if (r.status === 401 || r.status === 403) { meta.textContent = `HTTP ${r.status}: usa una clave con rol analyst o supervisor`; tb.innerHTML = '<tr><td colspan="7" class="empty">Sin acceso a la cola.</td></tr>'; return; }
+  const d = await r.json(); meta.textContent = `${d.length} caso(s) pendiente(s) · ${hhmmss(new Date())} UTC`;
+  tb.innerHTML = d.map(c => {
+    let shap = '<span class="note">calculando…</span>';
+    if (c.shap && c.shap.values) {
+      const top = Object.entries(c.shap.values).sort((a, b) => Math.abs(b[1]) - Math.abs(a[1])).slice(0, 3), mx = Math.max(...top.map(t => Math.abs(t[1])), 1e-9);
+      shap = '<div class="shap">' + top.map(([n, v]) => `<div class="r"><span class="mono">${esc(n)}</span><span class="track"><i style="left:0;width:${Math.abs(v) / mx * 100}%;background:${v > 0 ? 'var(--critical)' : 'var(--accent)'}"></i></span><span class="mono" style="text-align:right">${v > 0 ? '+' : ''}${fmt(v, 2)}</span></div>`).join('') + '</div>';
+    }
+    const dd = DEC[c.decision];
+    return `<tr><td class="r mono">${c.id}</td><td class="mono">${esc(c.transaction_id)}</td><td>${dd ? chip(dd[0], dd[1]) : '—'}</td><td>${c.mode ? `<span class="tag">${esc(c.mode)}</span>` : '—'}</td><td>${esc(c.model_version || '—')}</td><td class="mono" style="color:var(--text-2)">${c.created_at ? esc(utc(new Date(c.created_at))) : '—'}</td><td>${shap}</td></tr>`;
+  }).join('') || '<tr><td colspan="7" class="empty">No hay casos pendientes. Envía una transacción de zona gris o fraude desde la consola.</td></tr>';
 };
 
-/* 5-7. Evidencia */
-const tabla = (id, filas) => $(id).innerHTML = filas.map(([a,b]) => `<tr><th>${a}</th><td>${b}</td></tr>`).join('');
-(async () => {
-  try {
-    const m = await getJSON('/evidencia/metrics.json'); const c = m['at_0.7'].confusion_matrix;
-    $('#modelo-kpis').innerHTML = kpi(num(m.auc_pr,4),'AUC-PR') + kpi(num(m.auc_roc,4),'AUC-ROC') + kpi(pct(m.recall_at_1pct_fpr,1),'Recall con 1 % de falsos positivos') +
-      kpi(pct(m.decisions.fraude_efectivo,3),'Fraude efectivo') + kpi(pct(m.decisions.falsos_positivos,1),'Falsos positivos (de los bloqueos)') + kpi(esc(m.model_version),'Versión del modelo (champion)');
-    tabla('#matriz', [['Legítimas aprobadas (TN)', c.tn],['Legítimas bloqueadas (FP)', c.fp],['Fraudes no detectados (FN)', c.fn],['Fraudes bloqueados (TP)', c.tp],['Precisión', pct(m['at_0.7'].precision,1)],['Recall', pct(m['at_0.7'].recall,1)],['F1', num(m['at_0.7'].f1,3)]]);
-    tabla('#decisiones', [['approve', m.decisions.approve],['review', m.decisions.review],['block', m.decisions.block],['Partición train / val / test', `${m.split.train.rows} / ${m.split.val.rows} / ${m.split.test.rows}`]]);
-  } catch (e) { $('#modelo-kpis').innerHTML = kpi('—', 'metrics.json no disponible'); }
-  try {
-    const j = await getJSON('/evidencia/sagemaker_job.json'), e = await getJSON('/evidencia/sagemaker_endpoint.json');
-    $('#sm-kpis').innerHTML = kpi(j.status,'Training Job · ' + esc(j.instance_type)) + kpi(j.training_time_seconds + ' s','Tiempo de entrenamiento') + kpi('USD ' + num(j.estimated_cost_usd,3),'Costo estimado del entrenamiento') +
-      kpi(num(j.metrics.auc_pr,4),'AUC-PR en SageMaker') + kpi(num(e.time_to_in_service_seconds,0) + ' s','Endpoint Serverless: tiempo hasta InService') + kpi(num(e.cold_start_ms,0) + ' ms','Primera invocación (arranque en frío)') +
-      kpi(num(e.warm_latency_ms.p50,0) + ' ms','Latencia p50 con endpoint caliente') + kpi('USD ' + num(e.estimated_cost_usd,4),'Costo estimado de la prueba del endpoint');
-    $('#sm-nota').textContent = 'Los costos son estimaciones con tarifa de lista. El endpoint de prueba se eliminó al terminar (' + (e.deleted_after_test ? 'confirmado' : 'revisar') + ').';
-  } catch (e) { $('#sm-kpis').innerHTML = kpi('—', 'datos de SageMaker no disponibles'); }
-  try {
-    const t = await getJSON('/evidencia/evidence_tables.json');
-    $('#cargas-tabla').innerHTML = t.pruebas_de_carga.map(r => `<tr><th>${esc(r.escenario)}</th><td>${num(r.tps_objetivo)}</td><td>${num(r.tps_real)}</td><td>${r.p50_ms}</td><td>${r.p95_ms}</td><td>${r.p99_ms}</td><td>${num(r.error_pct,2)}</td><td>${num(r.fallback_pct,2)}</td></tr>`).join('');
-    const p = t.presupuesto_de_latencia;
-    tabla('#presupuesto', [['API total', num(p.api_total_p99_ms)],['Redis', num(p.redis_p99_ms)],['Llamada gRPC', num(p.grpc_call_p99_ms)],['Inferencia del modelo', num(p.inferencia_modelo_p99_ms)],['Presupuesto interno EP2', p.presupuesto_ep2_ms.interno_total]]);
-  } catch (e) { $('#cargas-tabla').innerHTML = '<tr><td colspan="8" class="note">evidence_tables.json no disponible</td></tr>'; }
-  try {
-    const g = await getJSON('/evidencia/grpc_bench.json');
-    tabla('#grpc', [['Inferencia p50 / p95 / p99 (ms)', [g.inference_ms.p50,g.inference_ms.p95,g.inference_ms.p99].map(x => num(x,2)).join(' / ')],['Ida y vuelta p99 (ms)', num(g.roundtrip_ms.p99,2)],['Meta de inferencia p99', g.goal_inference_p99_ms + ' ms · ' + (g.inference_p99_ok ? 'cumple' : 'no cumple')],['Paridad con el modelo entrenado', g.parity_ok ? 'exacta (diferencia ' + g.score_parity_max_abs_diff + ')' : 'no cumple']]);
-  } catch (e) {}
-  try {
-    const x = new DOMParser().parseFromString(await (await fetch('/evidencia/pytest_report.xml')).text(), 'text/xml').querySelector('testsuite');
-    const n = +x.getAttribute('tests'), f = +x.getAttribute('failures'), er = +x.getAttribute('errors'), s = +x.getAttribute('skipped');
-    $('#pruebas-kpis').innerHTML = kpi(`<span class="pill ${f+er===0?'ok':'bad'}">${n - f - er - s} de ${n}</span>`,'Pruebas pytest aprobadas') + kpi(num(x.getAttribute('time'),0) + ' s','Duración de la corrida en AWS');
-  } catch (e) { $('#pruebas-kpis').innerHTML = kpi('—','pytest_report.xml no disponible'); }
-  try { $('#seguridad').textContent = await (await fetch('/evidencia/security_check.txt')).text(); } catch (e) { $('#seguridad').textContent = 'security_check.txt no disponible'; }
-})();
+/* ---------- Evidence ---------- */
+const EV = {};
+const kpi = (lbl, val, sub) => `<div class="panel kpi"><div class="lbl">${lbl}</div><div class="val">${val}</div>${sub ? `<div class="sub">${sub}</div>` : ''}</div>`;
+const GOAL = { caso_p99:90, ep2_p99:200, inf_p99:15, fp_max:0.05 };
+const SCEN = [['nominal','Nominal'], ['high','Carga alta'], ['peak','Pico']];
+
+async function loadEvidence() {
+  const get = async (k, p) => { try { EV[k] = await getJSON(p); } catch (e) { EV[k] = null; } };
+  await Promise.all([get('m', '/evidencia/metrics.json'), get('sj', '/evidencia/sagemaker_job.json'), get('se', '/evidencia/sagemaker_endpoint.json'),
+    get('g', '/evidencia/grpc_bench.json'), get('t', '/evidencia/evidence_tables.json'),
+    ...SCEN.map(([k]) => get('l_' + k, `/evidencia/locust_${k}_summary.json`))]);
+  try { const x = new DOMParser().parseFromString(await (await fetch('/evidencia/pytest_report.xml')).text(), 'text/xml').querySelector('testsuite');
+        EV.py = {n:+x.getAttribute('tests'), f:+x.getAttribute('failures') + +x.getAttribute('errors'), s:+x.getAttribute('skipped'), time:+x.getAttribute('time'), ts:x.getAttribute('timestamp')}; } catch (e) { EV.py = null; }
+  try { EV.sec = await (await fetch('/evidencia/security_check.txt')).text(); } catch (e) { EV.sec = null; }
+  renderEvidence();
+}
+
+function renderEvidence() {
+  const {m, sj, se, g, py} = EV, L = k => EV['l_' + k];
+  if (m) $('#side-model').textContent = 'Modelo: ' + m.model_version + ' (champion)';
+  // Resumen KPIs
+  const high = L('high'), nom = L('nominal'), peak = L('peak');
+  $('#kpi-grid').innerHTML =
+    kpi('AUC-PR del modelo', m ? fmt(m.auc_pr, 3) : '—', m ? 'recall ' + pct(m.recall_at_1pct_fpr) + ' con 1 % de FPR' : '') +
+    kpi('Fraude efectivo', m ? pct(m.decisions.fraude_efectivo, 3) : '—', 'fraudes aprobados / total') +
+    kpi('Capacidad sin errores', high ? fmt(high.achieved_tps, 1) + ' TPS' : '—', high ? 'p99 ' + fmt(high.p99_ms, 0) + ' ms · error ' + fmt(high.error_pct, 2) + ' %' : '') +
+    kpi('Pruebas automatizadas', py ? `${py.n - py.f - py.s} / ${py.n}` : '—', py ? (py.f ? py.f + ' con fallos' : 'todas aprobadas') : '');
+  // SLOs
+  const slo = [];
+  const row = (obj, meta, val, ok, warnTxt) => slo.push(`<tr><td>${obj}</td><td style="color:var(--text-2)">${meta}</td><td class="r">${val}</td><td>${ok === null ? chip('neutral', 'sin datos') : ok ? chip('good', 'Cumple') : chip('critical', warnTxt || 'No cumple')}</td></tr>`);
+  if (g) row('Inferencia del modelo (p99)', '≤ ' + GOAL.inf_p99 + ' ms', fmt(g.inference_ms.p99, 2) + ' ms', g.inference_ms.p99 <= GOAL.inf_p99);
+  if (nom) row('Latencia de la API a carga nominal, 2,3 TPS (p99)', '< ' + GOAL.caso_p99 + ' ms (Caso)', fmt(nom.p99_ms, 0) + ' ms', nom.p99_ms < GOAL.caso_p99);
+  if (high) { row('Latencia a carga alta, 100 TPS (p99)', '< ' + GOAL.caso_p99 + ' ms (Caso)', fmt(high.p99_ms, 0) + ' ms', high.p99_ms < GOAL.caso_p99);
+              row('Latencia a carga alta, 100 TPS (p99)', '< ' + GOAL.ep2_p99 + ' ms (diseño EP2)', fmt(high.p99_ms, 0) + ' ms', high.p99_ms < GOAL.ep2_p99); }
+  if (peak) row('Pico de 1.000 TPS sin errores', 'error < 0,5 %', fmt(peak.error_pct, 1) + ' % error', peak.error_pct < 0.5, 'No sostiene');
+  if (m) row('Falsos positivos sobre los bloqueos', '< 5 %', pct(m.decisions.falsos_positivos), m.decisions.falsos_positivos < GOAL.fp_max);
+  if (py) row('Pruebas automatizadas', 'todas aprobadas', `${py.n - py.f - py.s} / ${py.n}`, py.f === 0);
+  $('#slo').innerHTML = slo.join('') || '<tr><td colspan="4" class="empty">Sin evidencia disponible.</td></tr>';
+
+  // Modelo
+  if (m) {
+    const a = m['at_0.7'], c = a.confusion_matrix;
+    $('#model-kpis').innerHTML = kpi('AUC-PR', fmt(m.auc_pr, 4), 'métrica principal (clases desbalanceadas)') + kpi('AUC-ROC', fmt(m.auc_roc, 4)) +
+      kpi('Recall con 1 % de FPR', pct(m.recall_at_1pct_fpr)) + kpi('Falsos positivos', pct(m.decisions.falsos_positivos), 'legítimas bloqueadas / bloqueos');
+    $('#cm').innerHTML = `<div class="h"></div><div class="h">Predicho: legítima</div><div class="h">Predicho: fraude</div>
+      <div class="h">Real: legítima</div><div class="c ok"><b>${fmt(c.tn, 0)}</b><span>verdaderos negativos</span></div><div class="c"><b>${fmt(c.fp, 0)}</b><span>falsos positivos</span></div>
+      <div class="h">Real: fraude</div><div class="c"><b>${fmt(c.fn, 0)}</b><span>fraudes no detectados</span></div><div class="c ok"><b>${fmt(c.tp, 0)}</b><span>fraudes bloqueados</span></div>`;
+    const tot = m.decisions.approve + m.decisions.review + m.decisions.block;
+    $('#dec').innerHTML = [['approve', 'puntaje < 0,3'], ['review', '0,3 – 0,7'], ['block', 'puntaje > 0,7']].map(([k, r]) => `<tr><td>${chip(DEC[k][0], DEC[k][1])}</td><td class="mono" style="color:var(--text-2)">${r}</td><td class="r">${fmt(m.decisions[k], 0)}</td><td class="r">${fmt(m.decisions[k] / tot * 100, 2)} %</td></tr>`).join('');
+    $('#split-note').textContent = `Partición estratificada 70/15/15: ${fmt(m.split.train.rows, 0)} entrenamiento · ${fmt(m.split.val.rows, 0)} validación · ${fmt(m.split.test.rows, 0)} prueba (${m.split.test.frauds} fraudes).`;
+    if (sj) {
+      const s = sj.metrics, sa = s['at_0.7'];
+      $('#cmp').innerHTML = [['AUC-PR', fmt(m.auc_pr, 4), fmt(s.auc_pr, 4)], ['AUC-ROC', fmt(m.auc_roc, 4), fmt(s.auc_roc, 4)], ['Precisión (umbral 0,7)', pct(a.precision), pct(sa.precision)],
+        ['Recall (umbral 0,7)', pct(a.recall), pct(sa.recall)], ['F1 (umbral 0,7)', fmt(a.f1, 3), fmt(sa.f1, 3)]].map(r => `<tr><td>${r[0]}</td><td class="r">${r[1]}</td><td class="r">${r[2]}</td></tr>`).join('');
+    }
+  }
+  if (sj && se) $('#sm-kpis').innerHTML = kpi('Training Job', esc(sj.status), esc(sj.instance_type) + ' · ' + sj.training_time_seconds + ' s') + kpi('Costo del entrenamiento', 'USD ' + fmt(sj.estimated_cost_usd, 3), 'estimado con tarifa de lista') +
+    kpi('Endpoint Serverless', fmt(se.cold_start_ms, 0) + ' ms', 'arranque en frío · p50 caliente ' + fmt(se.warm_latency_ms.p50, 0) + ' ms') + kpi('Estado del endpoint', se.deleted_after_test ? 'Eliminado' : 'Activo', 'tras medir, para no generar costo');
+
+  // Rendimiento
+  const loads = SCEN.map(([k, l]) => [l, L(k)]).filter(r => r[1]);
+  EV.p99 = loads.map(([l, s]) => ({label:l, v:s.p99_ms, tip:`<b>${l}</b><br>p50 ${fmt(s.p50_ms, 0)} · p95 ${fmt(s.p95_ms, 0)} · p99 ${fmt(s.p99_ms, 0)} ms<br>${fmt(s.achieved_tps, 1)} TPS · error ${fmt(s.error_pct, 1)} %`}));
+  $('#load').innerHTML = loads.map(([l, s]) => `<tr><td><b>${l}</b></td><td class="r">${fmt(s.target_tps, 1)}</td><td class="r">${fmt(s.achieved_tps, 2)}</td><td class="r">${fmt(s.requests, 0)}</td><td class="r">${fmt(s.p50_ms, 0)} ms</td><td class="r">${fmt(s.p95_ms, 0)} ms</td><td class="r">${fmt(s.p99_ms, 0)} ms</td><td class="r">${fmt(s.error_pct, 2)} %</td><td class="r">${fmt(s.fallback_pct, 2)} %</td>
+    <td>${s.error_pct >= 0.5 ? chip('critical', 'Saturado') : s.p99_ms < GOAL.caso_p99 ? chip('good', 'Cumple') : chip('critical', 'No cumple')}</td></tr>`).join('');
+  const t = EV.t && EV.t.latencia_y_capacidad;
+  $('#cap').innerHTML = high ? `<div class="kpi" style="padding:0"><div class="lbl">Máximo sostenido sin errores</div><div class="val">${fmt(high.achieved_tps, 1)} TPS</div><div class="sub">≈ ${t ? fmt(t.volumen_diario_equivalente / 1e6, 1) : fmt(high.achieved_tps * 86400 / 1e6, 1)} millones de transacciones por día</div></div>
+    <div class="kpi" style="padding:14px 0 0"><div class="lbl">Pico de 1.000 TPS</div><div class="val">${peak ? fmt(peak.error_pct, 1) + ' %' : '—'}</div><div class="sub">de errores (502): la instancia de 2 vCPU se satura</div></div>
+    <p class="note" style="margin:14px 0 0">Para el pico hacen falta más vCPU o réplicas en otras instancias, y un generador de carga externo. Ver docs/decisiones.md.</p>` : '';
+  if (g) $('#grpc').innerHTML = [['Inferencia p50 / p95 / p99', [g.inference_ms.p50, g.inference_ms.p95, g.inference_ms.p99].map(v => fmt(v, 2)).join(' / ') + ' ms'],
+    ['Ida y vuelta p99', fmt(g.roundtrip_ms.p99, 2) + ' ms'], ['Meta de inferencia p99', '≤ ' + g.goal_inference_p99_ms + ' ms ' + chip(g.inference_p99_ok ? 'good' : 'critical', g.inference_p99_ok ? 'Cumple' : 'No cumple')],
+    ['Paridad con el modelo entrenado', g.parity_ok ? chip('good', 'Exacta') : chip('critical', 'Difiere')]].map(r => `<tr><td style="color:var(--text-2)">${r[0]}</td><td class="r">${r[1]}</td></tr>`).join('');
+  if (py) $('#tests').innerHTML = `<div class="kpi" style="padding:0"><div class="lbl">Aprobadas</div><div class="val">${py.n - py.f - py.s} / ${py.n}</div><div class="sub">${fmt(py.time, 0)} s de ejecución · ${esc(utc(new Date(py.ts)))}</div></div>
+    <p class="note" style="margin:12px 0 0">Unitarias (guardrails, Luhn, breaker, umbrales) e integración sobre el sistema levantado: TC-01 a TC-15 (aprobación, bloqueo, revisión, 401, 422, fallback, breaker, 429, DLQ, auditoría inmutable, panic, drift y rollback del canary).</p>`;
+
+  // Seguridad
+  if (EV.sec) renderSecurity(EV.sec);
+  drawAll();
+}
+
+function renderSecurity(txt) {
+  $('#sec-raw').textContent = txt;
+  const head = txt.split('\n')[0], rows = [], ports = []; let group = '';
+  for (const raw of txt.split('\n')) {
+    const l = raw.trim(); let mm;
+    if (l.startsWith('## ')) { group = l.slice(3).replace(/\(.*\)/, '').trim(); continue; }
+    if ((mm = l.match(/^(\d+) (abierto|cerrado)$/))) { ports.push([mm[1], mm[2]]); continue; }
+    if ((mm = l.match(/^(.*?)\s+->\s+(\d{3})\s+\(esperado (\d{3})/))) { rows.push([group, mm[1], mm[3], mm[2]]); continue; }
+    if ((mm = l.match(/^(tls1_\d) -> (rechazado|aceptado)/))) { rows.push([group, mm[1].replace('tls1_', 'TLS 1.'), mm[1] === 'tls1_1' ? 'rechazado' : 'aceptado', mm[2]]); continue; }
+    if ((mm = l.match(/^(X-Content-Type-Options|X-Frame-Options|Referrer-Policy|Strict-Transport-Security): (.+)$/))) { rows.push([group, 'Cabecera ' + mm[1], 'presente', mm[2].length > 28 ? mm[2].slice(0, 28) + '…' : mm[2], true]); continue; }
+    if (l === 'OK: sin campo score') rows.push([group, 'La respuesta no expone el puntaje', 'sin campo score', 'sin campo score']);
+  }
+  if (ports.length) { const open = ports.filter(p => p[1] === 'abierto').map(p => p[0]).join(', ') || 'ninguno';
+    rows.unshift(['Red', `Puertos TCP abiertos (${ports.length} revisados)`, '80, 443', open], ['Red', 'Resto de puertos: ' + ports.filter(p => !['80', '443'].includes(p[0])).map(p => p[0]).join(', '), 'cerrados', ports.filter(p => !['80', '443'].includes(p[0])).every(p => p[1] === 'cerrado') ? 'cerrados' : 'alguno abierto']); }
+  const pass = r => r[4] === true || r[2] === r[3];
+  const okN = rows.filter(pass).length;
+  $('#sec-meta').textContent = head.replace(/^Comprobación de seguridad desde Internet — /, 'Ejecutada ');
+  $('#sec').innerHTML = rows.map((r, i) => `<tr><td style="color:var(--text-3)">${i && rows[i - 1][0] === r[0] ? '' : esc(r[0])}</td><td>${esc(r[1])}</td><td class="mono">${esc(r[2])}</td><td class="mono">${esc(r[3])}</td><td>${pass(r) ? chip('good', 'Correcto') : chip('critical', 'Revisar')}</td></tr>`).join('');
+  const open = ports.filter(p => p[1] === 'abierto').map(p => p[0]);
+  $('#sec-kpis').innerHTML = kpi('Controles correctos', `${okN} / ${rows.length}`, okN === rows.length ? 'sin hallazgos' : (rows.length - okN) + ' por revisar') +
+    kpi('Puertos expuestos', open.join(' y ') || '—', `de ${ports.length} revisados`) + kpi('Autenticación', 'X-API-Key', 'roles core · analyst · supervisor') + kpi('Cifrado', 'TLS 1.2 / 1.3', 'TLS 1.1 rechazado · HSTS');
+}
+
+function drawAll() {
+  const active = document.querySelector('.view.active'); if (!active) return;
+  const v = active.dataset.view;
+  if (v === 'resumen') drawLat();
+  if (v === 'rendimiento' && EV.p99) hbarChart($('#p99-chart'), EV.p99, {label:'Latencia p99 por escenario', fmt:x => fmt(x, 0) + ' ms', labelW:90, max:400,
+    refs:[{v:GOAL.caso_p99, label:'Caso 90 ms'}, {v:GOAL.ep2_p99, label:'EP2 200 ms'}]});
+}
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(drawAll, 120); });
+
+route(); poll(); setInterval(poll, 5000); loadEvidence();
 </script>
 </body>
 </html>

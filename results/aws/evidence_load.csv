@@ -1,5 +1,4 @@
 escenario,tps_objetivo,tps_real,p50_ms,p95_ms,p99_ms,error_pct,fallback_pct,replicas_api
-Nominal,2.3,2.3,11,16,23,0.0,0.0,4
-Carga alta,100.0,100.03,12,17,21,0.0,0.0,4
+Nominal,2.3,2.3,12,24,33,0.0,0.0,2
+Carga alta,100.0,99.39,19,69,120.0,0.0,0.084,2
 Pico,1000.0,798.0,1,16,390.0,98.743,58.14,2
-Degradado (reglas),100.0,99.98,11,15,19,0.0,100.0,4

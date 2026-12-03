@@ -6,8 +6,8 @@
     "recall_a_1pct_fpr": 0.8783783783783784
   },
   "latencia_y_capacidad": {
-    "tps_max_sostenido_con_error_menor_0_5pct": 100.03,
-    "volumen_diario_equivalente": 8642592,
+    "tps_max_sostenido_con_error_menor_0_5pct": 99.39,
+    "volumen_diario_equivalente": 8587296,
     "p99_en_el_pico_ms": 390.0,
     "cumple_caso_p99_menor_90ms": false,
     "cumple_ep2_p99_menor_200ms": false,
@@ -35,23 +35,23 @@
       "escenario": "Nominal",
       "tps_objetivo": 2.3,
       "tps_real": 2.3,
-      "p50_ms": 11,
-      "p95_ms": 16,
-      "p99_ms": 23,
+      "p50_ms": 12,
+      "p95_ms": 24,
+      "p99_ms": 33,
       "error_pct": 0.0,
       "fallback_pct": 0.0,
-      "replicas_api": 4
+      "replicas_api": 2
     },
     {
       "escenario": "Carga alta",
       "tps_objetivo": 100.0,
-      "tps_real": 100.03,
-      "p50_ms": 12,
-      "p95_ms": 17,
-      "p99_ms": 21,
+      "tps_real": 99.39,
+      "p50_ms": 19,
+      "p95_ms": 69,
+      "p99_ms": 120.0,
       "error_pct": 0.0,
-      "fallback_pct": 0.0,
-      "replicas_api": 4
+      "fallback_pct": 0.084,
+      "replicas_api": 2
     },
     {
       "escenario": "Pico",
@@ -63,17 +63,6 @@
       "error_pct": 98.743,
       "fallback_pct": 58.14,
       "replicas_api": 2
-    },
-    {
-      "escenario": "Degradado (reglas)",
-      "tps_objetivo": 100.0,
-      "tps_real": 99.98,
-      "p50_ms": 11,
-      "p95_ms": 15,
-      "p99_ms": 19,
-      "error_pct": 0.0,
-      "fallback_pct": 100.0,
-      "replicas_api": 4
     }
   ]
 }
